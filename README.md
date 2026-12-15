@@ -10,6 +10,16 @@
 4. 查阅 [需求演变与设计决策](docs/需求演变与设计决策.md)，理解讨论中的修正、取舍和待定项。
 5. 对照 [订单限额验证手册](docs/订单限额验证手册.md)，从真实的多仓代码位置复核首个候选案例。
 
+## 开发与验收规范
+
+| 目的 | 入口 |
+| --- | --- |
+| 在本项目准备变更 | [代码图谱领域规范](docs/sdd/README.md) · [规则编号与反例](docs/sdd/RULES.md) · [事实评测](docs/sdd/QUALITY.md) |
+| 确定谁读、谁写、如何交接 | [分步文件流转](sdd/WORKFLOW.md) · [16 个专业领域](sdd/DOMAINS.md) · [模板](sdd/TEMPLATES.md) |
+| 在其他项目复用 | 复制 [sdd/](sdd/README.md) 整个目录，含许可、示例和离线检查器。项目专有内容留在 [docs/sdd/](docs/sdd/README.md) |
+
+从仓库根运行 `python3 -B sdd/check.py docs/sdd/orders` 查看订单限额的需求追踪矩阵，运行 `python3 -B docs/sdd/verify.py` 检查条款与示例。需要 Python 3.10 或更高版本，无第三方依赖。两项检查都不会启动业务分析。
+
 ## 设计文档
 
 [产品与技术整体方案](docs/多仓代码事实分析系统-整体方案.html) 保留原版单页 HTML。涉及场景工作流、事实查阅和适配层的更新，以对应的 Markdown 设计为准。将 HTML 保存在本地后用浏览器打开即可阅读，无需安装依赖或启动服务。访问文中的公开源码与参考资料需要联网。

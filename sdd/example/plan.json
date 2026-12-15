@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "change": "PAGE-2",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "T-API",
+      "owner": "dev",
+      "domain": "D07",
+      "criteria": [
+        "AC-LIMIT",
+        "AC-DEFAULT"
+      ],
+      "depends": [],
+      "outputs": [
+        "api/list"
+      ]
+    },
+    {
+      "id": "T-TEST",
+      "owner": "tester",
+      "domain": "D13",
+      "criteria": [
+        "AC-LIMIT",
+        "AC-DEFAULT"
+      ],
+      "depends": [
+        "T-API"
+      ],
+      "outputs": [
+        "tests/list"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "MAX",
+      "criterion": "AC-LIMIT",
+      "kind": "positive",
+      "procedure": "固定 200 条，请求 100，核对状态与长度。"
+    },
+    {
+      "id": "OVER",
+      "criterion": "AC-LIMIT",
+      "kind": "negative",
+      "procedure": "请求 101，断言 400 且查询计数为零。"
+    },
+    {
+      "id": "OMIT",
+      "criterion": "AC-DEFAULT",
+      "kind": "positive",
+      "procedure": "旧客户端省略参数，断言返回 20 条。"
+    },
+    {
+      "id": "KEEP",
+      "criterion": "AC-DEFAULT",
+      "kind": "negative",
+      "procedure": "旧客户端传 50，若回退到默认值则失败。"
+    }
+  ]
+}

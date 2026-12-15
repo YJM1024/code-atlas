@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "candidate_sha256": "2f01596c61e027476f4782bc24d4538a1f1826d1dee04af46ff4d652f88b376a",
+  "results_sha256": "b984dfbd6d9d9e62890ee866d5f3a3fb97e59c9c3d5cc96c3485d44ace157c20",
+  "reviewer": "reviewer-1",
+  "probe": "模拟补充检查，页长 0 返回 400，未查询。教学观察仅在本条记录。",
+  "reason": "仅示例中的两项条件，未检查任何真实服务或发布。",
+  "verdict": "pass"
+}

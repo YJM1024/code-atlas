@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "change": "ORDER-LIMIT",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "T-ACCESS",
+      "domain": "D14",
+      "owner": "access",
+      "criteria": [
+        "AC-ACCESS"
+      ],
+      "depends": [],
+      "outputs": [
+        "contracts/permissions"
+      ]
+    },
+    {
+      "id": "T-LOOKUP",
+      "domain": "D07",
+      "owner": "resources",
+      "criteria": [
+        "AC-REVERSE"
+      ],
+      "depends": [
+        "T-ACCESS"
+      ],
+      "outputs": [
+        "contracts/discovery"
+      ]
+    },
+    {
+      "id": "T-ANSWER",
+      "domain": "D12",
+      "owner": "analysis",
+      "criteria": [
+        "AC-BOUND",
+        "AC-WRITE",
+        "AC-CELL"
+      ],
+      "depends": [
+        "T-LOOKUP"
+      ],
+      "outputs": [
+        "contracts/claims"
+      ]
+    },
+    {
+      "id": "T-VERIFY",
+      "domain": "D13",
+      "owner": "testing",
+      "criteria": [
+        "AC-BOUND",
+        "AC-WRITE",
+        "AC-REVERSE",
+        "AC-CELL",
+        "AC-ACCESS"
+      ],
+      "depends": [
+        "T-ANSWER"
+      ],
+      "outputs": [
+        "tests/order-limit"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "DELTA",
+      "criterion": "AC-BOUND",
+      "kind": "positive",
+      "procedure": "对比 50.5、80、100 两种限额下的支付返回，满足前提时均由通过变拒绝。"
+    },
+    {
+      "id": "EDGES",
+      "criterion": "AC-BOUND",
+      "kind": "negative",
+      "procedure": "检查 50 仍通过，0、101 原本已拒绝，三者均不得算新增。"
+    },
+    {
+      "id": "RECORD",
+      "criterion": "AC-WRITE",
+      "kind": "positive",
+      "procedure": "沿 P2、O4、O2 逐步核对 80 拒绝后两类保存及配送是否发起。"
+    },
+    {
+      "id": "OVERCLAIM",
+      "criterion": "AC-WRITE",
+      "kind": "negative",
+      "procedure": "替换为已持久化、两类都不保存及超时等于拒绝，分别要求阻断。"
+    },
+    {
+      "id": "BACKWARD",
+      "criterion": "AC-REVERSE",
+      "kind": "positive",
+      "procedure": "空目录从 P2 到 P1，反查 O3 及 O4，复核 O2 和配送去向。"
+    },
+    {
+      "id": "OUTAGE",
+      "criterion": "AC-REVERSE",
+      "kind": "negative",
+      "procedure": "注入目录不可用，确认保留错误和替代覆盖，不把故障当空结果。"
+    },
+    {
+      "id": "FORWARD",
+      "criterion": "AC-REVERSE",
+      "kind": "compatibility",
+      "procedure": "恢复原目录从 O1 正查，比较两条路径在 50 和 80 的判断及依据。"
+    },
+    {
+      "id": "RESOLVE",
+      "criterion": "AC-CELL",
+      "kind": "positive",
+      "procedure": "两端按稳定选区解析 E2 及六项来源，换列后仍可复核。"
+    },
+    {
+      "id": "SWAP",
+      "criterion": "AC-CELL",
+      "kind": "negative",
+      "procedure": "以 E1 代替 E2，引用可打开但证据不足，必须阻断。"
+    },
+    {
+      "id": "LIMITED",
+      "criterion": "AC-ACCESS",
+      "kind": "positive",
+      "procedure": "仅支付可读时确认支付结论有依据，订单与配送显式未知。"
+    },
+    {
+      "id": "REVOKE",
+      "criterion": "AC-ACCESS",
+      "kind": "negative",
+      "procedure": "读取前撤销订单权限，即使存在缓存也不得返回其细节。"
+    },
+    {
+      "id": "RESTORE",
+      "criterion": "AC-ACCESS",
+      "kind": "recovery",
+      "procedure": "恢复权限后新运行重查固定输入，比较与完整权限基线的一致性。"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "change": "ORDER-LIMIT",
+  "revision": "r1",
+  "author": "requirements",
+  "mode": "high",
+  "baseline": "cb29b76/docs/订单限额验证手册.md",
+  "criteria": [
+    {
+      "id": "AC-BOUND",
+      "rule": "CA-IMPACT",
+      "domain": "D12",
+      "expect": "在手册前提下新增拒绝区间为 50 < A ≤ 100。",
+      "reject": "把 50 计入、漏掉 100 或按整数截断。"
+    },
+    {
+      "id": "AC-WRITE",
+      "rule": "CA-IMPACT",
+      "domain": "D12",
+      "expect": "80 被拒后不调用配送和最终订单保存，仍调用授权记录保存。",
+      "reject": "断言毫无保存或一定落库，把超时等同明确拒绝。"
+    },
+    {
+      "id": "AC-REVERSE",
+      "rule": "CA-LOOKUP",
+      "domain": "D07",
+      "expect": "无目录从支付反查订单，50 与 80 的配送判断与正查一致。",
+      "reject": "仅凭目录命中给出结论，或把目录故障记成空目录。"
+    },
+    {
+      "id": "AC-CELL",
+      "rule": "CA-EVIDENCE",
+      "domain": "D12",
+      "expect": "配送格从 E2 定位支付、订单与配送来源的必要步骤。",
+      "reject": "用相关但不充分的 E1 支撑配送格。"
+    },
+    {
+      "id": "AC-ACCESS",
+      "rule": "CA-SCOPE",
+      "domain": "D14",
+      "expect": "仅支付仓可读时解释本仓规则，披露订单和配送影响未知。",
+      "reject": "使用旧缓存越权报告完整答案。"
+    }
+  ]
+}

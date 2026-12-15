@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "run": "demo-1",
+  "package_sha256": "e636b1850aef23f68dd7928e2a03911e072cfc9fb6145b0f595810af3247bd93",
+  "artifact": "build-12",
+  "environment": "local-fixture-v1",
+  "inputs": "seed-200",
+  "contributors": [
+    "product",
+    "dev",
+    "tester",
+    "builder"
+  ]
+}

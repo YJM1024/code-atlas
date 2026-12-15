@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "run": "demo-1",
+  "candidate_sha256": "2f01596c61e027476f4782bc24d4538a1f1826d1dee04af46ff4d652f88b376a",
+  "runner": "ci",
+  "results": [
+    {
+      "id": "MAX",
+      "status": "pass",
+      "observed": "100 条",
+      "log": "raw/observations.txt",
+      "sha256": "1dd04d74585fb1ff26539183fcf2f1b979a2d1b119244dc110dbecfd41df039e"
+    },
+    {
+      "id": "OVER",
+      "status": "pass",
+      "observed": "400，未查询",
+      "log": "raw/observations.txt",
+      "sha256": "1dd04d74585fb1ff26539183fcf2f1b979a2d1b119244dc110dbecfd41df039e"
+    },
+    {
+      "id": "OMIT",
+      "status": "pass",
+      "observed": "20 条",
+      "log": "raw/observations.txt",
+      "sha256": "1dd04d74585fb1ff26539183fcf2f1b979a2d1b119244dc110dbecfd41df039e"
+    },
+    {
+      "id": "KEEP",
+      "status": "pass",
+      "observed": "50 条",
+      "log": "raw/observations.txt",
+      "sha256": "1dd04d74585fb1ff26539183fcf2f1b979a2d1b119244dc110dbecfd41df039e"
+    }
+  ]
+}
