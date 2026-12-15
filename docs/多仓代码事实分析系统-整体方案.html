@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>多仓代码事实分析系统 · 产品与技术整体方案</title>
+<meta name="description" content="从业务问询、试点、动态跨仓分析，到四层事实、评测审批及定时维护的产品与技术设计。">
+<style>
+:root{--ink:#152f36;--body:#304951;--dim:#5b747b;--line:#d8e2e2;--faint:#eff5f3;--green:#006b60;--dark:#102f35;--gold:#9d5c13;--nav:263px;--bar:57px;--mono:"Cascadia Mono",Consolas,monospace}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:#fdfefd;color:var(--body);font:16px/1.84 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;overflow-wrap:anywhere}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#95b9b5}
+a:hover{text-decoration-color:currentColor}
+button{background:none;border:0;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,pre:focus-visible,.tabwrap:focus-visible{outline:3px solid #44af9a;outline-offset:3px}
+b,strong{color:var(--ink);font-weight:650}
+button svg,a svg{flex:none}
+svg{display:block}
+::selection{background:#bce9da;color:#082e2c}
+
+.rail{background:var(--dark);position:fixed;inset:0 auto 0 0;width:var(--nav);color:#c0d4d8;display:flex;flex-direction:column;z-index:11}
+.brand{display:flex;gap:12px;align-items:center;padding:24px 20px 21px 23px;color:white;text-decoration:none;border-bottom:1px solid #ffffff19}
+.brand b{display:block;color:#f7fcfb;font-size:17px;letter-spacing:.04em;line-height:1.45}
+.brand small{display:block;color:#99babe;font:10.5px/1.7 var(--mono);letter-spacing:.135em}
+.rail nav{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#436166 transparent;padding:0 12px 20px;flex:1;min-height:0}
+.rail nav::-webkit-scrollbar{width:5px}
+.rail nav::-webkit-scrollbar-thumb{background:#426269}
+.navgroup{margin-top:17px}
+.navgroup>div{font-size:11.5px;color:#91b6b9;font-weight:600;letter-spacing:.14em;margin:0 0 4px 13px;display:flex;align-items:center;gap:12px}
+.navgroup>div:after{content:"";height:1px;flex:1;background:#ffffff15}
+.rail nav a{display:flex;align-items:center;border-radius:6px;text-decoration:none;gap:12px;font-size:13.5px;padding:6px 10px 6px 13px;color:#d4e5e5;line-height:1.54;border-left:2px solid transparent}
+.rail nav a span{font:11px var(--mono);color:#88aeb4;letter-spacing:.02em}
+.rail nav a:hover{background:#ffffff0b}
+.rail nav a[aria-current]{color:white;background:#255057;border-color:#73e3bc;font-weight:600}
+.rail nav a[aria-current] span{color:#98f0cc}
+.railbottom{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#adcbcd;padding:12px 24px;border-top:1px solid #ffffff1f}
+.railbottom a{color:#b5dad6;text-decoration:none}
+.railbottom b{font:12px var(--mono);color:#9cddd0}
+
+.shell{margin-left:var(--nav)}
+.top{height:var(--bar);position:sticky;top:0;background:#fdfefdf7;z-index:5;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 clamp(22px,4.4vw,75px);font-size:13px;backdrop-filter:blur(12px)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:#0d8874;width:0}
+.crumb{display:flex;gap:11px;align-items:center;min-width:0;color:var(--dim);white-space:nowrap}
+.crumb b{font-weight:600;color:#35545b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb>span{color:#93a6aa}
+.actions{display:flex;align-items:center;gap:14px;margin-left:auto;flex:none}
+.actions button,.menu{display:flex;align-items:center;gap:7px;color:#3a5b60;padding:5px 8px;line-height:1.5;border-radius:6px}
+.actions .search{border:1px solid var(--line);padding:5px 9px;background:white}
+.actions button:hover,.menu:hover{background:#eaf3f1}
+.actions kbd{font:11px var(--mono);background:#f3f6f5;border:1px solid #e0e7e5;border-radius:4px;padding:1px 5px;color:var(--dim);margin-left:12px}
+.top .menu,.shade{display:none}
+
+main{max-width:1160px;padding:0 clamp(28px,5.5vw,99px);margin:0 auto}
+.chapter{padding:54px 0 48px;border-bottom:1px solid var(--line);scroll-margin-top:0}
+.chapter:focus{outline:0}
+.sectionTitle{display:flex;align-items:baseline;gap:16px}
+.num{font:500 17px/1 var(--mono);color:var(--green);letter-spacing:.02em}
+.permalink{font:21px var(--mono);opacity:.2;text-decoration:none}
+.sectionTitle:hover .permalink,.permalink:focus{opacity:1}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
+h1{font-size:clamp(32px,3.25vw,51px);font-weight:740}
+h2{font-size:clamp(25px,2.2vw,34px);font-weight:700}
+h3{font-size:20px;margin:32px 0 10px;font-weight:680}
+p{margin:12px 0 17px}
+p:last-child{margin-bottom:0}
+p.lead{font-size:17px;line-height:1.85;color:#446067;margin:14px 0 25px}
+.out{font-size:11px;margin-left:3px;vertical-align:3px}
+.hero{padding-top:42px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--green);letter-spacing:.04em;margin-bottom:15px}
+.dot{width:8px;height:8px;background:#188575;border-radius:50%}
+.sep{height:13px;width:1px;background:#b5ceca;margin:0 4px}
+.date{margin-left:auto;font:12px var(--mono);letter-spacing:.03em;color:var(--dim)}
+.intro{font-size:18px;line-height:1.86;max-width:54em;margin:13px 0 15px;color:#405e65}
+.path{display:flex;gap:10px 25px;flex-wrap:wrap;font-weight:600;font-size:14px}
+.path a{text-decoration:none}
+.path a:after{content:" ↓";font-size:13px;color:#528f87}
+
+figure{margin:23px 0 25px}
+.demo{position:relative;overflow:hidden;background:#e9f5f0;border:1px solid #cce4d9;padding:22px 26px 18px;border-radius:12px;margin-top:27px}
+.demo:before{content:"";position:absolute;width:38%;right:0;top:0;height:100%;background-image:radial-gradient(#0068521a 1px,transparent 1.2px);background-size:14px 14px;mask-image:linear-gradient(to right,transparent,#000);pointer-events:none}
+.demo>*{position:relative}
+.demo figcaption{display:flex;gap:12px;justify-content:space-between;align-items:center;font-size:12.5px;color:#176251}
+.demo figcaption span{display:flex;align-items:center;gap:9px}
+.demo i{width:8px;height:8px;background:#1c977d;box-shadow:0 0 0 4px #cce9df;border-radius:50%}
+.demo a{text-decoration:none;font-weight:600}
+.question{display:block;margin:12px 0 18px;font-size:clamp(18px,1.56vw,24px);line-height:1.5;color:#123e37}
+.simbody{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(22px,3.2vw,60px);align-items:center}
+.simctrl label{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#355e54}
+.simctrl output{font:600 27px var(--mono);color:var(--green)}
+#amount{accent-color:#087766;width:100%;display:block;margin:14px 0 15px;cursor:pointer}
+.chips{display:flex;gap:6px}
+.chips button{border:1px solid #bdd8ce;border-radius:5px;background:#ffffff99;flex:1;color:#30574e;font:13px/1.5 var(--mono);padding:3px}
+.chips button:hover,.chips button[aria-pressed=true]{background:#09695d;border-color:#09695d;color:white}
+.simout{padding:13px 19px;background:#fffffff0;border:1px solid #cee3db;border-radius:9px}
+.comparison{display:grid;grid-template-columns:1fr 25px 1fr;align-items:center;gap:8px}
+.comparison small{color:#516f69;font-size:12px;display:block}
+.comparison b{font-size:18px;color:#006b60}
+.comparison b.no,#after.no{color:#995210}
+.comparison span{color:#698c82}
+.simout p{font-size:13px;color:#365e54;line-height:1.65;margin:6px 0 0}
+.simfoot{font-size:12.5px;line-height:1.7;margin-top:16px;color:#50746d}
+
+
+
+.tabwrap{border:1px solid var(--line);border-radius:9px;margin:17px 0 23px;max-width:100%;overflow:auto;scrollbar-width:thin}
+table{width:100%;border-spacing:0;border-collapse:separate;font-size:14.5px;line-height:1.73;text-align:left}
+th,td{font-weight:400;vertical-align:top;padding:12px 16px;border-bottom:1px solid #e2eae8;overflow-wrap:break-word}
+thead th{background:#edf4f2;font-size:13.5px;color:#244e49;font-weight:650}
+tbody th{color:var(--ink);font-weight:600;width:19%;min-width:116px}
+tbody tr:last-child>*{border:0}
+tbody tr:nth-child(even){background:#f8fbfa}
+tbody tr:hover{background:#edf6f3}
+.tabwrap:not(.outcome) td:nth-child(2):not(:last-child){width:36%}
+.fields th:first-child{width:23%;font:600 13px/1.85 var(--mono);overflow-wrap:anywhere}
+.fields thead th:first-child{font-family:inherit}
+.fields td:nth-child(2):not(:last-child){width:22%;font-size:14px}
+.api td:nth-child(2):not(:last-child){width:42%}
+.outcome table{min-width:660px}
+.outcome tbody tr:nth-child(3){background:#fff5df}
+.outcome tbody th{width:17%}
+.proof td:nth-child(2):not(:last-child){width:52%}
+.cite{background:#d8eee7;padding:2px 5px;border-radius:4px;text-decoration:none;white-space:nowrap;margin:0 2px;font:600 12px/1.6 var(--mono)}
+.cite:hover{background:#126d60;color:white}
+tr:has(span:target){background:#fff2c9!important}
+code{font: .89em/1.65 var(--mono);background:#e9f2f0;color:#135c56;padding:.08em .29em;border-radius:4px;overflow-wrap:anywhere}
+span[id]{scroll-margin-top:34px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 28px;margin:23px 0}
+.grid>div{padding:12px 0 2px;border-top:2px solid #bad5cc}
+.grid b{font-size:16px}
+.grid p{font-size:15px;margin:5px 0;line-height:1.75}
+.points{margin:14px 0 22px;padding-left:1.45em}
+.points li{margin:8px 0;padding-left:.32em}
+.points li::marker{color:var(--green);font-weight:700}
+.note{border-left:3px solid #218574;background:#edf6f3;margin:23px 0 0;padding:15px 19px;font-size:15px;line-height:1.8;border-radius:0 6px 6px 0}
+.note>strong{display:block;margin-bottom:4px;color:#125650}
+.note.warm{background:#fdf5e7;border-color:#c48936}
+.warm>strong{color:#855415}
+
+.snippet{background:#12333a;color:#d9efed;border-radius:9px;overflow:hidden}
+.snippet figcaption{background:#1e4147;color:#c3dfdd;font-size:13px;line-height:1.5;padding:9px 16px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.copy{color:#c1eee3;flex:none;padding:3px 9px;border:1px solid #ffffff30;border-radius:5px;font-size:12px}
+.copy:hover{background:#467175}
+pre{font:13.5px/1.78 var(--mono),"Microsoft YaHei";overflow:auto;margin:0;padding:17px 20px 21px;tab-size:2}
+pre code{font:inherit;color:inherit;padding:0;background:none}
+
+.seq{margin:22px 0 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:20px}
+.seq li{position:relative;padding:14px 12px;background:#eef6f3;border-radius:6px;border-top:3px solid #488d83}
+.seq li:not(:last-child):after{content:"→";font-weight:700;position:absolute;width:20px;top:50%;right:-20px;line-height:1;transform:translateY(-50%);text-align:center;color:#568c83}
+.seq b,.seq span{display:block;line-height:1.55}
+.seq b{font-size:15px;color:#114c45}
+.seq span{font-size:13px;margin-top:5px}
+.diagram{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f7faf9}
+.diagram figcaption{font-size:13px;color:#45655f;font-weight:600;letter-spacing:.015em;padding:13px 19px;border-bottom:1px solid #dbe7e2}
+.figfoot{font-size:13px;color:#4a675f;padding:13px 19px;line-height:1.75;border-top:1px solid #dde8e4}
+
+.tree{margin:24px 0 26px}
+.treeroot{display:inline-block;padding:8px 22px;background:#174942;color:white;font-size:16px;border-radius:6px;font-weight:600}
+.treebody{position:relative;padding-left:30px}
+.limb{position:relative;display:grid;grid-template-columns:127px 1fr;gap:17px;padding:10px 0;align-items:center}
+.limb:before{content:"";position:absolute;top:0;bottom:0;width:1px;background:#a5cdc1;left:-19px}
+.limb:last-child:before{bottom:50%}
+.limb:after{content:"";position:absolute;left:-19px;width:19px;top:50%;border-top:1px solid #a5cdc1}
+.bname{background:#e0f0e9;border:1px solid #c7e1d8;color:#155e54;text-align:center;border-radius:6px;font-size:14px;font-weight:650;padding:10px 6px;position:relative}
+.bname:after{content:"";width:18px;position:absolute;right:-18px;top:50%;border-top:1px solid #a5cdc1}
+.leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:7px;background:white}
+.leaves div{padding:12px}
+.leaves div+div{border-left:1px solid #e1ebe6}
+.leaves b,.leaves span{display:block;font-size:14px;line-height:1.6}
+.leaves span{font-size:13px;margin-top:4px;color:#536c70}
+
+
+
+.wire{display:grid;grid-template-columns:142px 1fr;font-size:13px}
+.wireleft{background:#193f45;padding:20px 12px;color:#d2e7e5;display:flex;flex-direction:column;gap:10px}
+.wireleft b{color:white;padding:0 7px}
+.wireleft>*{padding:4px 7px}
+.wireleft em,.wirecols em{font-style:normal;border-radius:4px}
+.wireleft em{background:#36605e;color:white}
+.wireright{padding:16px;min-width:0}
+.wiretop,.wiretabs{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.wiretop small{color:#497972}
+.wiretabs{margin:12px 0;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:8px;flex-wrap:wrap}
+.wiretabs b{color:var(--green)}
+.wirecols{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:9px}
+.wirecols>div{background:white;border:1px solid var(--line);border-radius:5px;padding:11px}
+.wirecols p{margin:9px 0}
+.wirecols em{display:block;padding:8px;background:#e6f4ef}
+.wirecols small{color:#865817}
+
+.arch{padding:19px}
+.archrow{display:grid;grid-template-columns:139px 1fr;align-items:stretch;gap:0;font-size:14px;text-align:center;position:relative}
+.archrow+.archrow{margin-top:14px}
+.archrow+.archrow:before{content:"";width:1px;height:14px;background:#81aba5;position:absolute;top:-14px;left:55%}
+.archrow>b{background:#1f4b51;color:white;padding:11px 5px;border-radius:5px 0 0 5px;align-content:center}
+.archrow>div{display:flex;background:#fff;border:1px solid #d3e5df;border-left:none;border-radius:0 5px 5px 0;align-items:center}
+.archrow span{padding:6px;flex:1;line-height:1.6}
+.archrow span+span{border-left:1px dashed #b9cdc6}
+.archrow:nth-child(3)>div{background:#def1e9;border-color:#a8d2c5;font-weight:600;color:#1d6356}
+.archrow:nth-child(3)>b{background:#0b7567}
+.archrow:last-child:before{display:none}
+.archrow:last-child{border-top:1px dashed #abc9c0;padding-top:14px}
+
+.phasegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:17px;gap:12px}
+.phasegrid div{border:1px solid #cce0da;background:white;border-radius:6px;padding:11px 14px}
+.phasegrid div:nth-child(4),.phasegrid div:nth-child(5),.phasegrid div:nth-child(6){background:#e5f4ef}
+.phasegrid small,.phasegrid span{display:block;color:#4d756b;font-size:12px}
+.phasegrid small{font:12px var(--mono)}
+.phasegrid b{font-size:15px}
+.fan{text-align:center;padding:19px}
+.core{width:min(460px,100%);margin:auto;padding:12px 10px;background:#1d4b50;border-radius:6px}
+.core b{color:white}
+.core span,.fork span{display:block;font-size:13px;color:#d2e7e3}
+.core.pale{background:#deeee9;border:1px solid #b0d0c7;position:relative}
+.core.pale b,.fork b{color:#1c514b}
+.core.pale span,.fork span{color:#506c68}
+.fork{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative;margin-top:31px}
+.fork>div{border:1px solid #cbded9;border-radius:6px;background:white;padding:11px 7px;position:relative}
+.fork b{font-size:14px}
+.fork>div:last-child{background:#fff6e6;border-color:#e3d7ba}
+.fork>div:last-child b{color:#8d530e}
+.fork:before,.fork:after,.fork>div:before{content:"";position:absolute;background:#97bdb4;height:16px;width:1px;left:50%;top:-16px}
+.fork:before{top:-31px}
+.fork:after{height:1px;left:calc(12.5% - 4px);right:calc(12.5% - 4px);width:auto}
+.arrow{height:26px;color:#458976;font-size:17px;line-height:26px}
+
+dialog{width:min(680px,92vw);max-height:82vh;border-radius:13px;padding:0;color:var(--body);border:1px solid var(--line);box-shadow:0 20px 110px #0d292f55;overflow:hidden;margin:9vh auto auto}
+dialog::backdrop{background:#0e303866;backdrop-filter:blur(3px)}
+.searchfield{display:flex;gap:13px;align-items:center;padding:14px 19px;border-bottom:1px solid var(--line)}
+.searchfield input{width:100%;min-width:0;border:none;font-size:16px;padding:6px;outline:none}
+.searchfield button{color:#436168;white-space:nowrap;font-size:13px}
+.hits{max-height:55vh;overflow:auto;padding:0 10px 12px}
+.hits a{display:block;padding:10px 13px;border-radius:7px;text-decoration:none;line-height:1.65}
+.hits a:hover,.hits a:focus,.hits a.chosen{background:#e8f4ef}
+.hits b{font-size:15px}
+.hits span{font-size:13px;color:#426062;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+mark{background:#fce6a5;color:inherit;padding:0 1px}
+.match{outline:2px solid #dca84a;outline-offset:3px;transition:outline .35s}
+.hint{font-size:12px;color:var(--dim);padding:10px 22px}
+.foot{padding:25px 0 48px;display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.foot a{text-decoration:none}
+.railclose{display:none}
+
+
+
+@media(min-width:1600px){:root{--nav:290px}
+.rail nav a{font-size:14.5px}
+.navgroup{margin-top:19px}
+.top{padding:0 max(40px,calc((100vw - var(--nav) - 970px)/2))}
+}
+
+@media(max-width:1200px){:root{--nav:237px}
+main{padding:0 34px}
+.rail nav a{gap:8px;padding-left:9px}
+.brand{padding-left:18px}
+.treebody{padding-left:22px}
+.limb{grid-template-columns:102px 1fr;gap:13px}
+.bname:after{width:13px;right:-14px}
+.leaves div{padding:10px}
+.simbody{gap:22px}
+.seq{gap:16px}
+.seq li:not(:last-child):after{right:-18px}
+.wire{grid-template-columns:114px 1fr}
+}
+
+@media(max-width:990px){:root{--bar:53px}
+.rail{width:min(290px,85vw);transform:translateX(-105%);visibility:hidden}
+.open .rail{transform:none;visibility:visible}
+.open .shade{position:fixed;display:block;inset:0;background:#0e303866;z-index:10}
+.open{overflow:hidden}
+.shell{margin-left:0}
+.top .menu{display:flex;padding:6px}
+.top{padding:0 24px}
+.railclose{display:block;position:absolute;top:25px;right:8px;color:white;font-size:20px}
+.rail nav a{padding:8px 14px;font-size:14px}
+main{padding:0 4.8vw}
+.chapter{padding:38px 0}
+.hero{padding-top:30px}
+}
+
+@media(max-width:720px){body{font-size:15.5px}
+.crumb>span,.crumb>label,.crumb>div,.actions kbd{display:none}
+.top{gap:8px;padding:0 12px}
+.actions{gap:3px}
+.actions .search{border:0;background:transparent}
+.actions button{padding:6px}
+.crumb{font-size:12px}
+.chapter{padding:30px 0}
+.hero{padding-top:22px}
+.kicker{gap:6px;font-size:11px}
+.date{font-size:10.5px}
+.intro,p.lead{font-size:16px;line-height:1.8}
+.intro{margin:12px 0}
+.sectionTitle{gap:9px}
+.num{font-size:14px}
+h1{font-size:30px}
+h2{font-size:23px}
+h3{font-size:18px;margin-top:24px}
+.path{gap:6px 15px;font-size:13px}
+.demo{padding:16px}
+.demo figcaption{font-size:11.5px}
+.question{font-size:19px;margin-bottom:10px}
+.simbody,.grid{grid-template-columns:1fr;gap:14px}
+.simfoot{font-size:12px}
+.simout{padding:10px 13px}
+.comparison b{font-size:16px}
+.chips button{font-size:13px;padding:5px}
+.seq{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.seq li:after{display:none}
+.seq li{padding:10px}
+.seq b{font-size:14px}
+.note{padding:13px 15px;font-size:14px}
+.points{padding-left:1.2em}
+.points li{padding-left:0}
+.leaves{grid-template-columns:1fr}
+.leaves div+div{border-left:none;border-top:1px solid #e1ebe6}
+.leaves b{margin-right:9px}
+.leaves span,.leaves b{display:inline}
+.limb{grid-template-columns:85px 1fr}
+.bname{font-size:13px}
+.wire{display:block}
+.wireleft{display:none}
+.wireright{padding:10px}
+.wirecols{grid-template-columns:1fr}
+.wirecols p{margin:2px 0}
+.wiretabs{gap:6px}
+.arch{padding:10px}
+.archrow{grid-template-columns:79px 1fr;font-size:12px}
+.archrow span{padding:5px 4px}
+.phasegrid,.fork{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.phasegrid{padding:10px}
+.fork{margin-top:14px}
+.fork:before,.fork:after,.fork>div:before{display:none}
+.fan{padding:15px}
+.foot{font-size:11px}
+.copy{display:none}
+.tabwrap{background:white}
+.tabwrap table{min-width:555px;font-size:14px}
+.tabwrap table.outcome,.outcome table{min-width:640px}
+th,td{padding:10px 12px}
+.tabwrap tbody th{min-width:97px}
+.fields tbody th{min-width:114px}
+.tabwrap table thead th{font-size:13px}
+pre{font-size:12px}
+.tabwrap:after{content:"横向滑动查看完整表格 →";display:block;position:sticky;left:0;color:#56776f;background:#eff5f3;padding:5px 11px;font-size:11px}
+}
+
+@media(max-width:400px){.actions button>span{display:none}
+.kicker .date{display:none}
+.hero h1{font-size:27px}
+.demo figcaption{font-size:10.5px}
+.sectionTitle .permalink{display:none}
+.limb{grid-template-columns:72px 1fr}
+.treebody{padding-left:19px}
+.top{height:50px}
+}
+
+
+@media print{
+@page{size:A4;margin:16mm 15mm 17mm}
+html,body,.shell,main{margin:0;padding:0;max-width:none;width:100%;background:white;color:#183338;font-size:10.5pt;line-height:1.62;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+
+.top,.rail,.permalink,.path,.shade,.copy,.foot a,.chips,#amount,dialog,.tabwrap:after{display:none!important}
+.chapter{padding:20pt 0 10pt}
+.hero{padding-top:0}
+h1{font-size:24pt}
+h2{font-size:19pt}
+h3{font-size:13pt;margin-top:17pt}
+p.lead,.intro{font-size:11pt}
+.sectionTitle,.sectionTitle+p,h2,h3,thead,.treeroot,figure figcaption{break-after:avoid}
+tr,li,figure,.limb,.note,.grid>div,.seq{break-inside:avoid}
+.tabwrap{overflow:visible;border:0;margin:10pt 0}
+thead{display:table-header-group}
+table,.tabwrap table,.outcome table{min-width:0;width:100%;font-size:9pt;line-height:1.55}
+th,td,.tabwrap tbody th{min-width:0;padding:6pt 7pt;overflow-wrap:anywhere}
+.fields tbody th,.fields td:nth-child(2):not(:last-child),thead th,.fields th:first-child{font-size:9pt}
+.seq,.phasegrid,.fork{grid-template-columns:repeat(4,1fr)}
+.grid,.simbody{grid-template-columns:1fr 1fr}
+.limb{grid-template-columns:93px 1fr}
+.leaves{grid-template-columns:repeat(3,1fr)}
+.leaves div{padding:6pt}
+.leaves span,.leaves b,.wire,.wirecols,.note,.seq li span,.seq li b,.grid p,.simfoot,.archrow{font-size:9pt}
+.leaves div+div{border-top:0}
+.wire{display:grid}
+.wireleft{display:flex}
+.wirecols{display:grid;grid-template-columns:1fr 1fr 1fr}
+.snippet{background:#f3f6f5;color:#143c40}
+.snippet figcaption{background:#ddebe6;color:#133d38}
+pre{white-space:pre-wrap;overflow:visible;font-size:8.5pt;overflow-wrap:anywhere;line-height:1.55}
+p,li{orphans:3;widows:3}
+.demo{padding:12pt}
+.tree .bname{font-size:9pt}
+.simctrl output{font-size:14pt}
+.foot{padding:14pt 0}
+a{color:#155e57}
+
+}
+
+</style></head>
+<body>
+<aside class="rail" id="rail" aria-label="文档导航">
+<a href="#overview" class="brand"><svg aria-hidden="true" width="37" height="40" viewBox="0 0 38 40" fill="none"><path d="M10 9v17a6 6 0 0 0 6 6h12M10 22l16-10" stroke="#90e1c4" stroke-width="2.4"/><circle cx="10" cy="8" r="5" stroke="#9ee6d1" stroke-width="2.3"/><rect x="23" y="5" width="10" height="10" rx="3" stroke="#f1faf5" stroke-width="2.2"/><circle cx="28" cy="32" r="5" fill="#8de2c4"/></svg><div><b>代码事实分析系统</b><small>DESIGN DOCUMENT</small></div></a><button class="railclose" id="railclose" aria-label="关闭导航">×</button>
+<nav id="toc" aria-label="章节"><div class="navgroup"><div>导读</div>
+<a href="#overview"><span>01</span><div>方案总览</div></a>
+<a href="#scope"><span>02</span><div>场景、角色与边界</div></a></div>
+<div class="navgroup"><div>产品与交互</div>
+<a href="#product"><span>03</span><div>产品功能树</div></a>
+<a href="#web"><span>04</span><div>网站与阶段交互</div></a>
+<a href="#cli"><span>05</span><div>CLI 与外部 Agent</div></a></div>
+<div class="navgroup"><div>事实与证据</div>
+<a href="#model"><span>06</span><div>四层模型与公共字段</div></a>
+<a href="#citation"><span>07</span><div>结论、表格与证据</div></a>
+<a href="#source"><span>08</span><div>单仓 Source 与流程</div></a>
+<a href="#impact"><span>09</span><div>跨仓关联与影响分析</div></a></div>
+<div class="navgroup"><div>架构与实现</div>
+<a href="#capabilities"><span>10</span><div>技术能力树</div></a>
+<a href="#architecture"><span>11</span><div>系统架构与后端</div></a>
+<a href="#lifecycle"><span>12</span><div>外层 · 场景工作流</div></a>
+<a href="#execution"><span>13</span><div>内层 · 动态分析工作流</div></a>
+<a href="#agents"><span>14</span><div>Agent、工具与上下文</div></a>
+<a href="#api"><span>15</span><div>接口契约与事件</div></a>
+<a href="#storage"><span>16</span><div>存储与版本一致性</div></a></div>
+<div class="navgroup"><div>评测与运营</div>
+<a href="#quality"><span>17</span><div>事实质量与准出</div></a>
+<a href="#metrics"><span>18</span><div>速度、成本与稳定性</div></a>
+<a href="#tests"><span>19</span><div>测试与黄金评测集</div></a>
+<a href="#monitor"><span>20</span><div>审批、发布与监控</div></a>
+<a href="#ops"><span>21</span><div>权限、运维与故障恢复</div></a></div>
+<div class="navgroup"><div>验证与落地</div>
+<a href="#case"><span>22</span><div>订单限额案例推演</div></a>
+<a href="#roadmap"><span>23</span><div>验证选型与实施路线</div></a>
+<a href="#decisions"><span>24</span><div>决策清单与参考资料</div></a></div>
+</nav>
+<div class="railbottom"><b id="index">01 / 24</b><a href="#overview">返回顶部 ↑</a></div></aside>
+<button class="shade" id="shade" tabindex="-1" aria-label="收起目录"></button>
+<div class="shell"><header class="top"><button type="button" class="menu" id="menu" aria-label="打开章节导航" aria-controls="rail" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h17M3.5 12h17M3.5 19h17"/></svg></button><div class="crumb"><div>整体方案</div><span>/</span><b id="current">方案总览</b></div><div class="actions"><button type="button" class="search" id="find" aria-label="搜索全文"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><span>搜索全文</span><kbd>Ctrl K</kbd></button><button type="button" id="print" aria-label="打印方案"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg><span>打印</span></button></div><div class="progress"></div></header>
+<main>
+
+
+<section id="overview" class="chapter hero" aria-labelledby="title-overview">
+
+<div class="kicker"><span class="dot"></span>产品与技术整体方案<span class="sep"></span>设计评审稿<span class="date">2026.12.15</span></div>
+
+<h1 id="title-overview">多仓代码事实分析系统</h1>
+
+<p class="intro">从一个业务问题出发，沿接口、配置和数据传递关系追到相关仓库。让业务人员读懂结论，让工程师逐条复核依据，并在代码变化后知道哪些答案需要重审。</p>
+<div class="path"><a href="#product">产品功能树</a><a href="#capabilities">技术能力树</a><a href="#execution">动态工作流</a><a href="#quality">评测与验收</a></div>
+
+<figure class="demo" aria-label="以订单限额为例的交互推演"><figcaption><span><i></i>场景推演　/　Helidon Sock Shop</span><a href="#case">查看代码依据 ↗</a></figcaption>
+<strong class="question">支付限额从 100 降到 50，会影响哪些订单？</strong>
+
+<div class="simbody"><div class="simctrl"><label for="amount">假设订单金额 <output for="amount" id="amt">80</output></label>
+<input type="range" min="0" max="130" value="80" step="1" id="amount" aria-label="假设订单金额"><div id="preset" class="chips"><button type="button" data-money="0" aria-pressed="false">0</button><button type="button" data-money="50" aria-pressed="false">50</button><button type="button" data-money="51" aria-pressed="false">51</button><button type="button" data-money="80" aria-pressed="true">80</button><button type="button" data-money="100" aria-pressed="false">100</button><button type="button" data-money="101" aria-pressed="false">101</button></div></div>
+<div class="simout" aria-live="polite"><div class="comparison"><div><small>原限额 100</small><b id="before">通过授权</b></div><span>→</span><div><small>新限额 50</small><b id="after">拒绝授权</b></div></div>
+<p id="verdict">该订单将不再发起配送。支付服务仍会尝试保存授权记录。</p></div></div>
+<div class="simfoot">限定默认同步处理路径，假设前置校验通过、依赖正常且新配置生效。这里推演代码行为，不代表线上交易统计。</div></figure>
+
+<h3>系统交付什么</h3>
+<p>用户提出业务问题，并提供一个或多个分析切入点。系统生成一份可审阅、可发布、能回到指定代码版本的业务答案。每个问题都能沿下方四层结构核对到函数和条件。</p>
+
+<ol class="seq four">
+<li><b>Requirement</b><span>要回答的问题、范围与前提</span></li>
+<li><b>Conclusion</b><span>面向业务的句段和表格</span></li>
+<li><b>Evidence</b><span>事实如何支持这条判断</span></li>
+<li><b>Source</b><span>单仓入口、版本与执行流程</span></li></ol>
+
+<div class="grid "><div><b>场景是长期工作空间</b>
+<p>一个场景承载多轮需求修订、正式执行和发布。用户可在网站与 CLI 之间接续操作。</p></div><div><b>编排分两层</b>
+<p>外层管理人机协作、审批和复查。内层按发现动态展开分析任务，程序、规则和 Agent 各自执行。</p></div><div><b>先预览，再正式生产</b>
+<p>试点只在临时会话中探索。确认的问题与产出方案进入正式执行，候选结果经审批才能发布。</p></div><div><b>回答需要可复核</b>
+<p>固定代码与可用配置的版本，在证据中记录跨仓关系。没有确认的实际生效值或影响人数，要明确保留为未知。</p></div></div>
+
+<aside class="note "><strong>文档口径</strong><div>本稿合并历次讨论，以后续确认的约束为准。四层模型、场景、两层工作流、网站与 CLI 是既定方向。命令名、接口路径、技术栈、部署拓扑和里程碑为建议设计。案例依据来自公开代码阅读，文中未将设想写成已上线能力或实测成绩。</div></aside>
+
+</section>
+
+<section id="scope" class="chapter" aria-labelledby="title-scope">
+<div class="sectionTitle"><span class="num">02</span>
+<h2 id="title-scope">场景、角色与边界</h2><a class="permalink" aria-label="定位到场景、角色与边界" href="#scope">#</a></div>
+<p class="lead">场景围绕一个长期业务主题建立。用户可以从客户端功能、服务入口、任意已知仓库，甚至一个配置键或业务字段开始。</p>
+<h3>业务问题与回答边界</h3>
+<p>大型产品的一个功能常分散在多端和多个后端仓库里。治理或产品同学往往要逐个询问负责人，再拼出适用对象、配置和例外。系统要缩短这条问询路径，同时保留每一步可供工程复核的依据。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="问题类型、要交付的内容、需要补齐的前提">
+<table>
+<thead>
+<tr><th scope="col">问题类型</th><th scope="col">要交付的内容</th><th scope="col">需要补齐的前提</th></tr></thead>
+<tbody>
+<tr><th scope="row">功能盘点</th><td>功能点、入口、支持端、关键配置及实现差异</td><td>产品范围、端与版本。家庭配对类问题仅作业务示意，不推断任何平台内部实现</td></tr>
+<tr><th scope="row">规则与例外</th><td>角色、条件、允许或拒绝、失败处理</td><td>账号状态、角色、地区、时间等具体条件</td></tr>
+<tr><th scope="row">字段与调用追踪</th><td>字段从何产生，如何转换，被谁读取，怎样参与判断</td><td>字段的业务含义、单位、接口版本和方向</td></tr>
+<tr><th scope="row">变更影响</th><td>变更前后哪些对象的行为发生改变，通过哪条路径传播</td><td>基线、假设变更、保持不变的条件</td></tr>
+<tr><th scope="row">持续问询</th><td>较上次批准版本新增、删除、变更和失效的答案</td><td>跟踪对象、周期、上次检查点和已批准基线</td></tr></tbody></table></div>
+<h3>谁使用，谁负责</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="角色、主要动作、决定权或交付物">
+<table>
+<thead>
+<tr><th scope="col">角色</th><th scope="col">主要动作</th><th scope="col">决定权或交付物</th></tr></thead>
+<tbody>
+<tr><th scope="row">业务提问人</th><td>提出问题，审阅试点，修改表格和范围</td><td>确认问题与预期结果形式</td></tr>
+<tr><th scope="row">分析与研发人员</th><td>确认入口、调用关系、配置来源，解决遗漏或冲突</td><td>复核代码事实，提出修订建议</td></tr>
+<tr><th scope="row">业务审批人</th><td>逐条检查结论与例外，批准或退回指定阶段</td><td>对确定的候选版本作出决定</td></tr>
+<tr><th scope="row">平台维护者</th><td>管理仓库目录、连接器、权限、预算、监控和评测集</td><td>维护平台可用性与评测标准</td></tr>
+<tr><th scope="row">外部 Agent</th><td>在授权范围内代用户查找、提交、查询和展示</td><td>记录委托身份。能否执行具体动作由后端判定</td></tr></tbody></table></div>
+<h3>三类事实分开陈述</h3>
+<p><strong>代码行为</strong>说明在某个提交、实现与前提下可能执行的路径。<strong>配置生效事实</strong>还需要环境、作用域、观测时间和可信配置记录。<strong>实际发生的经营结果</strong>需要调用轨迹、订单等运行数据。例如能推导受影响的金额区间，单靠源码无法给出受影响订单量。</p>
+<aside class="note "><strong>场景、运行与版本</strong><div>场景是持续维护的主题。一次运行是在固定输入下执行的一批工作。发布版本是一组经批准、互相引用的实体版本。一次运行失败不会改变正式版本，定时检查没有变化也无需创建新发布。</div></aside>
+</section>
+
+<section id="product" class="chapter" aria-labelledby="title-product">
+<div class="sectionTitle"><span class="num">03</span>
+<h2 id="title-product">产品功能树</h2><a class="permalink" aria-label="定位到产品功能树" href="#product">#</a></div>
+<p class="lead">功能按用户希望完成的事情分组。每个一级分支下面保留可操作的二、三级能力，便于拆分页面、权限和验收用例。</p>
+<div class="tree">
+<div class="treeroot">场景工作台</div>
+<div class="treebody">
+<div class="limb"><div class="bname">场景管理</div>
+<div class="leaves"><div><b>建立与查找</b><span>新建、复制方案、标签、筛选、归档</span></div><div><b>场景概览</b><span>当前阶段、运行轮次、责任人、待办</span></div><div><b>协作与权限</b><span>分配角色、查看可用操作、访问历史</span></div></div></div>
+<div class="limb"><div class="bname">需求探索</div>
+<div class="leaves"><div><b>原始输入</b><span>业务问题、代码入口、范围、已有线索</span></div><div><b>讨论与试点</b><span>多轮澄清、快速扫描、按需扩仓</span></div><div><b>预览与收敛</b><span>答案预览、未知项、采纳修改、结束临时会话</span></div></div></div>
+<div class="limb"><div class="bname">产出设计</div>
+<div class="leaves"><div><b>问题组织</b><span>问题树、子问题、分组和结果映射</span></div><div><b>结论模板</b><span>句段、表格、行列语义与引用粒度</span></div><div><b>验收约定</b><span>必须覆盖项、允许未知项、确认方案</span></div></div></div>
+<div class="limb"><div class="bname">分析执行</div>
+<div class="leaves"><div><b>计划预览</b><span>目标、依赖、派发条件和预算</span></div><div><b>执行跟踪</b><span>任务网络、节点状态、仓库发现和缺口</span></div><div><b>运行控制</b><span>暂停、恢复、取消、重试、局部补查</span></div></div></div>
+<div class="limb"><div class="bname">结果审阅</div>
+<div class="leaves"><div><b>逐项验收</b><span>要求对照、评测问题、异常与冲突</span></div><div><b>证据追溯</b><span>点选句段或单元格，展开论证与代码位置</span></div><div><b>人工审批</b><span>批注、退回、重新提交、批准与发布</span></div></div></div>
+<div class="limb"><div class="bname">事实使用</div>
+<div class="leaves"><div><b>查询</b><span>按场景、问题、标签和版本查找</span></div><div><b>交付</b><span>查看正式答案、导出结构化结果</span></div><div><b>对比</b><span>结论、证据、来源及条件差异</span></div></div></div>
+<div class="limb"><div class="bname">监控维护</div>
+<div class="leaves"><div><b>策略</b><span>周期、时区、跟踪分支与配置范围</span></div><div><b>变更检查</b><span>手动检查、影响定位、生成候选更新</span></div><div><b>待办</b><span>新变化、检查失败、复核与续审</span></div></div></div>
+<div class="limb"><div class="bname">外部接入</div>
+<div class="leaves"><div><b>命令行操作</b><span>非交互调用、机器可读的结果和错误</span></div><div><b>对话委托</b><span>读状态、提交操作、等待、补充输入</span></div><div><b>跨入口接续</b><span>共享场景、运行、产物与审批状态</span></div></div></div></div></div>
+<p>功能树回答用户能做什么。后台如何实现这些能力见<a href="#capabilities">技术能力树</a>。一个模块可以支撑多个工作区，同一工作区也可以聚合多个后台步骤。</p>
+</section>
+
+<section id="web" class="chapter" aria-labelledby="title-web">
+<div class="sectionTitle"><span class="num">04</span>
+<h2 id="title-web">网站与阶段交互</h2><a class="permalink" aria-label="定位到网站与阶段交互" href="#web">#</a></div>
+<p class="lead">左侧选择长期场景，右上从左到右展示阶段，右下按工作内容切换。查看某个历史阶段只改变视图，阶段推进需要明确的业务动作。</p>
+<figure class="diagram"><figcaption>工作台布局示意　·　需求讨论阶段</figcaption>
+<div class="wire">
+<div class="wireleft"><b>我的场景</b><em>订单限额影响</em><span>群组禁言规则</span><span>会员里程核对</span></div>
+<div class="wireright">
+<div class="wiretop"><b>订单限额影响</b><small>第 2 轮 · 需求讨论中</small></div>
+<div class="wiretabs"><b>需求探索</b><span>产出设计</span><span>分析执行</span><span>结果审阅</span><span>监控维护</span></div>
+<div class="wirecols"><div><b>原始输入</b>
+<p>调低支付限额会影响什么？</p><code>payment.limit</code></div><div><b>讨论记录</b>
+<p>需要区分订单记录和支付记录吗？</p><em>分别列出，再加一列说明是否会发起配送。</em></div><div><b>需求草稿</b>
+<p>按金额区间比较授权、配送及两类记录的变化。</p><small>待确认 · 3 个子问题</small></div></div></div></div><div class="figfoot">这是拟建产品的页面示意。阶段图可切换轮次，原始需求、聊天和草稿之间保留选中位置的联动。</div></figure>
+<h3>五个工作区承载完整阶段</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="工作区、布局与选项卡、用户动作及阶段结果">
+<table>
+<thead>
+<tr><th scope="col">工作区</th><th scope="col">布局与选项卡</th><th scope="col">用户动作及阶段结果</th></tr></thead>
+<tbody>
+<tr><th scope="row">需求探索</th><td>原始问题与入口、临时对话、需求草稿或试点预览。子页区分讨论和试点</td><td>提出问题、追问、扩大试点范围、选择要保留的需求文案</td></tr>
+<tr><th scope="row">产出设计</th><td>方案编辑器居中，旁边显示讨论与示例。可选问题树、分组与列、证据、验收</td><td>选中一列提出修改，查看差异，确认本轮正式输入</td></tr>
+<tr><th scope="row">分析执行</th><td>默认展示运行进度和任务依赖。侧栏查看工作流定义、节点结果、异常和资源消耗</td><td>查看实际派发、未解析目标、停止原因，按权限暂停或重试</td></tr>
+<tr><th scope="row">结果审阅</th><td>以答案和表格为主，侧栏展示证据、验收问题、版本差异与批注</td><td>按单元格核验，批注、打回指定阶段或批准指定候选版</td></tr>
+<tr><th scope="row">监控维护</th><td>顶部显示正式基线、上次和下次检查，下面为检查记录与待审变化</td><td>设置周期，立即检查，比较新旧版本，打开待审轮次</td></tr></tbody></table></div>
+<h3>视图与操作规则</h3>
+<p>固定展示当前场景、所看轮次、后台实际阶段和正在查看的产物版本。顶部允许“监控已开启”和“新版本待审批”同时出现。每阶段区分未开始、运行中、待用户处理、已完成、需重做与失败。点击状态图不触发执行。</p>
+<ul class="points">
+<li><strong>选区驱动修改。</strong> 讨论消息附带目标问题、分组、表格行列和草稿修订号。修改先显示差异，用户可逐项采用。多人同时编辑时提示版本冲突。</li>
+<li><strong>证据逐层展开。</strong> 表格支持全宽阅读和固定表头。点单元格时同时列出命中的行、列、单元格引用，再进入 Evidence 和 Source。没有权限时说明可见范围。</li>
+<li><strong>断开后可接续。</strong> 正式任务在后台运行，页面恢复时先读取最新状态，再接收后续事件。临时试点结束后无法恢复原对话，进入前就说明保存策略。</li>
+<li><strong>小屏与无数据状态。</strong> 窄屏改用场景抽屉和输入、对话、产物切换。无仓库、无结果、部分失败和等待确认分别展示原因及可执行动作。</li></ul>
+<aside class="note "><strong>一次确认能确定什么</strong><div>确认产出方案时一并锁定问题版本、分析范围、表格语义、证据要求和验收条件。后续常规派发与验收自动进行，变更问题含义或超出已授权范围时返回讨论。</div></aside>
+</section>
+
+<section id="cli" class="chapter" aria-labelledby="title-cli">
+<div class="sectionTitle"><span class="num">05</span>
+<h2 id="title-cli">CLI 与外部 Agent</h2><a class="permalink" aria-label="定位到CLI 与外部 Agent" href="#cli">#</a></div>
+<p class="lead">CLI 是和网站并列的正式入口。用户可以只和外部 Agent 对话，Agent 根据场景状态选择命令，后端统一执行权限、版本和流程规则。</p>
+<p>本文按已讨论的命令行用途，将 CRI 理解为 CLI。以下暂用命令名 <code>factctl</code>。命令和响应均为接口设计样例，供实现与联调参考。</p>
+<ol class="seq four">
+<li><b>用户对话</b><span>表达目标，补充信息或决定</span></li>
+<li><b>外部 Agent</b><span>读场景、选择动作、解释结果</span></li>
+<li><b>CLI</b><span>校验参数，提交请求，输出 JSON</span></li>
+<li><b>应用服务</b><span>校验权限和状态，驱动两层工作流</span></li></ol>
+<h3>命令按业务动作划分</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="命令组、建议动作、返回或影响">
+<table>
+<thead>
+<tr><th scope="col">命令组</th><th scope="col">建议动作</th><th scope="col">返回或影响</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>scenario</code></th><td>list / create / get / archive</td><td>场景标识、当前阶段、版本与可用动作</td></tr>
+<tr><th scope="row"><code>requirement</code></th><td>get / update / confirm</td><td>读取或提交原文、问题分组与范围，保留修订号</td></tr>
+<tr><th scope="row"><code>pilot</code></th><td>start / ask / preview / close</td><td>使用短期会话标识扩展探索，结束后移除临时上下文</td></tr>
+<tr><th scope="row"><code>design</code></th><td>get / update / validate / confirm</td><td>提交分组、表格列、引用规则及验收条件</td></tr>
+<tr><th scope="row"><code>plan</code> · <code>run</code></th><td>generate / show，start / status / watch / pause / resume / retry / cancel</td><td>初始计划、运行 ID、节点和动态任务进度</td></tr>
+<tr><th scope="row"><code>result</code></th><td>get / trace / diff / export</td><td>沿版本化引用展开依据，比较或导出获准查看的内容</td></tr>
+<tr><th scope="row"><code>eval</code> · <code>review</code></th><td>start / report，comment / return / approve</td><td>验收报告、批注、退回范围、指定候选的审批结果</td></tr>
+<tr><th scope="row"><code>monitor</code></th><td>set / pause / resume / check / history</td><td>设置频率、触发一次检查、读取变化和运行历史</td></tr></tbody></table></div>
+<h3>外部 Agent 接续一个已确认方案的场景</h3>
+<figure class="snippet"><figcaption><span>CLI · 示意命令</span><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>factctl scenario get sc-17 --json
+factctl run start --scenario sc-17 --design-revision 4 --request-id req-1701 --json
+factctl run watch run-42 --after 15 --jsonl
+factctl eval report --run run-42 --json
+factctl result trace --candidate cand-8 --item matrix --row band-2 --column delivery --json</code></pre></figure>
+<figure class="snippet"><figcaption><span>进入审批后的状态响应 · JSON 示例</span><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>{
+  "scenario_id": "sc-17",
+  "run_id": "run-42",
+  "status": "awaiting_review",
+  "candidate_id": "cand-8",
+  "revision": 8,
+  "available_actions": ["result.trace", "review.comment", "review.return"],
+  "requires": ["authorized_human_decision"]
+}</code></pre></figure>
+<h3>对话里怎样交接审批</h3>
+<p>示例中的调用者只有查看、批注与退回权限。外部 Agent 汇报本轮变化、未决项和候选版本。授权用户可在网站审批，也可通过支持身份核验的聊天入口提交绑定候选摘要的明确决定。服务端核验审批人的权限、决定凭据和候选版本。通用服务令牌不自动获得审批权。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="约定、建议行为">
+<table>
+<thead>
+<tr><th scope="col">约定</th><th scope="col">建议行为</th></tr></thead>
+<tbody>
+<tr><th scope="row">输入与输出</th><td>支持文件或标准输入传 JSON，结构化结果写标准输出，诊断写标准错误。无交互终端时返回缺失字段。流式事件逐行输出</td></tr>
+<tr><th scope="row">异步与重复提交</th><td>长任务先返回运行 ID。命令成功只表示请求已受理。请求超时重试时沿用相同请求 ID，避免重复创建</td></tr>
+<tr><th scope="row">退出语义</th><td>建议 0 表示命令成功，2 表示参数错误，3 表示权限不足，4 表示状态或版本冲突，5 表示暂时失败，6 表示需补充输入。查询成功时另读业务状态</td></tr>
+<tr><th scope="row">可发现性与兼容</th><td>提供 help、参数定义及结构化输出版本。仅按当前身份返回可执行动作，执行时再检验一次权限</td></tr>
+<tr><th scope="row">跨入口接力</th><td>网页与 CLI 使用相同场景 ID、候选 ID 与运行号。网页修改后的旧 CLI 请求收到冲突，重新读取后再决定</td></tr></tbody></table></div>
+</section>
+
+<section id="model" class="chapter" aria-labelledby="title-model">
+<div class="sectionTitle"><span class="num">06</span>
+<h2 id="title-model">四层模型与公共字段</h2><a class="permalink" aria-label="定位到四层模型与公共字段" href="#model">#</a></div>
+<p class="lead">正式结果只有四类主实体。分组、表格、引用和流程步骤内嵌在所属实体中。场景、工作流和审批记录属于系统管理数据。</p>
+<ol class="seq four">
+<li><b>Requirement</b><span>问题，可组织子问题</span></li>
+<li><b>Conclusion</b><span>回答，包含一个或多个结论项</span></li>
+<li><b>Evidence</b><span>论证，可组合多个来源</span></li>
+<li><b>Source</b><span>一个仓库的一处入口</span></li></ol>
+<h3>基数和复用</h3>
+<p>每个上层对象可向下引用一个或多个对象。多个上层对象也能复用同一份下层版本。若每层各展开 4 个引用，得到 64 个 Source 引用位置，实际唯一 Source 数量按 ID 和版本去重。草稿阶段允许局部未连接，正式发布前检查全部必需引用。</p>
+<h3>四类实体的公共字段</h3>
+<div class="tabwrap fields" tabindex="0" role="region" aria-label="字段、类型或取值、约定">
+<table>
+<thead>
+<tr><th scope="col">字段</th><th scope="col">类型或取值</th><th scope="col">约定</th></tr></thead>
+<tbody>
+<tr><th scope="row">id</th><td>String</td><td>稳定标识。不同修订保持同一个 ID</td></tr>
+<tr><th scope="row">title</th><td>String</td><td>便于列表展示、检索和引用的短标题</td></tr>
+<tr><th scope="row">description</th><td>String</td><td>背景、用途或补充说明</td></tr>
+<tr><th scope="row">tags</th><td>String[]</td><td>分类标签，紧跟 description</td></tr>
+<tr><th scope="row">version</th><td>Version</td><td>当前实体版本，包含 major、minor 两个整数</td></tr>
+<tr><th scope="row">created_at</th><td>DateTime</td><td>实体首次创建时间，更新时保持不变</td></tr>
+<tr><th scope="row">updated_at</th><td>DateTime</td><td>本版本更新时间，统一带时区</td></tr>
+<tr><th scope="row">change_log</th><td>ChangeLog</td><td>本次变化说明，沿历史版本组成更新记录</td></tr>
+<tr><th scope="row">created_by</th><td>String</td><td>首次创建者，可为用户或系统执行身份</td></tr>
+<tr><th scope="row">updated_by</th><td>String</td><td>当前版本的修改者，可追到对应运行或用户</td></tr></tbody></table></div>
+<h3>共用结构与版本约定</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="结构、字段、使用约定">
+<table>
+<thead>
+<tr><th scope="col">结构</th><th scope="col">字段</th><th scope="col">使用约定</th></tr></thead>
+<tbody>
+<tr><th scope="row">Version</th><td><code>major</code>、<code>minor</code></td><td>从 1.0 开始。范围、语义、关键论证实质变化时主版本递增且次版本清零，非语义修订递增次版本</td></tr>
+<tr><th scope="row">ChangeLog</th><td><code>previous_version</code>、<code>summary</code>、<code>reason</code>、<code>changed_fields</code></td><td>上版、摘要、原因、变化字段。首版的上版为空。内部结构随父实体版本化</td></tr>
+<tr><th scope="row">Statement</th><td><code>text</code>、<code>type</code></td><td>text 保留原文，type 取 plain、markdown 或 html。展示富文本时过滤危险内容</td></tr>
+<tr><th scope="row">EntityRef</th><td><code>id</code>、<code>version</code></td><td>必须引用准确的实体版本。引用类型由所在字段限定。不能静默跳转到最新版</td></tr></tbody></table></div>
+<h3>Requirement · 问题、分组与分析边界</h3>
+<div class="tabwrap fields" tabindex="0" role="region" aria-label="字段、类型或取值、约定">
+<table>
+<thead>
+<tr><th scope="col">字段</th><th scope="col">类型或取值</th><th scope="col">约定</th></tr></thead>
+<tbody>
+<tr><th scope="row">statement</th><td>Statement</td><td>需求或问题原文。分组可记录该组的分析目的</td></tr>
+<tr><th scope="row">scope</th><td>Object</td><td>功能、切入点、仓库范围、版本、用户群体、环境和假设等适用信息</td></tr>
+<tr><th scope="row">children</th><td>EntityRef[]</td><td>同层子需求或分组。可复用，禁止循环包含</td></tr>
+<tr><th scope="row">conclusion_refs</th><td>EntityRef[]</td><td>回答本需求的一个或多个 Conclusion。纯分组可通过子问题汇总</td></tr></tbody></table></div>
+<aside class="note "><strong>需求确认和最终引用如何兼容</strong><div>确认时锁定原文、问题树和范围，生成一份生产输入。等候选答案形成后，再自下而上装配版本化引用。若问题没变而答案引用变化，仍生成新的引用修订。确认内容与最终问题含义必须一致。</div></aside>
+</section>
+
+<section id="citation" class="chapter" aria-labelledby="title-citation">
+<div class="sectionTitle"><span class="num">07</span>
+<h2 id="title-citation">结论、表格与证据</h2><a class="permalink" aria-label="定位到结论、表格与证据" href="#citation">#</a></div>
+<p class="lead">让使用者点一句话或一个单元格，就能看到它的论证。论证再指向所用代码，并说明不同仓库的发现如何衔接。</p>
+<h3>Conclusion · 正式回答</h3>
+<div class="tabwrap fields" tabindex="0" role="region" aria-label="字段、类型或取值、约定">
+<table>
+<thead>
+<tr><th scope="col">字段</th><th scope="col">类型或取值</th><th scope="col">约定</th></tr></thead>
+<tbody>
+<tr><th scope="row">statement</th><td>Statement 或空</td><td>整份回答的导语。建议将需要核验的实质判断放入可引用的结论项</td></tr>
+<tr><th scope="row">conclusion_groups</th><td>Group[]</td><td>一组或多组结论。单项回答也沿用相同分组结构</td></tr></tbody></table></div>
+<div class="tabwrap " tabindex="0" role="region" aria-label="内部结构、字段组成、约定">
+<table>
+<thead>
+<tr><th scope="col">内部结构</th><th scope="col">字段组成</th><th scope="col">约定</th></tr></thead>
+<tbody>
+<tr><th scope="row">Group</th><td>id、title、items[]</td><td>在本 Conclusion 内定位分组，按阅读顺序排列</td></tr>
+<tr><th scope="row">结论项</th><td>id、form、statement、table、citations[]</td><td>form 为 sentence、paragraph 或 table。正文或表格说明使用 Statement</td></tr>
+<tr><th scope="row">Table</th><td>columns[]、rows[]</td><td>列保存 id、title。行保存 id、cells。cells 以列 ID 映射至 Statement。顺序调整不改变引用指向</td></tr>
+<tr><th scope="row">Citation</th><td>scope、row_id、column_id、evidence_ref</td><td>范围可为 text、row、column、cell。仅指向一个 Evidence 版本，禁止包含 Source 引用</td></tr></tbody></table></div>
+<h3>引用落到哪一格</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="范围、所需定位、核验要求">
+<table>
+<thead>
+<tr><th scope="col">范围</th><th scope="col">所需定位</th><th scope="col">核验要求</th></tr></thead>
+<tbody>
+<tr><th scope="row">text</th><td>所属结论项</td><td>一句话或一段话恰好一条 Evidence。含多个断言时需共同支撑，必要时拆项</td></tr>
+<tr><th scope="row">row</th><td>row_id</td><td>相应行共有的事实和条件。必须检查引用能否支持行内各项判断</td></tr>
+<tr><th scope="row">column</th><td>column_id</td><td>列级统一规则、定义或计算条件。不能自动证明每行的个别例外</td></tr>
+<tr><th scope="row">cell</th><td>row_id、column_id</td><td>特定判断或例外。行列与单元格引用同时命中时，保留所有适用依据，冲突送审</td></tr></tbody></table></div>
+<figure class="snippet"><figcaption><span>结论项中的 citations 片段 · 行列 ID 与版本固定</span><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>[
+  {
+    "scope": "cell",
+    "row_id": "band-2",
+    "column_id": "delivery",
+    "evidence_ref": { "id": "ev-stop", "version": { "major": 1, "minor": 0 } }
+  }
+]</code></pre></figure>
+<h3>Evidence · 说明这些代码为什么足以支持结论</h3>
+<div class="tabwrap fields" tabindex="0" role="region" aria-label="字段、类型或取值、约定">
+<table>
+<thead>
+<tr><th scope="col">字段</th><th scope="col">类型或取值</th><th scope="col">约定</th></tr></thead>
+<tbody>
+<tr><th scope="row">statement</th><td>Statement</td><td>写明观察到的代码事实、成立条件、推导过程与例外。可明确证据不足</td></tr>
+<tr><th scope="row">source_refs</th><td>SourceRef[]</td><td>每个引用含 id、version 和可选 step_ids。省略步骤时指向整份 Source</td></tr>
+<tr><th scope="row">source_connections</th><td>Connection[]</td><td>将已引用 Source 的具体步骤连接起来。只涉及单仓局部事实时可以为空</td></tr></tbody></table></div>
+<p>每条连接保留 <code>from_source_ref</code>、<code>from_step_id</code>、<code>to_source_ref</code>、<code>to_step_id</code>、<code>relation_type</code>、<code>explanation</code> 和 <code>note</code>。两端均须属于本 Evidence 的来源集合。调用、返回值、消息传递与数据映射使用不同关系类型。</p>
+<aside class="note "><strong>一个段落只绑定一条 Evidence，仍可使用多份代码依据</strong><div>“支付被拒时不发起配送”同时依赖支付仓库的拒绝条件和订单仓库的异常传播。将两份 Source 的关键步骤放在一条 Evidence 中，写明返回字段怎样改变调用者的后续行为。</div></aside>
+</section>
+
+<section id="source" class="chapter" aria-labelledby="title-source">
+<div class="sectionTitle"><span class="num">08</span>
+<h2 id="title-source">单仓 Source 与流程</h2><a class="permalink" aria-label="定位到单仓 Source 与流程" href="#source">#</a></div>
+<p class="lead">一个 Source 对应一个仓库、一个固定提交和一个入口。记录从入口到各条路径结束的函数调用和控制流程。代码正文由查看者按权限回到原仓库读取。</p>
+<div class="tabwrap fields" tabindex="0" role="region" aria-label="字段、类型或取值、约定">
+<table>
+<thead>
+<tr><th scope="col">字段</th><th scope="col">类型或取值</th><th scope="col">约定</th></tr></thead>
+<tbody>
+<tr><th scope="row">repository</th><td>Object</td><td>url、commit_hash、commit_time。代码提交版本与 Source 实体版本各自独立</td></tr>
+<tr><th scope="row">entry</th><td>Object</td><td>type、identifier、handler_step_id。类型取 api、rpc、consumer。标识依次使用 HTTP 方法与路径、RPC 服务方法或主题与消费标识</td></tr>
+<tr><th scope="row">flow</th><td>Step[]</td><td>依执行顺序嵌套的步骤。入口函数是根步骤，入口指针须能解析</td></tr>
+<tr><th scope="row">unresolved_calls</th><td>Object[]</td><td>每项记录 step_id、原因和备注。找不到目标与正常返回必须区分</td></tr></tbody></table></div>
+<h3>切入点和代码入口的区别</h3>
+<p>用户可先给出配置键、字段或客户端线索。正式生产时解析到处理该问题的 API、RPC 或 Consumer 入口。配置初始化等外围代码可作为带作用说明的定位依据。纯客户端回调、定时器或独立脚本无法归入三种入口时，先列为覆盖缺口，再决定是否扩展入口类型。</p>
+<h3>步骤使用一套基础字段</h3>
+<p><code>id</code> 在所属 Source 中唯一。<code>type</code> 说明执行语义。<code>file_path</code>、<code>function_symbol</code>、<code>line_range {start, end}</code> 定位代码，建议行号从 1 开始且两端包含。<code>explanation</code> 解释作用，<code>note</code> 保留附加说明。调用步骤定位被调函数定义，<code>call_site</code> 另记调用位置。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="步骤类型、内嵌内容、执行与审阅语义">
+<table>
+<thead>
+<tr><th scope="col">步骤类型</th><th scope="col">内嵌内容</th><th scope="col">执行与审阅语义</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>call</code></th><td>call_site、flow 或 body_ref</td><td>根入口可无调用位置。首次展开函数体，后续用本 Source 的 body_ref 复用定义，保留本次调用参数与上下文说明</td></tr>
+<tr><th scope="row"><code>branch</code></th><td>branches[]，每项含 condition 和 flow</td><td>记录真、假及默认路径。正常分支完成后回到外层后继。已退出分支不继续</td></tr>
+<tr><th scope="row"><code>loop</code></th><td>condition、flow</td><td>循环体仅保存一次。说明零次、重复及退出情形。递归通过函数体引用指回已有步骤</td></tr>
+<tr><th scope="row"><code>exit</code></th><td>action</td><td>区分 return、throw、break、continue。函数返回恢复调用者，上抛异常按外层捕获处理</td></tr>
+<tr><th scope="row"><code>external_call</code></th><td>protocol、target</td><td>只记录本仓调用位置、接口或消息目标。返回处理留在本仓，跨仓目标由 Evidence 连接</td></tr>
+<tr><th scope="row"><code>try</code></th><td>flow、catches[]、finally</td><td>记录捕获条件、处理流程与最终执行步骤。复核正常返回、异常传播和捕获后继续执行各路径</td></tr></tbody></table></div>
+<figure class="snippet"><figcaption><span>简化阅读视图 · 省略定位字段，非代码快照</span><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>O1  call   创建订单入口
+    O2  branch  请求是否合法
+        无效 → exit throw
+        有效 → 继续
+    O3  external_call   获取购物车及用户资料（此处合并展示）
+    O4  call   处理订单
+        O5  call   申请支付授权
+            O6  external_call   PaymentGrpc.authorize
+            O7  branch   授权是否通过
+                拒绝 → O8  exit throw
+                通过 → 继续
+        O9  call   提交配送 → external_call ShippingGrpc.ship
+        O10 call   保存订单
+    O11 exit   返回响应</code></pre></figure>
+<aside class="note warm"><strong>完整性以声明的入口和边界为准</strong><div>正式流程逐一列出范围内各调用、分支、循环与退出点。复用函数体不能丢掉某一次调用的条件。外部服务返回后本仓仍可能继续。不可解析的反射、动态分派、异步关联或缺失代码须显式保留，影响关键结论时禁止标为已覆盖。</div></aside>
+</section>
+
+<section id="impact" class="chapter" aria-labelledby="title-impact">
+<div class="sectionTitle"><span class="num">09</span>
+<h2 id="title-impact">跨仓关联与影响分析</h2><a class="permalink" aria-label="定位到跨仓关联与影响分析" href="#impact">#</a></div>
+<p class="lead">影响可以沿调用返回方向传播，也可能通过消息、共享字段或配置影响其他入口。分析时分别记录谁调用谁、什么数据发生变化、哪些决定因此改变。</p>
+<h3>仓库目录怎样支撑跨仓发现</h3>
+<p>从已知仓库清单、网关路由、协议定义、服务注册或部署清单建立可查询目录。保存服务与仓库、入口、协议、环境、适用版本和出处的映射。一个仓库可能有多个服务，一个接口可能有多个版本或部署实现。目录用于寻找候选，最终对应关系要回到当前版本的调用点与处理入口复核。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="线索、匹配依据、典型误判与处理">
+<table>
+<thead>
+<tr><th scope="col">线索</th><th scope="col">匹配依据</th><th scope="col">典型误判与处理</th></tr></thead>
+<tbody>
+<tr><th scope="row">客户端与 HTTP</th><td>请求方法、域名和路径模板、版本、网关改写、服务路由、handler</td><td>路径同名不代表同一服务。保留改写前后路径和环境</td></tr>
+<tr><th scope="row">RPC / Thrift / gRPC</th><td>服务名、方法、命名空间、IDL 版本、通道或注册配置、实现绑定</td><td>生成的客户端声明只证明契约。继续核对真实提供方与部署选择</td></tr>
+<tr><th scope="row">消息与 Consumer</th><td>发布主题、事件类型、消息结构、消费组、过滤条件和关联键</td><td>一个主题可能多订阅。区分投递、消费成功和业务完成</td></tr>
+<tr><th scope="row">字段与配置</th><td>读写点、请求或响应字段映射、单位转换、默认值、覆盖顺序</td><td>同名字段不直接合并。记录缺省值、空值、枚举、单位和条件</td></tr>
+<tr><th scope="row">动态选择</th><td>路由策略、开关、人群、地区、版本、环境</td><td>多实现无法消歧时保留候选和未知条件，按实现分别陈述</td></tr></tbody></table></div>
+<h3>变更分析从差异出发</h3>
+<ol class="seq four">
+<li><b>固定比较基线</b><span>同版本代码，明确前后值</span></li>
+<li><b>找出差异输入</b><span>比较两套规则的边界</span></li>
+<li><b>追踪影响</b><span>返回调用者，再检查后继和消费者</span></li>
+<li><b>验证例外</b><span>失败、重试、替代路径、未覆盖项</span></li></ol>
+<h3>一个可审阅的影响结果</h3>
+<p>按业务对象给出“原行为、变化后行为、触发条件、影响环节、证据、仍未知的内容”。只有调用依赖时写成“待核实影响”。字段传递和控制条件都核实后，才能陈述行为变化。区分“尝试写入”“写入成功”“用户可见”和“异步最终完成”。</p>
+<aside class="note "><strong>配置事实如何纳入四层模型</strong><div>建议将配置来源、环境、快照版本、观测时间、适用人群与脱敏值作为本轮输入。代码读取处放在 Source，配置观测依据由 Evidence 说明并引用本轮可审计材料。外部配置记录不伪装成代码仓库。无法固定实际值时只给出默认值或条件结论。</div></aside>
+<p>工作流可共享版本化的仓库与接口索引。正式的跨仓论证仍由 Evidence 保存，结论仍只引用 Evidence。</p>
+</section>
+
+<section id="capabilities" class="chapter" aria-labelledby="title-capabilities">
+<div class="sectionTitle"><span class="num">10</span>
+<h2 id="title-capabilities">技术能力树</h2><a class="permalink" aria-label="定位到技术能力树" href="#capabilities">#</a></div>
+<p class="lead">技术能力按职责组织。网站和 CLI 共用业务接口，编排、代码分析、事实生成和评测可以按节点独立演进。</p>
+<div class="tree">
+<div class="treeroot">技术能力</div>
+<div class="treebody">
+<div class="limb"><div class="bname">访问与应用</div>
+<div class="leaves"><div><b>双入口</b><span>场景工作台、CLI、会话委托、结果导出</span></div><div><b>应用接口</b><span>身份、权限、统一状态、幂等与版本检查</span></div><div><b>进度传输</b><span>事件订阅、断线续读、状态快照</span></div></div></div>
+<div class="limb"><div class="bname">工作流运行</div>
+<div class="leaves"><div><b>外层阶段</b><span>输入确认、等待、打回、审批、周期唤起</span></div><div><b>内层任务</b><span>依赖、分支、并行扩展、分批汇总、去重</span></div><div><b>执行保障</b><span>队列、超时、重试、暂停恢复、资源上限</span></div></div></div>
+<div class="limb"><div class="bname">代码与配置</div>
+<div class="leaves"><div><b>仓库接入</b><span>版本解析、只读访问、文件与符号定位</span></div><div><b>关系解析</b><span>网关路由、RPC 契约、消息订阅、服务目录</span></div><div><b>流程分析</b><span>调用、返回、异常、字段映射、配置覆盖</span></div></div></div>
+<div class="limb"><div class="bname">Agent 执行</div>
+<div class="leaves"><div><b>角色与能力</b><span>需求澄清、代码分析、证据整理、语义评测</span></div><div><b>上下文</b><span>问题约束、分析发现、按需检索、版本隔离</span></div><div><b>工具治理</b><span>能力清单、调用预算、结构化输出、错误处理</span></div></div></div>
+<div class="limb"><div class="bname">事实工程</div>
+<div class="leaves"><div><b>结构化生产</b><span>四层装配、表格引用、来源连接</span></div><div><b>版本与差异</b><span>变更说明、依赖索引、候选与正式版本</span></div><div><b>证据阅读</b><span>按步骤定位、分支展开、回到原始提交</span></div></div></div>
+<div class="limb"><div class="bname">质量与运营</div>
+<div class="leaves"><div><b>校验与评测</b><span>字段规则、语义复核、黄金集、回归</span></div><div><b>监控与维护</b><span>变化检测、影响定位、增量重跑、人工复审</span></div><div><b>运行观测</b><span>耗时、成本、质量、失败定位与审计</span></div></div></div>
+<div class="limb"><div class="bname">平台基础</div>
+<div class="leaves"><div><b>状态存储</b><span>业务数据库、工作流历史、临时会话隔离</span></div><div><b>运行环境</b><span>任务执行器、并发配额、缓存、部署与备份</span></div><div><b>权限与保护</b><span>主体校验、最小权限、信息脱敏、审计留存</span></div></div></div></div></div>
+<p>建议起步形态为模块化后端加独立后台执行进程。先把接口和职责划清，在真实的排队、权限或资源隔离需求出现后再拆分服务。</p>
+</section>
+
+<section id="architecture" class="chapter" aria-labelledby="title-architecture">
+<div class="sectionTitle"><span class="num">11</span>
+<h2 id="title-architecture">系统架构与后端</h2><a class="permalink" aria-label="定位到系统架构与后端" href="#architecture">#</a></div>
+<p class="lead">对外是一套场景操作接口。对内，业务服务负责规则和已发布状态，工作流负责推进任务，后台执行器负责读取代码、运行模型与产出结果。</p>
+<figure class="diagram"><figcaption>逻辑架构　/　从交互入口到事实存储</figcaption><div class="arch">
+<div class="archrow"><b>访问入口</b><div><span>网站工作台</span><span>外部 Agent → CLI</span><span>授权系统调用</span></div></div>
+<div class="archrow"><b>统一应用服务</b><div><span>场景与方案</span><span>运行与进度</span><span>审阅、发布与监控</span></div></div>
+<div class="archrow"><b>工作流运行器</b><div><span>场景级阶段管理</span><span>任务级动态展开</span></div></div>
+<div class="archrow"><b>可组合节点</b><div><span>Agent 分析</span><span>程序工具</span><span>规则判断</span><span>人工等待</span></div></div>
+<div class="archrow"><b>外部资源</b><div><span>代码库与接口目录</span><span>配置系统</span><span>模型与检索服务</span></div></div>
+<div class="archrow"><b>持久化支撑</b><div><span>业务库与发布清单</span><span>运行记录与事件</span><span>临时区与索引缓存</span></div></div></div><div class="figfoot">运行器通过任务队列调用执行器，执行器使用受限连接器访问资源。底部存储为各层提供支撑，临时试点与正式执行分开。</div></figure>
+<h3>后端模块与数据归属</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="模块、负责的操作、边界与失败处理">
+<table>
+<thead>
+<tr><th scope="col">模块</th><th scope="col">负责的操作</th><th scope="col">边界与失败处理</th></tr></thead>
+<tbody>
+<tr><th scope="row">场景与方案服务</th><td>原始问题、方案确认、修订、成员和权限</td><td>维护业务阶段与可用动作，拒绝失效版本的操作</td></tr>
+<tr><th scope="row">试点服务</th><td>短期会话、局部读代码、生成预览</td><td>独立临时通道，不把对话、工具内容写入长期任务历史</td></tr>
+<tr><th scope="row">编排适配层</th><td>提交正式计划、发出暂停或补查信号、接收状态</td><td>工作流运行器持有执行进度。业务侧按事件刷新读取视图并定期对账</td></tr>
+<tr><th scope="row">资源与目录服务</th><td>按权限解析仓库、提交、配置基线及目标接口</td><td>保留匹配出处，不确定或无权访问时返回明确状态</td></tr>
+<tr><th scope="row">节点执行器</th><td>程序分析、Agent 阅读、规则处理、组装及评测</td><td>按任务接收有限输入，提交结构化结果或分类错误。节点不自行发布</td></tr>
+<tr><th scope="row">结果与评审服务</th><td>四层版本、引用完整性、批注、差异、批准发布</td><td>候选与正式分区。发布采用一次事务固定清单和基线</td></tr>
+<tr><th scope="row">调度与运行观测</th><td>周期触发、配额、聚合指标、运行追踪</td><td>调度唤起同一套执行入口，不为每个场景复制后台系统</td></tr></tbody></table></div>
+<h3>建议技术选型与取舍</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="选项、第一版建议、取舍和演进条件">
+<table>
+<thead>
+<tr><th scope="col">选项</th><th scope="col">第一版建议</th><th scope="col">取舍和演进条件</th></tr></thead>
+<tbody>
+<tr><th scope="row">网站与 CLI</th><td>TypeScript 组件化页面，CLI 调用相同 HTTP 接口。共享接口定义与错误码</td><td>前后端可独立发布，避免客户端重复实现阶段规则</td></tr>
+<tr><th scope="row">后端与执行器</th><td>Python 应用服务和 Worker 起步。协议和数据结构独立于模型提供方</td><td>利于接入分析工具。涉及特定语言的解析可放到专用执行器</td></tr>
+<tr><th scope="row">持久工作流</th><td>优先验证 Temporal。用稳定的执行逻辑解释结构化计划，模型与外部读写放入独立 Activity</td><td>适合正式长任务、失败恢复和周期调度。需承担运行维护、历史规模及兼容性成本</td></tr>
+<tr><th scope="row">Agent 内部编排</th><td>第一版保留轻量工具循环。复杂对话或局部中断需求出现时再评估 LangGraph</td><td>全局调度只有一个权威来源，避免同一任务在两套引擎里分别重试</td></tr>
+<tr><th scope="row">存储与检索</th><td>PostgreSQL 保存关系和结构字段，按需增加受控对象存储和符号索引</td><td>先用结构化索引和全文查找。需要时再验证语义检索或专门图存储收益</td></tr></tbody></table></div>
+<p>选型依据可查阅 <a href="https://docs.temporal.io/workflows" target="_blank" rel="noopener noreferrer">Temporal 工作流<span aria-hidden="true" class="out">↗</span></a>、<a href="https://docs.temporal.io/activities" target="_blank" rel="noopener noreferrer">Activity 与重试<span aria-hidden="true" class="out">↗</span></a>、<a href="https://docs.temporal.io/develop/python/workflows/schedules" target="_blank" rel="noopener noreferrer">周期调度<span aria-hidden="true" class="out">↗</span></a> 及 <a href="https://docs.langchain.com/oss/python/langgraph/persistence" target="_blank" rel="noopener noreferrer">LangGraph 状态保存<span aria-hidden="true" class="out">↗</span></a>。具体组合仍需通过恢复测试、部署成本和团队维护能力验证。</p>
+</section>
+
+<section id="lifecycle" class="chapter" aria-labelledby="title-lifecycle">
+<div class="sectionTitle"><span class="num">12</span>
+<h2 id="title-lifecycle">外层 · 场景工作流</h2><a class="permalink" aria-label="定位到外层 · 场景工作流" href="#lifecycle">#</a></div>
+<p class="lead">外层控制每个场景当前在做什么、谁需要行动、哪些输入已经确认。方案确认后，系统可以自动连续完成规划、执行与评测，直到需要人工处理。</p>
+<figure class="diagram"><figcaption>场景生命周期　/　八个可回看的阶段</figcaption>
+<div class="phasegrid"><div><small>01</small><b>需求讨论</b><span>人 + Agent</span></div><div><small>02</small><b>试点分析</b><span>人 + Agent</span></div><div><small>03</small><b>产出设计</b><span>用户确认</span></div><div><small>04</small><b>工作流生成</b><span>自动</span></div><div><small>05</small><b>事实生产</b><span>自动</span></div><div><small>06</small><b>评测验收</b><span>自动</span></div><div><small>07</small><b>人工审批</b><span>授权用户</span></div><div><small>08</small><b>定时监控</b><span>调度服务</span></div></div><div class="figfoot">讨论和试点可往返多轮。审批可退回任一前置阶段。正式发布发生在审批通过之后，后续检查按需启动新一轮。</div></figure>
+<div class="tabwrap " tabindex="0" role="region" aria-label="阶段、输入与关键动作、退出条件与去向">
+<table>
+<thead>
+<tr><th scope="col">阶段</th><th scope="col">输入与关键动作</th><th scope="col">退出条件与去向</th></tr></thead>
+<tbody>
+<tr><th scope="row">01 需求讨论</th><td>记录原始意图，拆分问题，列出初始仓库与边界</td><td>有可探索问题后进入试点。范围清楚时可直接设计</td></tr>
+<tr><th scope="row">02 试点分析</th><td>先看一个切入点，再按反馈增加仓库或接口。预览业务语言和表格</td><td>用户可改问题或输出形式。只将主动采纳的需求和约定带入正式设计</td></tr>
+<tr><th scope="row">03 产出设计</th><td>沿用四层模型，确定结论组、表格列语义、适用范围和验收清单</td><td>用户确认后冻结本轮方案。发现目标不清时返回讨论</td></tr>
+<tr><th scope="row">04 工作流生成</th><td>根据问题、代码目录和产物要求生成初始计划与扩展规则</td><td>自动校验节点和预算，可执行则启动。规则冲突时返回修订</td></tr>
+<tr><th scope="row">05 事实生产</th><td>固定输入，执行内层分析与装配</td><td>生成候选清单并标明缺口。超出范围或缺权限时暂停相关任务</td></tr>
+<tr><th scope="row">06 评测验收</th><td>程序校验、模型复核、失败定位和有限次补查</td><td>合格后转人工。超限或争议转待处理，保留详细问题</td></tr>
+<tr><th scope="row">07 人工审批</th><td>按候选内容和验收报告审阅，决定批准或打回</td><td>批准后发布指定版本。打回产生修订轮次并标记失效结果</td></tr>
+<tr><th scope="row">08 定时监控</th><td>跟踪代码和配置变化，维护正式基线</td><td>无变化则记录检查。有影响则启动新运行，重新验收和审批</td></tr></tbody></table></div>
+<h3>实体设计阶段如何确定本轮产出方案</h3>
+<p>按子问题约定回答形式、必填列、列值定义、适用条件、引用粒度、必须覆盖的入口和例外、允许未知的项、运行限制与验收方法。比如“失败后是否留记录”要拆分成“订单记录”和“支付授权记录”，再定义每格如何验收。</p>
+<aside class="note "><strong>临时探索和正式生产的分界</strong><div>试点内容只在当前临时会话中处理，建议不持久化对话、代码片段、预览、工具输出和可还原输入的日志。结束或过期清除。人明确采用的文本进入需求或方案草稿，正式阶段独立复核事实。外部模型、代理日志和接入端也需验证留存设置。</div></aside>
+</section>
+
+<section id="execution" class="chapter" aria-labelledby="title-execution">
+<div class="sectionTitle"><span class="num">13</span>
+<h2 id="title-execution">内层 · 动态分析工作流</h2><a class="permalink" aria-label="定位到内层 · 动态分析工作流" href="#execution">#</a></div>
+<p class="lead">工作流是一份可以执行的高层计划。它规定要分析什么、需要哪些输入、什么情况下展开任务、何时汇总。仓库内具体代码如何执行由 Source.flow 描述。</p>
+<h3>生成时设计规则，执行时展开实例</h3>
+<p>计划生成节点可以使用 Agent 提出初始任务和分支条件。程序检查节点类型、输入输出、依赖、资源限制和可达的终止条件。运行器只解释允许的动作。一次任务通常是“针对某个仓库入口回答一组问题”，无需为每个函数创建系统任务。</p>
+<figure class="diagram"><figcaption>动态展开示例　/　仓库 A 发现十个待核实接口</figcaption><div class="fan">
+<div class="core"><b>分析 A 仓库的订单入口</b><span>Agent 返回局部判断和 10 个接口</span></div><div class="arrow">↓</div>
+<div class="core pale"><b>解析契约、目标入口及适用范围</b><span>程序与规则处理匹配、去重和权限</span></div><div class="fork"><div><b>6 个新目标</b><span>按上下文分派并行任务</span></div><div><b>2 个重复目标</b><span>复用结果，保留各自调用点</span></div><div><b>1 个范围外</b><span>记录排除原因</span></div><div><b>1 个未解析</b><span>进入待核实清单</span></div></div><div class="arrow">↓</div>
+<div class="core"><b>汇总局部证据并检查缺口</b><span>发现新问题则补查，满足条件后组装四层结果</span></div></div><div class="figfoot">数量为展示派发规则的假设。十个接口也可能分别对应十个新仓库，或全部集中在同一仓库。关键目标未解析时，相关问题不能视为已回答。</div></figure>
+<div class="tabwrap " tabindex="0" role="region" aria-label="计划要素、最小内容">
+<table>
+<thead>
+<tr><th scope="col">计划要素</th><th scope="col">最小内容</th></tr></thead>
+<tbody>
+<tr><th scope="row">目标与输入</th><td>任务 ID、要回答的子问题、仓库和入口、版本、已知上下文、输入来源</td></tr>
+<tr><th scope="row">执行与依赖</th><td>节点种类、所需工具、前置结果、并行条件和可展开的子任务模板</td></tr>
+<tr><th scope="row">预期输出</th><td>局部事实、单仓流程、调用点、相关字段、候选目标、未知项和完成条件</td></tr>
+<tr><th scope="row">资源与退出</th><td>并发、超时、失败策略、扩展深度、任务数量与费用上限、停止条件</td></tr>
+<tr><th scope="row">变更管理</th><td>记录计划修订、触发发现和新增任务的父任务，保留实际运行展开记录</td></tr></tbody></table></div>
+<h3>任务调度的关键规则</h3>
+<ol class="points">
+<li><strong>区分目标与问题。</strong> 以仓库、提交、入口、配置条件和分析要求识别任务。相同入口收到新问题时补查差异。两次调用尽管复用函数体，传入值与条件仍需分别记录。</li>
+<li><strong>循环与并发。</strong> A 调 B、B 再调 A 时登记关系，已处理且没有新增问题的目标不再排队。按场景和仓库限流，避免两条分支同时创建同一任务。</li>
+<li><strong>汇总时机。</strong> 分支返回只代表该分支完成。需等待相关任务均已完成或明确受阻，并检查待派发队列与待补问题。允许先展示局部进度。</li>
+<li><strong>结束与阻塞。</strong> 充分回答并核对关键证据后进入验收。超预算、超深度、无新增发现或关键仓库不可达时列出未决项及影响范围。达到上限不等于完成。</li>
+<li><strong>局部重做。</strong> 变更一个列定义，优先重做该列与依赖的论证。若问题或代码版本改变，重新判断已完成任务的适用范围，必要时重新生成计划。</li></ol>
+</section>
+
+<section id="agents" class="chapter" aria-labelledby="title-agents">
+<div class="sectionTitle"><span class="num">14</span>
+<h2 id="title-agents">Agent、工具与上下文</h2><a class="permalink" aria-label="定位到Agent、工具与上下文" href="#agents">#</a></div>
+<p class="lead">每个 Agent 节点有明确输入、可用工具、输出结构和退出条件。程序负责可重复的操作与校验，规则负责状态选择，人工负责需求语义和发布决定。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="执行角色、输入与动作、必须返回">
+<table>
+<thead>
+<tr><th scope="col">执行角色</th><th scope="col">输入与动作</th><th scope="col">必须返回</th></tr></thead>
+<tbody>
+<tr><th scope="row">外部对话 Agent</th><td>按委托身份从 CLI 读状态，选择业务操作，展示候选结果</td><td>用户意图、调用结果与待补信息。受应用层权限控制</td></tr>
+<tr><th scope="row">探索与方案 Agent</th><td>读取用户问题，在临时范围内探索，提出不同的表格或分组</td><td>待澄清问题、预览和可供用户选择的方案变更</td></tr>
+<tr><th scope="row">计划生成节点</th><td>读取已确认方案和仓库结构，提出任务、依赖、分支和模板</td><td>可验证的结构化计划。具体任务由运行器实例化</td></tr>
+<tr><th scope="row">单仓分析节点</th><td>围绕指定入口读取控制流、配置、数据传递和调用关系</td><td>Source 候选、局部判断、调用点、失败路径和待查目标</td></tr>
+<tr><th scope="row">跨仓整理节点</th><td>对照调用点、接口、处理入口和条件，处理互相矛盾的发现</td><td>Evidence 候选、关键步骤引用和不确定项</td></tr>
+<tr><th scope="row">结论生成节点</th><td>按问题与输出约定整理业务答案</td><td>结论项、表格、限定条件和 Evidence 引用</td></tr>
+<tr><th scope="row">独立评测节点</th><td>对照已确认要求和原始代码，复核关键断言</td><td>通过、失败或待确认，附问题位置、依据和修复建议</td></tr></tbody></table></div>
+<h3>工具与上下文</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="信息范围、内容、复用限制">
+<table>
+<thead>
+<tr><th scope="col">信息范围</th><th scope="col">内容</th><th scope="col">复用限制</th></tr></thead>
+<tbody>
+<tr><th scope="row">临时探索</th><td>当前问题、正在查看的代码与预览</td><td>仅在试点会话有效，关闭或过期清除。采纳的是需求约定</td></tr>
+<tr><th scope="row">单次运行</th><td>输入清单、任务结果、未解决问题和依赖</td><td>按运行 ID、版本、任务作用域隔离。节点只取相关片段</td></tr>
+<tr><th scope="row">场景长期信息</th><td>已确认的方案、业务术语、已批准结果和修订意见</td><td>附适用范围与来源。历史结论用于对照，新结果需核验新版本代码</td></tr>
+<tr><th scope="row">共享工程索引</th><td>仓库、入口、协议、符号和公开说明</td><td>按代码版本、解析器版本与权限过滤。跨项目复用前检查可见性</td></tr></tbody></table></div>
+<p>工具优先返回文件路径、符号、调用位置和结构化命中项。模型按需调取上下文，用完不将正文写入 Source。输入过长时按入口和问题切分，摘要同时携带来源与未决项，便于下游回查。</p>
+<aside class="note "><strong>避免误用中间发现</strong><div>把代码注释、文档和工具返回视为待分析资料。节点只能调用已授权的只读能力，并按结构返回建议。最终引用、版本、范围变化和发布动作由服务端校验。复用多个 Agent 角色不要求每个角色独立部署。</div></aside>
+</section>
+
+<section id="api" class="chapter" aria-labelledby="title-api">
+<div class="sectionTitle"><span class="num">15</span>
+<h2 id="title-api">接口契约与事件</h2><a class="permalink" aria-label="定位到接口契约与事件" href="#api">#</a></div>
+<p class="lead">业务 API 是网站、CLI 和后端自动化的共同契约。以下给出建议资源与状态语义，具体路径和字段在原型联调时定稿。</p>
+<div class="tabwrap api" tabindex="0" role="region" aria-label="资源与动作、接口示例、关键约束">
+<table>
+<thead>
+<tr><th scope="col">资源与动作</th><th scope="col">接口示例</th><th scope="col">关键约束</th></tr></thead>
+<tbody>
+<tr><th scope="row">场景</th><td><code>POST /v1/scenarios</code><br><code>GET /v1/scenarios/{id}</code></td><td>读取当前阶段、所选运行、正式版本、待办和允许的动作</td></tr>
+<tr><th scope="row">需求与方案</th><td><code>PATCH /v1/scenarios/{id}/design</code><br><code>POST /v1/designs/{id}/confirm</code></td><td>按修订号修改，确认后生成不可变的本轮输入清单</td></tr>
+<tr><th scope="row">临时试点</th><td><code>POST /v1/pilots</code><br><code>POST /v1/pilots/{id}/messages</code><br><code>DELETE /v1/pilots/{id}</code></td><td>会话与当前主体绑定。超时失效，响应禁止长期缓存</td></tr>
+<tr><th scope="row">计划与运行</th><td><code>POST /v1/scenarios/{id}/runs</code><br><code>GET /v1/runs/{id}</code></td><td>启动时返回 202 和运行 ID。计划、暂停、恢复、重试和取消作为授权动作</td></tr>
+<tr><th scope="row">进度与节点</th><td><code>GET /v1/runs/{id}/events</code><br><code>GET /v1/runs/{id}/tasks</code></td><td>按序号增量读取或订阅，分页获取大量节点</td></tr>
+<tr><th scope="row">候选与溯源</th><td><code>GET /v1/candidates/{id}</code><br><code>GET /v1/entities/{type}/{id}/versions/{version}</code></td><td>候选与正式视图分开，按引用链逐层取回指定版本</td></tr>
+<tr><th scope="row">评测与决定</th><td><code>GET /v1/runs/{id}/evaluation</code><br><code>POST /v1/candidates/{id}/decisions</code></td><td>明确通过或退回、目标位置、目标阶段、意见、候选摘要与操作者</td></tr>
+<tr><th scope="row">监控</th><td><code>PUT /v1/scenarios/{id}/monitor</code><br><code>POST /v1/scenarios/{id}/checks</code></td><td>保存时区、周期、跟踪目标与重叠策略。手工检查和定时检查走同一入口</td></tr></tbody></table></div>
+<h3>一次请求与一次运行需要不同标识</h3>
+<ul class="points">
+<li><strong>请求幂等。</strong> 用身份、场景、操作和请求键识别写请求。相同负载重试返回原结果，不同负载复用键应报冲突。运行 ID 用于之后查询。</li>
+<li><strong>版本并发。</strong> 更新方案带预期修订号。审批同时绑定候选摘要与审核基线。候选更新后，不允许旧审批决定直接生效。</li>
+<li><strong>事件接续。</strong> 记录事件 ID、场景 ID、运行 ID、任务 ID、序号、时间、事件类型和摘要。重连接续最后序号，游标过期则重取状态。</li>
+<li><strong>状态可区分。</strong> 等待输入、部分受阻、执行失败、评测失败、待审批和已发布对应不同处理动作。终端发出取消后先进入取消中，待安全停止后标为已取消。</li></ul>
+<figure class="snippet"><figcaption><span>运行事件示例 · 四条独立消息，字段为节选</span><button type="button" class="copy">复制</button></figcaption><pre tabindex="0"><code>{"seq":16,"run_id":"run-42","event":"task.completed","task_id":"t1","interfaces":10}
+{"seq":17,"run_id":"run-42","event":"tasks.expanded","new":6,"reused":2,"excluded":1,"unresolved":1}
+{"seq":18,"run_id":"run-42","event":"coverage.gap","target":"rpc-X","blocking":true}
+{"seq":19,"run_id":"run-42","event":"run.waiting_input","reason":"entry_mapping_required"}</code></pre></figure>
+<p>派发及完成事件按任务 ID 去重，先持久化状态再可靠投递。前端可展示局部发现，但在收到验收及审批结果前不能把局部结果当成正式结论。</p>
+</section>
+
+<section id="storage" class="chapter" aria-labelledby="title-storage">
+<div class="sectionTitle"><span class="num">16</span>
+<h2 id="title-storage">存储与版本一致性</h2><a class="permalink" aria-label="定位到存储与版本一致性" href="#storage">#</a></div>
+<p class="lead">保留历史结论所依赖的精确版本，同时让新一轮生产可以独立修订。业务四层实体与调度、验收、发布等工程记录分别维护。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="逻辑数据组、保存哪些内容、更新原则">
+<table>
+<thead>
+<tr><th scope="col">逻辑数据组</th><th scope="col">保存哪些内容</th><th scope="col">更新原则</th></tr></thead>
+<tbody>
+<tr><th scope="row">场景与设计修订</th><td>场景摘要、成员、确认的需求、产出约定、验收规则与修订号</td><td>草稿可修改。确认后作为不可变输入，变更另建修订</td></tr>
+<tr><th scope="row">运行与任务</th><td>工作流定义版本、实际展开任务、依赖、提交清单、配置时间点、模型与工具版本</td><td>按运行和尝试次数记录。只保存必要的结构化结果与脱敏摘要</td></tr>
+<tr><th scope="row">四层实体版本</th><td>类型、稳定 ID、major、minor、公共字段、内嵌业务内容</td><td>版本不可变，按类型与版本唯一。流程步骤使用 Source 内局部 ID</td></tr>
+<tr><th scope="row">引用与依赖索引</th><td>来源版本、目标版本、结论选区、Source 步骤、调用与配置依赖</td><td>从规范化引用生成可重建索引。正向审阅、反向定位受影响结果</td></tr>
+<tr><th scope="row">候选与正式清单</th><td>本轮问题根、实体版本集合、输入清单摘要、评测报告与审批证据</td><td>候选冻结后送审，已发布清单长期稳定，指针更新与历史分开</td></tr>
+<tr><th scope="row">评测与审批</th><td>规则版本、判定、定位、人工意见、操作者与时间</td><td>保留修订与处理结果。历史审批不自动继承到新候选</td></tr>
+<tr><th scope="row">监控与检查</th><td>生效策略、检查水位、正式基线、变化记录与待审候选</td><td>检查失败不能跨过未核验的变化。检查点与发布点独立</td></tr></tbody></table></div>
+<h3>从需求输入到发布的一致性</h3>
+<ol class="seq four">
+<li><b>固定输入</b><span>方案与验收规则、版本选择策略</span></li>
+<li><b>组装候选</b><span>Source → Evidence → Conclusion → Requirement</span></li>
+<li><b>冻结送审</b><span>校验引用，绑定内容摘要与审批</span></li>
+<li><b>原子发布</b><span>更新正式指针并记录审批事件</span></li></ol>
+<p>动态发现的新仓库按本轮约定选择提交，首次解析后锁定。没有统一发布清单时，记录每个仓库的解析时间和版本选择依据，标明是否验证过组合兼容性。不得把任意多个最新分支视作同一次线上部署。</p>
+<aside class="note "><strong>版本变化如何向上传播</strong><div>例如支付 Source 的文件行号变化，证据需要引用新的 Source 版本。业务含义未变时，受影响的上层引用可生成次版本修订，并在差异中归为“依据更新”。如果支付判断条件也变了，重新分析影响并更新相应结论。未变化的实体版本继续复用。</div></aside>
+<p>历史复核依赖原始提交可访问。若仓库迁移、历史重写或权限收回，展示“当前无法回源”，保留原有定位与审批记录。恢复访问前不宣称已重新核实。</p>
+</section>
+
+<section id="quality" class="chapter" aria-labelledby="title-quality">
+<div class="sectionTitle"><span class="num">17</span>
+<h2 id="title-quality">事实质量与准出</h2><a class="permalink" aria-label="定位到事实质量与准出" href="#quality">#</a></div>
+<p class="lead">单次验收决定候选能否交给审批人。系统评测使用固定输入比较工作流、工具、提示词与模型版本。两者共享检查方法，报告分别统计。</p>
+<h3>先定义验收单位</h3>
+<p>需求确认时定义必答子问题、关键条件、角色、配置、例外、引用粒度和允许未知项。评测时临时拆出可以独立判定的断言。“支付失败后不会配送，也不会保存订单”含两个断言。即使只有一条段落引用，两条断言仍要分别核验。评测拆分不增加正式实体层级。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="质量指标、计算口径、怎样核验">
+<table>
+<thead>
+<tr><th scope="col">质量指标</th><th scope="col">计算口径</th><th scope="col">怎样核验</th></tr></thead>
+<tbody>
+<tr><th scope="row">结构与引用合法率</th><td>通过的必需检查数 ÷ 全部必需检查数</td><td>程序检查字段、版本、引用方向、行列与步骤定位，拒绝悬空引用</td></tr>
+<tr><th scope="row">代码定位准确率</th><td>正确对应函数和片段的定位数 ÷ 已核验定位数</td><td>按固定提交复读文件与符号，既检查存在也检查位置含义</td></tr>
+<tr><th scope="row">流程事实准确率</th><td>核实正确的流程事实数 ÷ 已核验流程事实数</td><td>检查调用次序、条件、异常传播、退出及未解析项</td></tr>
+<tr><th scope="row">关键逻辑覆盖率</th><td>已正确覆盖的检查点 ÷ 独立确定的必要检查点</td><td>使用人工清单或对照样例，关注失败分支、配置、例外</td></tr>
+<tr><th scope="row">跨仓匹配精确率与召回率</th><td>正确关联数 ÷ 产出关联数，找到的必要关联数 ÷ 参考必要关联数</td><td>按接口、方向、实现和版本核对。没有可靠参考集合时不报全局召回率</td></tr>
+<tr><th scope="row">Evidence 忠实度</th><td>事实和推导均通过的 Evidence 数 ÷ 已复核 Evidence 数</td><td>回到原始代码，检查连接、转换、适用条件及反例</td></tr>
+<tr><th scope="row">业务断言正确率</th><td>经核验正确的断言数 ÷ 已核验断言数</td><td>与独立确认的业务事实和边界条件比对，未核验单列</td></tr>
+<tr><th scope="row">有效证据覆盖率</th><td>有充分引用支持的断言数 ÷ 所有需要依据的断言数</td><td>逐项检查句段和表格，避免用相关但不充分的引用代替证明</td></tr>
+<tr><th scope="row">需求满足率</th><td>满足约定的必需条目数 ÷ 所有必需条目数</td><td>核对问题树、表格列要求、例外与明示未知项</td></tr>
+<tr><th scope="row">不确定性处理</th><td>无依据的确定断言数、合理保留的未知数、可回答却未回答数</td><td>特别检查“全部”“绝不”“线上实际值”等范围较大的表述</td></tr></tbody></table></div>
+<aside class="note warm"><strong>没有参考全集时怎样报告</strong><div>系统找出 5 条规则，其中 5 条核实正确，只能说明已核实部分为 5/5。报告还要列出检查边界、抽检数量、未覆盖的入口和未验证条件。分母未知标为不可计算，分母为零标为不适用。</div></aside>
+<h3>三类验收执行者</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="执行者、适合处理、输出与限制">
+<table>
+<thead>
+<tr><th scope="col">执行者</th><th scope="col">适合处理</th><th scope="col">输出与限制</th></tr></thead>
+<tbody>
+<tr><th scope="row">程序与规则</th><td>格式、引用、版本、定位、必填项、重复任务</td><td>输出可复现错误和具体对象。仅靠格式无法判断业务含义</td></tr>
+<tr><th scope="row">独立模型评判</th><td>语义匹配、断言拆分、遗漏条件、反例和论证跳步</td><td>使用原问题、代码与候选结果，逐条给出理由和依据。分歧交给人工</td></tr>
+<tr><th scope="row">人工审核</th><td>关键事实、业务例外、范围选择、冲突和最终接受</td><td>明确审批版本和理由。用人工标注校准模型误放行与误拒绝</td></tr></tbody></table></div>
+<h3>进入审批的建议条件</h3>
+<p>必需格式和引用全部有效，关键依据可回源，关键事实错误和未解释的证据冲突为零。必答项满足事先约定，允许的未知项已明确说明。可自动修复的问题有限次回到相应节点，关键缺口仍存在时转待处理。单项重大错误不能用其他高分抵消。</p>
+<p>验收报告保留问题位置、严重性、预期与实际、依据、建议返回阶段和复核结果。相关方法可参考 <a href="https://aclanthology.org/2023.emnlp-main.398/" target="_blank" rel="noopener noreferrer">ALCE 对回答及引用质量的区分<span aria-hidden="true" class="out">↗</span></a>。本表为面向四层实体定制的设计口径。</p>
+</section>
+
+<section id="metrics" class="chapter" aria-labelledby="title-metrics">
+<div class="sectionTitle"><span class="num">18</span>
+<h2 id="title-metrics">速度、成本与稳定性</h2><a class="permalink" aria-label="定位到速度、成本与稳定性" href="#metrics">#</a></div>
+<p class="lead">按同一批输入、同一资源限制和相同验收标准比较执行结果。报告区分单次场景是否可交付，以及整套系统能否持续经济地交付。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="维度、建议指标、测量方式与判读">
+<table>
+<thead>
+<tr><th scope="col">维度</th><th scope="col">建议指标</th><th scope="col">测量方式与判读</th></tr></thead>
+<tbody>
+<tr><th scope="row">速度 · 用户体验</th><td>首次可用预览、修改响应、整体交付周期</td><td>提交到首次满足预览要求，提交修改到新产物可见，场景建立到发布。等待用户时间单列</td></tr>
+<tr><th scope="row">速度 · 后台</th><td>排队、正式生产、自动验收、吞吐量</td><td>统计中位数和 P95，注明样本量、并发和超时。并行节点耗时总和与实际历时分别计算</td></tr>
+<tr><th scope="row">成本</th><td>单次费用、每个合格场景成本、返工与评测费用占比</td><td>纳入模型、工具、计算、索引、失败尝试与自动修复。人工时长单列，折算时写明费率</td></tr>
+<tr><th scope="row">执行可靠性</th><td>技术完成率、单次验收通过率、无进展循环率</td><td>正常产出候选、首轮满足验收、达到无进展上限的次数分别除以相应运行数</td></tr>
+<tr><th scope="row">结果稳定性</th><td>同一输入重复通过率、关键断言一致性</td><td>固定版本与预算，重复运行。比较条件、结论和证据有效性，允许措辞不同</td></tr>
+<tr><th scope="row">故障恢复</th><td>恢复成功率、恢复耗时、重复实体或丢失任务数</td><td>在可恢复故障中核对最终结果与基线是否一致。区分超时重试和进程重启后继续执行</td></tr>
+<tr><th scope="row">协作效率</th><td>实质修正量、审阅耗时、打回率</td><td>区分用户改变需求与系统遗漏，按问题或表格项记录修订原因</td></tr>
+<tr><th scope="row">持续维护</th><td>变化召回率、无关变化误报率、更新延迟、增量费用</td><td>在已知变更集合上核对变化与应更新对象。实际运行中保留经复核样本和未知项</td></tr></tbody></table></div>
+<h3>成本与稳定性要联合阅读</h3>
+<div class="grid "><div><b>每个合格场景的成本</b>
+<p>同批次全部执行费用 ÷ 验收通过的唯一场景数。若一个也没通过，单独报告总投入和零交付。</p></div><div><b>一个计算示例</b>
+<p>假设 10 个场景包括返工共花费 120 个成本单位，8 个通过。每个合格场景为 15 个单位。数字只用于说明算法。</p></div><div><b>结果一致不代表结果正确</b>
+<p>同一条件下反复写错也能高度一致。报告同时展示关键断言准确性、重复运行次数和全部通过次数。</p></div><div><b>试点与正式成本分开</b>
+<p>若试点不允许留记录，仅在会话内计算，或按经允许的独立无内容聚合口径统计。无法归因的试点开销不得当成零。</p></div></div>
+<h3>怎样确定阈值</h3>
+<p>先按仓库和入口规模、跨仓深度、输出复杂度、冷启动与缓存命中分组。小样本报告每次数据，积累基线后再约定时延、成本与可靠性目标。固定同一批任务做配对对照，同时公布超时和失败数量，避免只统计成功样本。</p>
+<aside class="note "><strong>两种判定分别显示</strong><div>事实准出关注正确、完整、可追溯。系统运行目标关注耗时、预算和稳定性。内容合格但成本超出目标时要显示两项判定。明确配置为硬预算时，运行到上限先暂停并说明缺口。</div></aside>
+</section>
+
+<section id="tests" class="chapter" aria-labelledby="title-tests">
+<div class="sectionTitle"><span class="num">19</span>
+<h2 id="title-tests">测试与黄金评测集</h2><a class="permalink" aria-label="定位到测试与黄金评测集" href="#tests">#</a></div>
+<p class="lead">黄金样例为“怎样算答对”提供独立依据。已审批事实可以作为候选材料，进入基准集前还需核对源码、适用条件、必要事实和评分规则。</p>
+<ol class="seq four">
+<li><b>选择样例</b><span>真实问法、公开样例、历史失败</span></li>
+<li><b>独立标注</b><span>版本、必需事实、必要路径、反例</span></li>
+<li><b>复核入集</b><span>解决分歧，固定判定标准</span></li>
+<li><b>重复回归</b><span>比较版本，检查退化与成本</span></li></ol>
+<p>建议先准备约 20 个可人工逐项复核的场景，覆盖单仓、跨仓、配置、异常、循环、变更与未知项。区分调试集和保留测试集，运行时隔离参考答案。允许不同的有效分析路径。每次更改评测规则时记录版本，必要时让新旧系统在同一规则下重跑。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="测试类型、测试输入与故障、验收观察点">
+<table>
+<thead>
+<tr><th scope="col">测试类型</th><th scope="col">测试输入与故障</th><th scope="col">验收观察点</th></tr></thead>
+<tbody>
+<tr><th scope="row">结构与单元测试</th><td>错误字段、悬空版本、错误的表格引用，Source 跨仓引用</td><td>准确拒绝，报告精确定位。合法的行列共用证据可以保留</td></tr>
+<tr><th scope="row">动态任务测试</th><td>10 个接口分别在 10 个仓库、集中在 2 个仓库、多个接口指向同一入口</td><td>任务展开符合预期，复用不丢问题和上下文，不按仓库数直接判定完成</td></tr>
+<tr><th scope="row">控制流与异常</th><td>嵌套分支、捕获后继续、递归、循环依赖、消息重试</td><td>区分异常退出与继续，避免无限派发，不遗漏异步条件</td></tr>
+<tr><th scope="row">集成与端到端</th><td>网站起草、CLI 继续、仅 CLI 完整执行、回到网站审阅</td><td>状态、身份、轮次与正式结果一致。过期审批被拒绝</td></tr>
+<tr><th scope="row">性能与资源</th><td>增加并发、仓库大小和分支数量，模拟慢下游</td><td>追踪吞吐、排队、P95、成本和公平性，多个场景间不互相饿死</td></tr>
+<tr><th scope="row">故障注入</th><td>模型超时、节点写入后失联、执行器重启、事件重复或乱序</td><td>有界重试、保留已完成输出、无重复发布，区分可恢复和不可恢复问题</td></tr>
+<tr><th scope="row">回归与监控</th><td>只改注释、改变阈值、新增调用方、改变异常捕获、配置变更但代码不变</td><td>分别识别依据变化、语义变化和范围扩大，定位受影响结论</td></tr>
+<tr><th scope="row">权限与隔离</th><td>仓库中途失权、跨场景缓存命中、试点过期、超范围导出</td><td>拒绝越权、停止暴露内容，历史可用性明确标记</td></tr>
+<tr><th scope="row">评测器校准</th><td>加入正确答案配错误引用、漏例外、过度拒答和同义改写</td><td>对照人工判定测误放行与误拒绝，关键分歧交人工裁决</td></tr></tbody></table></div>
+<p>每批报告附固定输入摘要、模型与工具版本、每次尝试、失败分类、判定依据、时间和成本。评测方法参考 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Anthropic 的 Agent 评测实践<span aria-hidden="true" class="out">↗</span></a>。表中均为计划测试项目。</p>
+</section>
+
+<section id="monitor" class="chapter" aria-labelledby="title-monitor">
+<div class="sectionTitle"><span class="num">20</span>
+<h2 id="title-monitor">审批、发布与监控</h2><a class="permalink" aria-label="定位到审批、发布与监控" href="#monitor">#</a></div>
+<p class="lead">批准的是一份冻结的候选结果。审批意见可以退回任何前置阶段。已经发布的基线保持可查，新一轮分析与审批在独立候选中进行。</p>
+<h3>一次审阅如何完成</h3>
+<p>审阅页先显示业务答案和适用条件，再展开未答问题、验收异常及相对上版的变化。审批人可对问题、表格区域、Evidence 或 Source 步骤提交批注。选择“退回”时指定目标阶段、原因和希望看到的变化。系统识别依赖范围，列出会失效和可保留的内容。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="反馈、返回阶段、重用与重做">
+<table>
+<thead>
+<tr><th scope="col">反馈</th><th scope="col">返回阶段</th><th scope="col">重用与重做</th></tr></thead>
+<tbody>
+<tr><th scope="row">“还要看另一类用户”</th><td>需求讨论或试点</td><td>重新确认范围和答案适用性，保留经验证仍适用的基础索引</td></tr>
+<tr><th scope="row">“加一列是否有授权记录”</th><td>产出设计</td><td>补列定义与验收规则，追查必要来源，重做相关结论项和引用</td></tr>
+<tr><th scope="row">“遗漏另一版本的消费者”</th><td>工作流生成</td><td>修正目标解析或展开策略，补查遗漏入口和相关跨仓关联</td></tr>
+<tr><th scope="row">“这个异常被捕获了”</th><td>事实生产</td><td>重查 Source 的异常传播，沿引用反查 Evidence 和受影响的结论</td></tr>
+<tr><th scope="row">“表格引用有效性未检查”</th><td>评测验收</td><td>修订校验规则并重评。结论内容变化时生成新的候选摘要</td></tr></tbody></table></div>
+<h3>发布与定时复查</h3>
+<ol class="seq four">
+<li><b>检查变化</b><span>代码、契约、路由、配置</span></li>
+<li><b>判断影响</b><span>按依赖反查，再查新增关系</span></li>
+<li><b>按需重跑</b><span>重用已核实结果，评估差异</span></li>
+<li><b>重新审批</b><span>新版本批准后切换基线</span></li></ol>
+<ul class="points">
+<li><strong>调度设置。</strong> 支持日、周、月和手动触发，保存时区、目标分支、配置范围、检查周期和重叠处理方式。重复触发默认合并或排队，避免覆盖仍在审阅的版本。</li>
+<li><strong>变化识别。</strong> 先比较仓库提交、服务映射、配置版本与执行环境。用引用索引定位已有依赖，同时复扫相关契约、调用方与路由，避免漏掉新增入口。无法安全缩小范围时扩大复查。</li>
+<li><strong>差异分类。</strong> 区分无变化、仅定位变化、业务条件变化、证据失效和无法检查。无变化只记检查结果。需要修改正式实体时生成候选版，保留新旧对照和受影响范围。</li>
+<li><strong>长期维护。</strong> 最新已检查点与最新批准基线分别保存。有新提交时保留待审候选，说明其是否落后。审批时再次核对候选和基线，避免并发审批覆盖新版本。</li>
+<li><strong>运行分工。</strong> 周期设置、检查、记录和审批由调度及应用逻辑处理。确有语义变化需要分析时，重新调用内层工作流的相应节点。</li></ul>
+<aside class="note warm"><strong>检查失败时</strong><div>显示上次成功检查时间和本次失败原因，保留待重查范围。监控未能完成时，不能将“没有获得变化信息”显示为“业务无变化”。回退正式展示时记录操作者、目标历史清单和原因。</div></aside>
+</section>
+
+<section id="ops" class="chapter" aria-labelledby="title-ops">
+<div class="sectionTitle"><span class="num">21</span>
+<h2 id="title-ops">权限、运维与故障恢复</h2><a class="permalink" aria-label="定位到权限、运维与故障恢复" href="#ops">#</a></div>
+<p class="lead">优先保证可恢复、可定位和可解释。正式任务记录节点状态与必要的结构化摘要，试点遵循临时约定。审计结果与工作流调试信息分别管理。</p>
+<h3>按操作和来源共同控制可见性</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="边界、处理建议">
+<table>
+<thead>
+<tr><th scope="col">边界</th><th scope="col">处理建议</th></tr></thead>
+<tbody>
+<tr><th scope="row">用户与外部 Agent</th><td>区分实际操作者、委托人和应用身份。创建、运行、查看源码、审批、设置监控和导出分别授权</td></tr>
+<tr><th scope="row">仓库与配置</th><td>只读、短期授权、敏感字段脱敏。按仓库和版本重新核验权限，禁止把令牌写进参数、图表或日志</td></tr>
+<tr><th scope="row">结果与导出</th><td>单独授权业务摘要与源码依据。共享前核查派生信息能否披露，不能仅隐藏链接。访问改变时同步收紧索引、缓存和导出</td></tr>
+<tr><th scope="row">工具与模型</th><td>限定目录、协议和允许操作。代码及 HTML 原文作为输入处理。工具调用和页面渲染均检查不可信内容</td></tr>
+<tr><th scope="row">试点与审计</th><td>正式审批留审计记录。试点关闭时按约定清除临时内容。上线前覆盖模型服务、命令历史、追踪系统和备份的留存检查</td></tr></tbody></table></div>
+<h3>故障分类与恢复策略</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="故障、恢复动作、需要展示的信息">
+<table>
+<thead>
+<tr><th scope="col">故障</th><th scope="col">恢复动作</th><th scope="col">需要展示的信息</th></tr></thead>
+<tbody>
+<tr><th scope="row">模型或工具暂时超时</th><td>有限退避重试，设置任务超时、总时限与预算</td><td>尝试次数、上次错误、下次动作</td></tr>
+<tr><th scope="row">服务不可达或无权限</th><td>对暂时故障重试。缺权限暂停受影响分支，其余分支可以继续</td><td>受阻仓库、受影响问题、是否缺少关键依据</td></tr>
+<tr><th scope="row">执行进程重启</th><td>恢复已提交的任务结果，重派未完成步骤。写入使用幂等键</td><td>已完成节点、重复尝试、恢复用时</td></tr>
+<tr><th scope="row">节点输出格式或语义不合格</th><td>回到对应生成节点有限次修复，持续失败后退出自动循环</td><td>失败的字段、证据位置、未解决项</td></tr>
+<tr><th scope="row">发布时版本冲突</th><td>校验候选摘要和当前基线，冲突时停止提交并刷新差异</td><td>需重新审阅的版本及变化原因</td></tr></tbody></table></div>
+<h3>运行观测与调试</h3>
+<p>用场景 ID、运行 ID、任务 ID 和请求 ID 串联节点输入输出摘要、依赖、耗时、工具调用结果、用量、错误和人工操作。监控积压、长期无进展、超预算、故障率与到期未检查。告警应明确受影响场景及恢复入口。</p>
+<h3>部署、恢复和迭代</h3>
+<p>应用服务与执行进程独立扩缩，按场景与仓库限制并发。数据库定期备份并做恢复演练，复核四层引用与发布清单。模型、提示词和工具版本固定到运行。升级前跑回归集，必要时按场景分批验证，保留切回先前版本的路径。</p>
+<aside class="note "><strong>能力命名以验证结果为准</strong><div>历史记录追溯可以复核发生过什么。若后续要支持重新执行，还需固定输入与工具结果、隔离副作用并检验输出差异。故障注入、进程恢复与分批发布应分别通过测试，不能仅凭有日志或有重试就当作已具备。</div></aside>
+</section>
+
+<section id="case" class="chapter" aria-labelledby="title-case">
+<div class="sectionTitle"><span class="num">22</span>
+<h2 id="title-case">订单限额案例推演</h2><a class="permalink" aria-label="定位到订单限额案例推演" href="#case">#</a></div>
+<p class="lead">用 Helidon Sock Shop 的默认同步订单实现演示一条可验收的跨仓推导。问题从支付限额切入，沿返回值找到订单调用者，再判断配送与记录行为。</p>
+<h3>Requirement · 业务原问</h3>
+<p>“如果把支付限额从 100 调为 50，哪些订单会从通过变成拒绝？还会发起配送吗？订单和授权记录分别怎样处理？”假设配置确已生效、支付请求金额不变、调用前置检查通过，依赖正常工作。</p>
+<p>试点可先定位支付代码，得出金额边界。若用户希望区分两类记录，方案就将其拆成两列。正式阶段锁定仓库版本，复核调用者和后续配送逻辑。下表展示预期的回答形式。</p>
+<h3>Conclusion · 授权及其后续影响</h3>
+<p><strong>受本次变化影响的是支付请求金额大于 50 且不超过 100 的订单。</strong> 该区间原本能通过授权，变更后会被拒绝，默认流程不再发起配送，也不会执行最后的订单保存。<a class="cite" href="#ev5">E5</a></p>
+<div class="tabwrap outcome" tabindex="0" role="region" aria-label="金额 A、授权变化、新规则下发起配送、执行订单保存、调用授权记录保存">
+<table>
+<thead>
+<tr><th scope="col">金额 A</th><th scope="col">授权变化</th><th scope="col">新规则下发起配送</th><th scope="col">执行订单保存</th><th scope="col">调用授权记录保存</th></tr></thead>
+<tbody>
+<tr><th scope="row">A ≤ 0</th><td>拒绝 → 拒绝 <a class="cite" href="#ev1">E1</a></td><td>否 <a class="cite" href="#ev2">E2</a></td><td>否 <a class="cite" href="#ev3">E3</a></td><td>是 <a class="cite" href="#ev4">E4</a></td></tr>
+<tr><th scope="row">0 < A ≤ 50</th><td>通过 → 通过 <a class="cite" href="#ev1">E1</a></td><td>是 <a class="cite" href="#ev2">E2</a></td><td>是，配送成功返回后 <a class="cite" href="#ev3">E3</a></td><td>是 <a class="cite" href="#ev4">E4</a></td></tr>
+<tr><th scope="row">50 < A ≤ 100</th><td>通过 → 拒绝 <a class="cite" href="#ev1">E1</a></td><td>否 <a class="cite" href="#ev2">E2</a></td><td>否 <a class="cite" href="#ev3">E3</a></td><td>是 <a class="cite" href="#ev4">E4</a></td></tr>
+<tr><th scope="row">A > 100</th><td>拒绝 → 拒绝 <a class="cite" href="#ev1">E1</a></td><td>否 <a class="cite" href="#ev2">E2</a></td><td>否 <a class="cite" href="#ev3">E3</a></td><td>是 <a class="cite" href="#ev4">E4</a></td></tr></tbody></table></div>
+<p>本表按列复用 Evidence，每格展示其适用引用。表中的“是”指该流程会调用相应操作。支付拒绝、支付服务超时和配送异常要分别分析。</p>
+<h3>Evidence · 从结论核对论证</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="依据、推导与限制、本仓流程定位">
+<table>
+<thead>
+<tr><th scope="col">依据</th><th scope="col">推导与限制</th><th scope="col">本仓流程定位</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span id="ev5">E5　综合</span></th><td>比较两个限额后，(50, 100] 的金额会新增拒绝。订单接收拒绝后抛出异常，未进入配送和保存订单步骤。该条论证同时引用双方的关键步骤。</td><td><a href="#sp">S-P 判断</a> → <a href="#so">S-O 退出</a></td></tr>
+<tr><th scope="row"><span id="ev1">E1　金额</span></th><td>订单总额映射到支付请求金额。授权条件为 A > 0 且 A ≤ 限额。对照两个上限，仅 (50, 100] 的授权结果变化。</td><td><a href="#so">S-O 请求</a> → <a href="#sp">S-P 判断</a></td></tr>
+<tr><th scope="row"><span id="ev2">E2　配送</span></th><td>支付结果返回订单仓库。未授权会抛出拒绝异常，默认处理器在发起配送前退出该路径。成功路径会提交配送请求。</td><td><a href="#sp">S-P 返回</a> → <a href="#so">S-O 分支</a> → <a href="#ss">S-S 入口</a></td></tr>
+<tr><th scope="row"><span id="ev3">E3　订单</span></th><td>默认实现先处理支付、再发起配送，最后保存订单。失败分支设置订单对象状态并抛出异常，不能据此推断失败订单已写入数据库。</td><td><a href="#so">S-O 顺序与异常</a></td></tr>
+<tr><th scope="row"><span id="ev4">E4　授权</span></th><td>支付服务在返回授权对象前调用保存授权结果的逻辑。拒绝结果同样进入该调用，实际写入成功还取决于存储执行。</td><td><a href="#sp">S-P 授权入口</a></td></tr></tbody></table></div>
+<h3>Source · 按仓库查看原始代码</h3>
+<div class="tabwrap proof" tabindex="0" role="region" aria-label="来源、核对内容、固定提交中的代码位置">
+<table>
+<thead>
+<tr><th scope="col">来源</th><th scope="col">核对内容</th><th scope="col">固定提交中的代码位置</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span id="so">S-O · 订单</span></th><td>API 入口创建订单，读取购物车、地址和用户信息。默认处理顺序为支付、配送、保存订单。</td><td><a href="https://github.com/helidon-sockshop/orders/blob/000a6c13458dc299b591c4a132b5414e11c4143b/orders-core/src/main/java/io/helidon/examples/sockshop/orders/OrderResource.java#L77-L111" target="_blank" rel="noopener noreferrer">入口 77–111<span aria-hidden="true" class="out">↗</span></a><br><a href="https://github.com/helidon-sockshop/orders/blob/000a6c13458dc299b591c4a132b5414e11c4143b/orders-core/src/main/java/io/helidon/examples/sockshop/orders/DefaultOrderProcessor.java#L72-L88" target="_blank" rel="noopener noreferrer">调用顺序 72–88<span aria-hidden="true" class="out">↗</span></a></td></tr>
+<tr><th scope="row">S-O · 支付调用</th><td>将订单总额作为请求金额，授权为空按失败处理，拒绝时抛出异常。</td><td><a href="https://github.com/helidon-sockshop/orders/blob/000a6c13458dc299b591c4a132b5414e11c4143b/orders-core/src/main/java/io/helidon/examples/sockshop/orders/PaymentClient.java#L15-L21" target="_blank" rel="noopener noreferrer">RPC 约定 15–21<span aria-hidden="true" class="out">↗</span></a><br><a href="https://github.com/helidon-sockshop/orders/blob/000a6c13458dc299b591c4a132b5414e11c4143b/orders-core/src/main/java/io/helidon/examples/sockshop/orders/DefaultOrderProcessor.java#L98-L124" target="_blank" rel="noopener noreferrer">失败处理 98–124<span aria-hidden="true" class="out">↗</span></a></td></tr>
+<tr><th scope="row"><span id="sp">S-P · 支付</span></th><td>授权入口将金额传给默认实现。正金额且不超过限额时授权，默认上限为 100。返回前调用保存授权结果。</td><td><a href="https://github.com/helidon-sockshop/payment/blob/20c886ce611f937bdb608885eb238f8e76a14143/payment-core/src/main/java/io/helidon/examples/sockshop/payment/PaymentGrpc.java#L45-L62" target="_blank" rel="noopener noreferrer">授权入口 45–62<span aria-hidden="true" class="out">↗</span></a><br><a href="https://github.com/helidon-sockshop/payment/blob/20c886ce611f937bdb608885eb238f8e76a14143/payment-core/src/main/java/io/helidon/examples/sockshop/payment/DefaultPaymentService.java#L63-L88" target="_blank" rel="noopener noreferrer">金额规则 63–88<span aria-hidden="true" class="out">↗</span></a></td></tr>
+<tr><th scope="row"><span id="ss">S-S · 配送</span></th><td>订单端组装配送请求。配送端绑定 ShippingGrpc 并生成模拟运单。</td><td><a href="https://github.com/helidon-sockshop/orders/blob/000a6c13458dc299b591c4a132b5414e11c4143b/orders-core/src/main/java/io/helidon/examples/sockshop/orders/DefaultOrderProcessor.java#L131-L145" target="_blank" rel="noopener noreferrer">配送调用 131–145<span aria-hidden="true" class="out">↗</span></a><br><a href="https://github.com/helidon-sockshop/shipping/blob/7a2e1b8330c374f9b59b9cceb020f9e018c33342/shipping-core/src/main/java/io/helidon/examples/sockshop/shipping/ShippingResource.java#L27-L72" target="_blank" rel="noopener noreferrer">配送入口 27–72<span aria-hidden="true" class="out">↗</span></a></td></tr></tbody></table></div>
+<p>这里为阅读方便列出三个 Source 的关键步骤，同一订单 Source 分两行展示。正式 Source 仍需展开声明范围内的完整函数流程。上述链接固定到具体提交，未验证这些提交构成某次联合部署。</p>
+<aside class="note warm"><strong>适合复核的边界与反例</strong><div>测试金额取 0、50、略大于 50、100 和略大于 100。把“授权被拒”和“服务异常”分开测，再用其他订单处理实现验证是否错误扩大结论。无法仅凭这些代码估算受影响订单数量或实际销售额。</div></aside>
+<p><a href="#overview">回到开头调整示例金额 ↑</a></p>
+</section>
+
+<section id="roadmap" class="chapter" aria-labelledby="title-roadmap">
+<div class="sectionTitle"><span class="num">23</span>
+<h2 id="title-roadmap">验证选型与实施路线</h2><a class="permalink" aria-label="定位到验证选型与实施路线" href="#roadmap">#</a></div>
+<p class="lead">先用公开多仓业务样例建立可核验的基准，再逐项加入权限差异、异步消费和更大规模任务。选型按业务规则、仓库关系和参考依据共同判断。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="公开样例、可验证的能力、局限与建议顺序">
+<table>
+<thead>
+<tr><th scope="col">公开样例</th><th scope="col">可验证的能力</th><th scope="col">局限与建议顺序</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/helidon-sockshop/sockshop#project-structure" target="_blank" rel="noopener noreferrer">Helidon Sock Shop<span aria-hidden="true" class="out">↗</span></a></th><td>商品、购物车、用户、订单、支付、配送分别建仓。主仓提供部署与架构资料，订单涉及 HTTP 与跨仓 gRPC。</td><td>首选。支付是模拟规则，先固定默认同步实现。历史演示前端为可选入口</td></tr>
+<tr><th scope="row"><a href="https://github.com/openimsdk/chat" target="_blank" rel="noopener noreferrer">OpenIM Chat<span aria-hidden="true" class="out">↗</span></a> · <a href="https://github.com/openimsdk/open-im-server" target="_blank" rel="noopener noreferrer">IM Server<span aria-hidden="true" class="out">↗</span></a></th><td>业务后端、IM 后端、协议及 SDK 分仓，适合验证注册、群角色、禁言例外和配置。</td><td>第二批。业务系统经 HTTP 调 IM，多个 RPC 实现集中在一个服务端仓库，选题时核对是否真正跨仓</td></tr>
+<tr><th scope="row"><a href="https://github.com/blueperf/acmeair-mainservice-java" target="_blank" rel="noopener noreferrer">Acme Air<span aria-hidden="true" class="out">↗</span></a></th><td>订票或退票驱动航段里程查询和客户里程变化。可对照<a href="https://github.com/blueperf/acmeair-bookingservice-java/blob/main/src/main/java/com/acmeair/web/RewardTracker.java" target="_blank" rel="noopener noreferrer">里程更新代码<span aria-hidden="true" class="out">↗</span></a>。</td><td>字段追踪补充。已核对链路主要使用 HTTP，适合验证增减方向和失败处理</td></tr>
+<tr><th scope="row"><a href="https://github.com/mojaloop/documentation/blob/master/docs/product/features/transaction.md" target="_blank" rel="noopener noreferrer">Mojaloop<span aria-hidden="true" class="out">↗</span></a></th><td>发现、报价、转账与清算，具有独立业务文档、多个服务仓库及<a href="https://github.com/mojaloop/ml-core-test-harness" target="_blank" rel="noopener noreferrer">测试工具<span aria-hidden="true" class="out">↗</span></a>。</td><td>复杂业务补充。以异步接口、回调和消息为主，需额外核实状态和时间顺序</td></tr>
+<tr><th scope="row"><a href="https://github.com/delimitrou/DeathStarBench/tree/master/socialNetwork" target="_blank" rel="noopener noreferrer">DeathStarBench<span aria-hidden="true" class="out">↗</span></a></th><td>社交网络发帖、关注、时间线，可检查 Thrift 方法解析和调用追踪。</td><td>协议专项对照。服务主要在同一仓库，不充当独立多仓验证样本</td></tr></tbody></table></div>
+<h3>实施按可验收结果分期</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="阶段、交付范围、退出条件">
+<table>
+<thead>
+<tr><th scope="col">阶段</th><th scope="col">交付范围</th><th scope="col">退出条件</th></tr></thead>
+<tbody>
+<tr><th scope="row">P0　建立基准</th><td>固定样例、仓库版本、目标问题、必要证据、允许未知和错误反例</td><td>两位复核者可依据同一份说明区分正确、遗漏与过度推断，分歧有记录</td></tr>
+<tr><th scope="row">P1　打通首个场景</th><td>网页和 CLI 共享场景，完成临时试点、方案确认、小规模动态扩仓、四层候选、评测和审批</td><td>能从支付配置走到订单与配送。表格可逐层追溯，打回后保留旧版，CLI 独立走完正式流程</td></tr>
+<tr><th scope="row">P2　验证可靠与维护</th><td>补齐暂停恢复、去重、并发、异常注入、监控变化和版本差异</td><td>重启不重复发布，新增调用与配置变化可发现，未批准结果不覆盖基线</td></tr>
+<tr><th scope="row">P3　验证泛化与规模</th><td>加入权限类、里程、Thrift 和消息样例，扩展测试集和并发</td><td>按规模报告质量、时间、费用和稳定性，区分实际样例与模拟负载，确认扩容和维护成本</td></tr></tbody></table></div>
+<p>每阶段可以先在受控样例上迭代。通过公开案例不能直接推断在上千仓库环境中的召回率、开销和时延，需补充规模测试、权限边界和真实服务目录验证。</p>
+</section>
+
+<section id="decisions" class="chapter" aria-labelledby="title-decisions">
+<div class="sectionTitle"><span class="num">24</span>
+<h2 id="title-decisions">决策清单与参考资料</h2><a class="permalink" aria-label="定位到决策清单与参考资料" href="#decisions">#</a></div>
+<p class="lead">设计评审时先核对约束与取舍。已确定的原则作为实现和验收共同遵循的边界，技术选型和运行阈值仍需在试点中验证。</p>
+<h3>已确定的约束</h3>
+<ul class="points">
+<li>场景是长期工作空间，网站和 CLI 共用应用服务。用户可以从任意已知线索发起分析。</li>
+<li>试点为临时探索，允许多轮修订。确定产出方案后进入自动生产，人工决定正式发布，可退回任意阶段。</li>
+<li>外层管理场景，内层高层任务按发现展开。工作流运行器调度 Agent、程序、规则和人工节点。</li>
+<li>正式结果按 Requirement → Conclusion → Evidence → Source 组织。引用绑定 ID 和版本。单个 Source 限定单仓单入口，不保存源码快照。</li>
+<li>评测覆盖质量、速度、成本和稳定性。发布后的监控支持周期复查与新一轮审批。</li></ul>
+<h3>试点前后需要定稿的决定</h3>
+<div class="tabwrap " tabindex="0" role="region" aria-label="待定项、建议起点、验证方法">
+<table>
+<thead>
+<tr><th scope="col">待定项</th><th scope="col">建议起点</th><th scope="col">验证方法</th></tr></thead>
+<tbody>
+<tr><th scope="row">多仓版本与配置范围</th><td>优先采用可证明兼容的发布清单，缺失时显式标注组合假设</td><td>用两套提交、两种环境验证结果没有混用</td></tr>
+<tr><th scope="row">入口扩展</th><td>先支持 API、RPC、Consumer，保留未解析项</td><td>用纯客户端回调或批任务检查三类入口是否足够</td></tr>
+<tr><th scope="row">临时探索留存</th><td>只在短期会话内保留上下文，主动采纳的需求才转正式</td><td>检查模型提供方、网关、CLI 历史、工作流和日志实际留存</td></tr>
+<tr><th scope="row">跨仓映射与发现上限</th><td>从公开部署配置、协议和人工已知目录起步</td><td>用多实现、循环调用、动态路由和缺失权限样例测试</td></tr>
+<tr><th scope="row">委托与审批</th><td>外部 Agent 代办常规操作，正式审批绑定可验证的人工决定</td><td>测试旧候选重放、跨用户操作与权限收回</td></tr>
+<tr><th scope="row">运行器与存储</th><td>先验 Temporal 与 PostgreSQL 的组合，正式运行与试点通道分离</td><td>验证动态派发、任务恢复、运维成本和状态一致性</td></tr>
+<tr><th scope="row">发布与指标阈值</th><td>首版保留人工批准，按规模建立性能预算与质量基线</td><td>用保留测试集对照，阈值变化留版本，能力达标后再扩大范围</td></tr></tbody></table></div>
+<h3>阅读路径与外部资料</h3>
+<p>产品评审可从<a href="#product">产品功能树</a>进入<a href="#web">网站交互</a>和<a href="#case">业务案例</a>。工程评审重点看<a href="#capabilities">技术能力树</a>、<a href="#execution">内层工作流</a>及<a href="#api">接口契约</a>。验收评审从<a href="#quality">事实质量</a>进入<a href="#tests">测试矩阵</a>和<a href="#monitor">审批监控</a>。</p>
+<div class="tabwrap " tabindex="0" role="region" aria-label="参考方向、可继续核对的公开资料">
+<table>
+<thead>
+<tr><th scope="col">参考方向</th><th scope="col">可继续核对的公开资料</th></tr></thead>
+<tbody>
+<tr><th scope="row">订单场景</th><td><a href="https://github.com/helidon-sockshop/sockshop#architecture" target="_blank" rel="noopener noreferrer">架构与仓库目录<span aria-hidden="true" class="out">↗</span></a>　<a href="https://github.com/helidon-sockshop/orders" target="_blank" rel="noopener noreferrer">订单仓库<span aria-hidden="true" class="out">↗</span></a>　<a href="https://github.com/helidon-sockshop/payment" target="_blank" rel="noopener noreferrer">支付仓库<span aria-hidden="true" class="out">↗</span></a>　<a href="https://github.com/helidon-sockshop/shipping" target="_blank" rel="noopener noreferrer">配送仓库<span aria-hidden="true" class="out">↗</span></a></td></tr>
+<tr><th scope="row">权限与支付流程</th><td><a href="https://docs.openim.io/docs/guides/getting-started/concepts" target="_blank" rel="noopener noreferrer">OpenIM 角色与概念<span aria-hidden="true" class="out">↗</span></a>　<a href="https://github.com/openimsdk/protocol" target="_blank" rel="noopener noreferrer">OpenIM 协议<span aria-hidden="true" class="out">↗</span></a>　<a href="https://docs.mojaloop.io/technical/technical/overview/" target="_blank" rel="noopener noreferrer">Mojaloop 服务与消息关系<span aria-hidden="true" class="out">↗</span></a></td></tr>
+<tr><th scope="row">编排与持久化</th><td><a href="https://docs.temporal.io/workflows" target="_blank" rel="noopener noreferrer">Temporal Workflows<span aria-hidden="true" class="out">↗</span></a>　<a href="https://docs.temporal.io/activities" target="_blank" rel="noopener noreferrer">Activities<span aria-hidden="true" class="out">↗</span></a>　<a href="https://docs.langchain.com/oss/python/langgraph/interrupts" target="_blank" rel="noopener noreferrer">LangGraph Interrupts<span aria-hidden="true" class="out">↗</span></a></td></tr>
+<tr><th scope="row">评测方法</th><td><a href="https://aclanthology.org/2023.emnlp-main.398/" target="_blank" rel="noopener noreferrer">引用与回答质量研究<span aria-hidden="true" class="out">↗</span></a>　<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">Agent 评测方法与案例<span aria-hidden="true" class="out">↗</span></a></td></tr></tbody></table></div>
+<aside class="note "><strong>资料与使用范围</strong><div>页面正文、图示、搜索和示例均可离线使用。外部链接需联网，固定提交链接用于核对指定代码，项目首页与在线文档可能持续更新。本文给出设计与验收方案，未执行项目部署、模型调用、压力测试或实际业务数据分析。</div></aside>
+</section>
+
+<footer class="foot"><span>多仓代码事实分析系统　/　产品与技术整体方案</span><a href="#overview">返回顶部 ↑</a></footer>
+
+</main></div>
+<dialog id="finder" aria-label="在文档中查找"><div class="searchfield"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="搜索章节、指标、字段或命令" aria-label="搜索关键词" autocomplete="off"><button type="button" id="close">关闭</button></div><div class="hint" id="hint" aria-live="polite"></div><div id="hits" class="hits"></div></dialog>
+<script>(()=>{
+'use strict';
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],sections=all('main section'),nav=all('#toc a'),rail=$('#toc');
+const openMenu=b=>{document.body.classList.toggle('open',b);$('#menu').setAttribute('aria-expanded',String(b));if(b){syncNav();$('#railclose').focus()}};
+$('#menu').onclick=()=>openMenu(true);$('#shade').onclick=()=>openMenu(false);$('#railclose').onclick=()=>{openMenu(false);$('#menu').focus()};
+$('.rail').addEventListener('click',e=>{if(e.target.closest('a'))openMenu(false)});
+let active=-1,paint=false;
+function syncNav(){const n=nav[Math.max(active,0)],a=n.getBoundingClientRect(),b=rail.getBoundingClientRect();if(a.bottom>b.bottom-12||a.top<b.top+5)rail.scrollTop+=a.top-b.top-b.height/2}
+function sync(){paint=false;const total=document.documentElement.scrollHeight-innerHeight;
+const idx=scrollY>=total-3?sections.length-1:Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<105));
+$('.progress').style.width=(100*Math.max(0,Math.min(1,scrollY/Math.max(1,total))))+'%';
+if(idx!==active){if(active>=0)nav[active].removeAttribute('aria-current');active=idx;let item=nav[idx];item.setAttribute('aria-current','location');$('#current').textContent=item.lastElementChild.textContent;$('#index').textContent=String(idx+1).padStart(2,'0')+' / '+sections.length;syncNav()}}
+function schedule(){if(!paint){paint=true;requestAnimationFrame(sync)}}
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{if(innerWidth>990)openMenu(false);schedule()});sync();
+const money=$('#amount');
+function demo(){let v=Number(money.value),yes=v>0&&v<=100,now=v>0&&v<=50;$('#amt').textContent=v;for(const [id,ok] of [['#before',yes],['#after',now]]){$(id).textContent=ok?'通过授权':'拒绝授权';$(id).classList.toggle('no',!ok)}
+$('#verdict').textContent=yes!==now?'该订单将不再发起配送。支付服务仍会尝试保存授权记录。':now?'两种限额下都可发起配送。配送正常返回后，再保存订单。':v===0?'金额为零，两种限额下都无效，均不发起配送。':'金额超过两种限额，调整前后都不会发起配送。';
+all('[data-money]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.money===v)))}
+money.oninput=demo;all('[data-money]').forEach(b=>b.onclick=()=>{money.value=b.dataset.money;demo()});demo();
+$('#print').onclick=()=>window.print();
+all('.copy').forEach(btn=>btn.onclick=async()=>{const el=btn.closest('figure').querySelector('code');try{await navigator.clipboard.writeText(el.textContent);btn.textContent='已复制'}catch{let r=document.createRange();r.selectNodeContents(el);let sel=getSelection();sel.removeAllRanges();sel.addRange(r);btn.textContent='已选中，请复制'}setTimeout(()=>btn.textContent='复制',2000)});
+const box=$('#finder'),q=$('#q'),hits=$('#hits'),hint=$('#hint');
+const index=sections.map((el,i)=>({el,i,title:nav[i].lastElementChild.textContent,parts:[...el.querySelectorAll('h3,p,li,tr,.limb,.note,pre,.question,.wirecols,.core,.seq,.archrow')].map(node=>({node,text:node.textContent.trim().replace(/\s+/g,' ')}))}));
+let selected=0;
+function piece(el,str,term){let pos=str.toLowerCase().indexOf(term);if(!term||pos<0){el.textContent=str;return}
+let start=Math.max(0,pos-16);el.append((start?'…':'')+str.slice(start,pos));const m=document.createElement('mark');m.textContent=str.slice(pos,pos+term.length);el.append(m,str.slice(pos+term.length,pos+term.length+90))}
+function render(){hits.replaceChildren();selected=0;let term=q.value.trim().toLowerCase();let num=0;
+for(const item of index){let matches=item.parts.filter(p=>term&&p.text.toLowerCase().includes(term));let titleMatch=item.title.toLowerCase().includes(term);
+if(!titleMatch&&!matches.length)continue;
+let link=document.createElement('a'),b=document.createElement('b'),sub=document.createElement('span');link.href='#'+item.el.id;
+piece(b,String(item.i+1).padStart(2,'0')+'　'+item.title,term);
+piece(sub,matches[0]?.text||item.parts[0]?.text||'',term);
+link.append(b,sub);if(!num)link.classList.add('chosen');num++;link.onclick=e=>{e.preventDefault();box.close();openMenu(false);let target=titleMatch?item.el:matches[0].node;history.pushState(null,'','#'+item.el.id);target.scrollIntoView({block:titleMatch?'start':'center'});if(!titleMatch){target.classList.add('match');setTimeout(()=>target.classList.remove('match'),1800)}};
+hits.append(link)}
+hint.textContent=num?'共 '+num+' 个相关章节　·　↑ ↓ 选择，回车跳转，Esc 关闭':'未找到相关章节，请更换关键词';hits.scrollTop=0}
+function show(){openMenu(false);q.value='';box.showModal();render();q.focus()}
+$('#find').onclick=show;$('#close').onclick=()=>box.close();q.oninput=render;
+q.addEventListener('keydown',e=>{if(e.isComposing)return;const links=all('#hits a');if(!links.length)return;if(e.key==='Enter'){e.preventDefault();links[selected].click()}if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();links[selected].classList.remove('chosen');selected=(selected+(e.key==='ArrowUp'?-1:1)+links.length)%links.length;links[selected].classList.add('chosen');links[selected].scrollIntoView({block:'nearest'})}});
+box.onclick=e=>{if(e.target===box&&e.clientY<box.getBoundingClientRect().top)box.close()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.open)openMenu(false);if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(!box.open)show()}});
+})();</script></body></html>
