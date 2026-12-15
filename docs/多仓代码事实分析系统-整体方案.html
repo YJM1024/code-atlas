@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
-<title>多仓代码事实分析系统 · 产品与技术整体方案</title>
+<title>代码图谱 Code Atlas · 多仓代码事实分析系统 · 产品与技术整体方案</title>
 <meta name="description" content="从业务问询、试点、动态跨仓分析，到四层事实、评测审批及定时维护的产品与技术设计。">
 <style>
 :root{--ink:#152f36;--body:#304951;--dim:#5b747b;--line:#d8e2e2;--faint:#eff5f3;--green:#006b60;--dark:#102f35;--gold:#9d5c13;--nav:263px;--bar:57px;--mono:"Cascadia Mono",Consolas,monospace}
@@ -61,6 +61,7 @@ main{max-width:1160px;padding:0 clamp(28px,5.5vw,99px);margin:0 auto}
 .sectionTitle:hover .permalink,.permalink:focus{opacity:1}
 h1,h2,h3{color:var(--ink);margin:0;line-height:1.38;letter-spacing:-.02em;text-wrap:pretty}
 h1{font-size:clamp(32px,3.25vw,51px);font-weight:740}
+.hero h1 span{display:inline-block;font-size:.54em;font-weight:550;color:var(--green);letter-spacing:.02em}
 h2{font-size:clamp(25px,2.2vw,34px);font-weight:700}
 h3{font-size:20px;margin:32px 0 10px;font-weight:680}
 p{margin:12px 0 17px}
@@ -401,7 +402,7 @@ a{color:#155e57}
 </style></head>
 <body>
 <aside class="rail" id="rail" aria-label="文档导航">
-<a href="#overview" class="brand"><svg aria-hidden="true" width="37" height="40" viewBox="0 0 38 40" fill="none"><path d="M10 9v17a6 6 0 0 0 6 6h12M10 22l16-10" stroke="#90e1c4" stroke-width="2.4"/><circle cx="10" cy="8" r="5" stroke="#9ee6d1" stroke-width="2.3"/><rect x="23" y="5" width="10" height="10" rx="3" stroke="#f1faf5" stroke-width="2.2"/><circle cx="28" cy="32" r="5" fill="#8de2c4"/></svg><div><b>代码事实分析系统</b><small>DESIGN DOCUMENT</small></div></a><button class="railclose" id="railclose" aria-label="关闭导航">×</button>
+<a href="#overview" class="brand"><svg aria-hidden="true" width="37" height="40" viewBox="0 0 38 40" fill="none"><path d="M10 9v17a6 6 0 0 0 6 6h12M10 22l16-10" stroke="#90e1c4" stroke-width="2.4"/><circle cx="10" cy="8" r="5" stroke="#9ee6d1" stroke-width="2.3"/><rect x="23" y="5" width="10" height="10" rx="3" stroke="#f1faf5" stroke-width="2.2"/><circle cx="28" cy="32" r="5" fill="#8de2c4"/></svg><div><b>代码图谱</b><small>CODE ATLAS</small></div></a><button class="railclose" id="railclose" aria-label="关闭导航">×</button>
 <nav id="toc" aria-label="章节"><div class="navgroup"><div>导读</div>
 <a href="#overview"><span>01</span><div>方案总览</div></a>
 <a href="#scope"><span>02</span><div>场景、角色与边界</div></a></div>
@@ -443,7 +444,7 @@ a{color:#155e57}
 
 <div class="kicker"><span class="dot"></span>产品与技术整体方案<span class="sep"></span>设计评审稿<span class="date">2026.12.15</span></div>
 
-<h1 id="title-overview">多仓代码事实分析系统</h1>
+<h1 id="title-overview">代码图谱 <span>多仓代码事实分析系统</span></h1>
 
 <p class="intro">从一个业务问题出发，沿接口、配置和数据传递关系追到相关仓库。让业务人员读懂结论，让工程师逐条复核依据，并在代码变化后知道哪些答案需要重审。</p>
 <div class="path"><a href="#product">产品功能树</a><a href="#capabilities">技术能力树</a><a href="#execution">动态工作流</a><a href="#quality">评测与验收</a></div>
@@ -1264,7 +1265,7 @@ factctl result trace --candidate cand-8 --item matrix --row band-2 --column deli
 <aside class="note "><strong>资料与使用范围</strong><div>页面正文、图示、搜索和示例均可离线使用。外部链接需联网，固定提交链接用于核对指定代码，项目首页与在线文档可能持续更新。本文给出设计与验收方案，未执行项目部署、模型调用、压力测试或实际业务数据分析。</div></aside>
 </section>
 
-<footer class="foot"><span>多仓代码事实分析系统　/　产品与技术整体方案</span><a href="#overview">返回顶部 ↑</a></footer>
+<footer class="foot"><span>代码图谱 Code Atlas　/　产品与技术整体方案</span><a href="#overview">返回顶部 ↑</a></footer>
 
 </main></div>
 <dialog id="finder" aria-label="在文档中查找"><div class="searchfield"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="搜索章节、指标、字段或命令" aria-label="搜索关键词" autocomplete="off"><button type="button" id="close">关闭</button></div><div class="hint" id="hint" aria-live="polite"></div><div id="hits" class="hits"></div></dialog>
