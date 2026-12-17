@@ -1,0 +1,46 @@
+{
+  "sha256": "1055dc3d0588fc78ae488a7705327bc1a38801d7c6eafb144ee6957acf4c3aae",
+  "views": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 960,
+      "w": 1440,
+      "sections": 195,
+      "nav": 195,
+      "absent": 0,
+      "wide": 0,
+      "diagrams": 9,
+      "tableCount": 68,
+      "jump": 195,
+      "filters": true,
+      "resetKeepsArticle": true,
+      "search": true,
+      "sorting": true,
+      "zoom": true,
+      "printCSS": true
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "w": 390,
+      "sections": 195,
+      "nav": 195,
+      "absent": 0,
+      "wide": 0,
+      "diagrams": 9,
+      "tableCount": 68,
+      "jump": 195,
+      "filters": true,
+      "resetKeepsArticle": true,
+      "search": true,
+      "sorting": true,
+      "zoom": true,
+      "printCSS": true
+    }
+  ],
+  "errors": [],
+  "http": [],
+  "chrome": "159.0.8154.59"
+}

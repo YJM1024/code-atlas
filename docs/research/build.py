@@ -1,107 +1,88 @@
-"""Build the complete offline reading copy. All source text stays in Markdown."""
-from base64 import b64encode
-from html import escape
+"""Build the complete standalone edition from the research Markdown tree."""
 from pathlib import Path
-from urllib.parse import unquote
-from itertools import chain
-from bs4 import BeautifulSoup
+from hashlib import sha256
+from urllib.parse import unquote, urlsplit
+from html import escape
+import re, posixpath
 from markdown_it import MarkdownIt
-import hashlib, json, re
 
-BASE=Path(__file__).resolve().parent
-MD=MarkdownIt('commonmark',{'html':False}).enable('table')
-files=[BASE/'README.md',*sorted(BASE.glob('[0-9]*.md')),*sorted(BASE.glob('projects/*.md')),
-       BASE/'papers/论文与评测综述.md', BASE/'references/项目清单.md',
-       BASE/'experiments/README.md',BASE/'experiments/逐题统计.md',BASE/'references/源码复核.md']
-keys=['00',*(f'{i:02}' for i in range(1,12)),*list("ABCDEFGH")]
-labels=['决策摘要','问题与行业全景','技术路线','重点项目对比','单仓分析 Agent','订单限额案例','跨仓与知识图谱',
-        '事实与证据复核','实测与评测方案','当前系统差距','架构与技术选型','后续建设路线','产品与工作流',
-        '智能体与检索','语义与跨仓实现','论文与评测综述','公开仓库清单','实验方法与复现','逐题统计','源码复核索引']
-assert len(files)==len(labels)==len(keys)==20
-anchors={p:'ch-'+k for p,k in zip(files,keys)}
-def checksum(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def datafile(p):
-    media='application/json' if p.suffix=='.json' else 'text/plain'
-    return 'data:'+media+';base64,'+b64encode(p.read_bytes()).decode()
-def diagram(title,items,note):
-    return '<figure class="steps"><figcaption>'+title+'</figcaption><div class="lane">'+''.join(
-        '<div><em>'+f'{i:02}'+'</em><b>'+label+'</b><span>'+txt+'</span></div>'
-        for i,(label,txt) in enumerate(items,1))+'</div><small>'+note+'</small></figure>'
-def matrix():
-    rows=json.loads((BASE/'experiments/retrieval.json').read_text())['rows']
-    v={m:[sum(x['hits'][i] for x in rows if x['mode']==m) for i in range(3)] for m in ['rg','fts','expand']}
-    return '''<figure class="plot" id="budget"><figcaption>调节每仓窗口上限，比较命中区间</figcaption>
-    <div class="switch" role="group" aria-label="每仓候选上限">'''+''.join(f'<button data-k="{i}" aria-pressed="{str(i==1).lower()}">前 {n} 个</button>' for i,n in enumerate((1,5,20)))+'</div>'+''.join(
-        f'<div class="bar" data-v="{",".join(map(str,v[m]))}"><span>{name}</span><i><s style="width:{v[m][1]/60*100}%"></s></i><b>{v[m][1]}</b></div>'
-        for m,name in zip(v,['文本检索','BM25','BM25 加扩词']))+'''<small id="delta" aria-live="polite">扩词后减少 1 个命中。每组共 131 个参考区间，横轴上限 60。</small></figure>'''
-def baseline():
-    return '''<figure class="plot base"><figcaption>131 项参考中，缺失与部分定位各占 37 项</figcaption>
-    <div class="split"><b>57</b><b>37</b><b>37</b></div><div class="legend"><span>充分可核</span><span>部分定位</span><span>未定位</span></div>
-    <small>来自 M18 首轮公开复核。这里计算局部事实，完整作答另行计分。</small></figure>'''
-figs={
-'01':baseline(),
-'04':diagram('一次调查怎样结束',[('拆分问题','写出待证条件'),('找候选','明确入口与别名'),('读原文','核实数据和出口'),('试反例','查相反分支'),('交回结果','列明依据和缺口')],'若缺少关键材料，回到检索。若授权或预算不足，保留局部结论并停止。'),
-'05':diagram('一次拒付沿调用链怎样传播',[('订单仓','读取总额 A'),('支付仓','比较 0 与上界'),('支付仓','调用授权保存'),('订单仓','拒绝后抛出异常'),('后续路径','配送和订单保存中止')],'只表示默认同步路径。支付端保存调用与最终提交是不同判断。'),
-'08':matrix(),
-'10':diagram('推荐的职责边界',[('统一入口','网页 · CLI · API'),('工作流','定范围与派工'),('单仓宿主','模型与只读工具'),('证据整理','合并两端与反例'),('授权审批','确认版本与差异')],'补查从证据整理返回工作流，单仓引擎不能跨仓授权。监控发现变化时重新创建候选。'),
-'11':diagram('建议的先后依赖',[('M22–23','逐项对账和对照'),('M24','结构与类型'),('M25–26','跨仓与复核'),('M27','增量和恢复'),('M28','独立验收')],'拟议顺序。任一前置能力未证实，保留上一版基线。')}
-def render(path,k,lab):
-    soup=BeautifulSoup(MD.render(path.read_text()),'html.parser')
-    h=soup.h1
-    title=h.get_text()
-    if k=='00':
-        h.decompose()
-        soup.p.decompose()
-    else:
-        h.string=re.sub(r'^(?:附录 )?(?:[A-H]|[0-9]{2})[ ·　]+','',title)
-    for a in soup.select('a[href]'):
-        link=a['href']
-        if link.startswith(('https://','http://')):
-            a['rel']='noopener noreferrer'
-            a['target']='_blank'
-        elif link.startswith('#'):pass
-        else:
-            dest=(path.parent/unquote(link.split('#')[0])).resolve()
-            if dest in anchors:a['href']='#'+anchors[dest]
-            elif dest.is_relative_to(BASE) and dest.suffix in ('.py','.json','.go'):
-                a['download']=dest.name;a['href']=datafile(dest)
-            else:
-                assert dest.exists(),dest
-                del a['href'];a.name='button';a['class']='source'
-                a['title']='项目内文件路径'
-                a['data-path']=str(dest.relative_to(BASE.parents[1]))
-    for i,sub in enumerate(soup.select('h2,h3'),1):
-        sub['id']=f'ch-{k}-{i}'
-    for t in soup.select('table'):
-        t.wrap(soup.new_tag('div',attrs={'class':'scroll','tabindex':'0','role':'region','aria-label':'数据表格，可横向滚动'}))
-    if k!='00' and len(soup.select('h2'))>=4:
-        rail=soup.new_tag('div',attrs={'class':'subnav','aria-label':'本节直达'})
-        for sub in soup.select('h2'):
-            link=soup.new_tag('a',href='#'+sub['id'])
-            link.string=sub.get_text().split(' · ')[0]
-            rail.append(link)
-        soup.h1.insert_after(rail)
-    doc=str(soup)
-    if k in figs:doc=doc.replace('</p>','</p>'+figs[k],1)
-    if k=='00':
-        doc='''<div class="hero"><div class="eyebrow">CODE ATLAS　/　研究报告　 ·　 2026.12.17</div>
-        <h1>从定位代码<br>到证明业务结论<span>。</span></h1>
-        <div class="deck">代码图谱同类项目调研与开发建设建议</div>
-        <div class="stats">'''+''.join('<div><b>'+str(n)+'</b><span>'+t+'</span></div>' for n,t in
-          [(121,'公开仓库'),(37,'重点对象'),(14,'源码机制'),(32,'研究论文'),(5,'实测工具')])+'''</div></div>'''+doc
-    else:doc='<div class="folio">'+('研究附录' if k.isalpha() else '研究正文')+'　/　'+k+'</div>'+doc
-    if k=='F':
-        assets=sorted(p for p in (BASE/'experiments').rglob('*') if p.suffix in ('.json','.py'))
-        doc+='<h2 id="downloads">实验文件下载</h2><div class="downloads">'+''.join(
-          '<a download="'+p.name+'" href="'+datafile(p)+'">'+p.name+' ↧</a>' for p in assets)+'</div>'
-    return f'<section id="ch-{k}" data-label="{lab}" data-src="{path.relative_to(BASE)}" data-sha="{checksum(path)}">'+doc+'</section>'
+ROOT=Path(__file__).resolve().parent
+engine=MarkdownIt('commonmark',{'html':False}).enable('table')
+def docpath(p): return p.relative_to(ROOT).as_posix()
+def anchor(p): return p.stem if p.stem.startswith('P') else ('papers' if p.parent.name=='papers' else (p.stem if p.parent==ROOT else p.parent.name+'-'+p.stem))
+def title(p): return p.read_text().splitlines()[0].removeprefix('# ')
+def project(p):
+    if not re.fullmatch(r'P\d{3}',p.stem): return None
+    s=p.read_text().splitlines()[2].split(' · ')
+    return [s[1][2:4],s[2],s[3].split()[0]]
+def pages(folder):
+    return sorted((ROOT/folder).glob('*.md'),key=lambda p: ((project(p) or ['00'])[0],p.name))
+def groups():
+    return [('阅读指南',[ROOT/'README.md']),('一　行业全景',pages('industry')),('二　领域综述',pages('domains')),('三　项目全库',pages('projects')),('四　核心技术专项',pages('technologies')),('五　横向比较',pages('comparisons')),('六　论文研究',pages('papers')),('七　开发建设',pages('atlas')),('八　资料来源',pages('references')),('交付验收',[ROOT/'acceptance.md']+[ROOT/'quality'/x for x in ['rubric.md','projects.md','rebuild.md']])]
+def link_for(p,href):
+    parts=urlsplit(href)
+    if parts.scheme:
+        if parts.scheme!='https': raise ValueError(href)
+        return href
+    target=posixpath.normpath(posixpath.join(posixpath.dirname(docpath(p)),unquote(parts.path)))
+    if target=='report.html': return '#README'
+    if not (ROOT/target).is_file() or not target.endswith('.md'): raise ValueError((p,href))
+    return '#'+anchor(ROOT/target)
+def flow(tokens,idx,options,env):
+    token=tokens[idx]
+    if token.info!='flow':return MarkdownIt().renderer.rules['fence'](tokens,idx,options,env)
+    chunks=[]
+    for n,s in enumerate(token.content.strip().splitlines(),1):
+        a,b=s.split('|',1)
+        chunks.append(f'<span class="step" data-no="{n:02}"><b>{escape(a)}</b><span>{escape(b)}</span></span>')
+    return '<button class="flow" type="button" title="放大流程图" aria-label="放大流程图">'+''.join(chunks)+'</button>'
+engine.renderer.rules['fence']=flow
+def render(p):
+    src=p.read_text()
+    tokens=engine.parse(src)
+    for t in tokens:
+        for k in t.children or ():
+            if k.type=='link_open':
+                href=link_for(p,k.attrGet('href'))
+                k.attrSet('href',href)
+                if href.startswith('https:'):k.attrSet('target','_blank');k.attrSet('rel','noopener noreferrer')
+    page=engine.renderer.render(tokens,engine.options,{})
+    page=page.replace('<table>','<div class="table" tabindex="0"><table>').replace('</table>','</table></div>')
+    return page
+def data(p):
+    pr=project(p)
+    return f' data-d="{pr[0]}" data-t="{pr[1]}" data-l="{pr[2]}"' if pr else ''
+def navlink(p,label=''):
+    pr=project(p)
+    prefix=p.stem if pr or (p.stem.isdigit() and p.stem!='00') else ''
+    return f'<a href="#{anchor(p)}"{data(p)}><small>{prefix}</small><span>{escape(label or title(p))}</span></a>'
 def build():
-    nav=[];content=[]
-    for i,(k,lab,p) in enumerate(zip(keys,labels,files)):
-        if i in (0,4,8,12):nav.append('<div class="group">'+{0:'总览与对标',4:'核心机制',8:'实证与决策',12:'研究附录'}[i]+'</div>')
-        nav.append(f'<a href="#ch-{k}"><em>{k}</em>{lab}</a>')
-        content.append(render(p,k,lab))
-    doc=(BASE/'reader.html.in').read_text().replace('@@NAV@@',''.join(nav)).replace('@@CONTENT@@','\n'.join(content))
-    (BASE/'report.html').write_text(doc)
-    print('report.html',len(files),'sections',len(doc.encode()),'bytes')
-if __name__=='__main__':build()
+    gs=groups()
+    order=[p for lab,pp in gs for p in pp]
+    assert set(order)==set(ROOT.rglob('*.md')) and len(order)==len(set(order))
+    nav=[]; body=[]; dom={p.stem:title(p) for p in pages('domains')}
+    types=sorted(set(project(p)[1] for p in pages('projects') if project(p)))
+    def select(key,title,values):
+        return f'<select aria-label="{title}" id="{key}"><option value="">{title}</option>'+''.join(f'<option value="{k}">{v}</option>' for k,v in values)+'</select>'
+    for g,(label,pp) in enumerate(gs):
+        if not g:nav.append(navlink(pp[0],label))
+        else:
+            nav.append(f'<details id="group{g}"'+(' open' if g in [1,2] else '')+f'><summary>{label}<em>{145 if g==3 else len(pp)}</em></summary>')
+            if g==3:
+                nav.append(navlink(pp[0],'全部项目对照表'))
+                nav.append('<div id="filters"><input id="project" placeholder="项目名或编号" aria-label="项目名或编号">'+select('domain','全部领域',dom.items())+select('type','类型',zip(types,types))+select('level','深度',zip('SAB','SAB'))+'<output id="total">145 项</output><button id="reset">重置</button></div>')
+                for d,dt in dom.items():
+                    nav.append(f'<details class="sub"><summary>{d}　{dt}</summary>')
+                    nav.extend(navlink(p) for p in pp[1:] if project(p)[0]==d)
+                    nav.append('</details>')
+            else:nav.extend(navlink(p) for p in pp)
+            nav.append('</details>')
+        for j,p in enumerate(pp):
+            meta=f'{label}　/　{p.stem}' if p.stem.isnumeric() or project(p) else label
+            if project(p):meta=f'三　项目全库　/　{dom[project(p)[0]]}　/　{p.stem}'
+            src=escape(docpath(p));sha=sha256(p.read_bytes()).hexdigest()
+            body.append(f'<section id="{anchor(p)}" data-source="{src}" data-sha="{sha}" data-group="{g}"{data(p)}><header><strong>{meta}</strong><span>{src}</span></header><div class="copy">{render(p)}</div></section>')
+    return (ROOT/'reader.html.in').read_text().replace('@@NAV@@',''.join(nav)).replace('@@BODY@@','\n'.join(body))
+if __name__=='__main__':
+    (ROOT/'report.html').write_text(build())
+    print('articles',len(list(ROOT.rglob('*.md'))))
