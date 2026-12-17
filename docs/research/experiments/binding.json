@@ -1,0 +1,58 @@
+{
+  "go": "go1.27.4",
+  "sites": [
+    {
+      "Line": 9,
+      "Form": "Authorize",
+      "Receiver": "trial.Live",
+      "Declaration": "(trial.Live).Authorize",
+      "Index": [
+        0
+      ]
+    },
+    {
+      "Line": 10,
+      "Form": "Authorize",
+      "Receiver": "trial.TestDouble",
+      "Declaration": "(trial.TestDouble).Authorize",
+      "Index": [
+        0
+      ]
+    },
+    {
+      "Line": 11,
+      "Form": "Authorize",
+      "Receiver": "trial.Gateway",
+      "Declaration": "(trial.Gateway).Authorize",
+      "Index": [
+        0
+      ]
+    },
+    {
+      "Line": 12,
+      "Form": "Authorize",
+      "Receiver": "trial.Live",
+      "Declaration": "(trial.Live).Authorize",
+      "Index": [
+        0
+      ]
+    },
+    {
+      "Line": 13,
+      "Form": "Authorize",
+      "Receiver": "trial.Wrapper",
+      "Declaration": "(trial.Live).Authorize",
+      "Index": [
+        0,
+        0
+      ]
+    },
+    {
+      "Line": 15,
+      "Form": "*ast.Ident",
+      "Receiver": "func(int)",
+      "Declaration": "",
+      "Index": null
+    }
+  ]
+}
