@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "change": "CA-LOOP-01",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "P0",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-P0"
+      ],
+      "depends": [],
+      "outputs": [
+        "specs/005-engineering-loop/spec.md"
+      ]
+    },
+    {
+      "id": "P1",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-P1"
+      ],
+      "depends": [
+        "P0"
+      ],
+      "outputs": [
+        "docs/metrics/atlas_metrics.py"
+      ]
+    },
+    {
+      "id": "P2",
+      "owner": "semantic",
+      "domain": "D11",
+      "criteria": [
+        "AC-P2"
+      ],
+      "depends": [
+        "P1"
+      ],
+      "outputs": [
+        "internal/semantic"
+      ]
+    },
+    {
+      "id": "P3",
+      "owner": "scheduler",
+      "domain": "D09",
+      "criteria": [
+        "AC-P3"
+      ],
+      "depends": [
+        "P2"
+      ],
+      "outputs": [
+        "internal/analysis"
+      ]
+    },
+    {
+      "id": "P4",
+      "owner": "maintainer",
+      "domain": "D09",
+      "criteria": [
+        "AC-P4"
+      ],
+      "depends": [
+        "P3"
+      ],
+      "outputs": [
+        "internal/intel/cache.go"
+      ]
+    },
+    {
+      "id": "P5",
+      "owner": "assessor",
+      "domain": "D13",
+      "criteria": [
+        "AC-P5"
+      ],
+      "depends": [
+        "P4"
+      ],
+      "outputs": [
+        "scripts/measurement/benchmark.py"
+      ]
+    },
+    {
+      "id": "P6",
+      "owner": "platform",
+      "domain": "D13",
+      "criteria": [
+        "AC-P6"
+      ],
+      "depends": [
+        "P5"
+      ],
+      "outputs": [
+        "scripts/measurement/ledger.py"
+      ]
+    },
+    {
+      "id": "P7",
+      "owner": "reviewer",
+      "domain": "D13",
+      "criteria": [
+        "AC-P7"
+      ],
+      "depends": [
+        "P6"
+      ],
+      "outputs": [
+        "docs/changes/CA-LOOP-01/README.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "P0-positive",
+      "criterion": "AC-P0",
+      "kind": "positive",
+      "procedure": "复核保留原始基线、职责、验收条件和版本，核对 specs/005-engineering-loop/spec.md"
+    },
+    {
+      "id": "P0-negative",
+      "criterion": "AC-P0",
+      "kind": "negative",
+      "procedure": "注入并拒绝基线变动或检查缺项，核对 specs/005-engineering-loop/spec.md"
+    },
+    {
+      "id": "P1-positive",
+      "criterion": "AC-P1",
+      "kind": "positive",
+      "procedure": "复核按类型判定 38 项指标并保存双标和未决，核对 docs/metrics/atlas_metrics.py"
+    },
+    {
+      "id": "P1-negative",
+      "criterion": "AC-P1",
+      "kind": "negative",
+      "procedure": "注入并拒绝空分母误过、无关任务绑定、无终判却报可信，核对 docs/metrics/atlas_metrics.py"
+    },
+    {
+      "id": "P2-positive",
+      "criterion": "AC-P2",
+      "kind": "positive",
+      "procedure": "复核保留构建条件、分支身份、调用位置和降级，核对 internal/semantic"
+    },
+    {
+      "id": "P2-negative",
+      "criterion": "AC-P2",
+      "kind": "negative",
+      "procedure": "注入并拒绝跨权限复用、互斥混合或错误唯一绑定，核对 internal/semantic"
+    },
+    {
+      "id": "P3-positive",
+      "criterion": "AC-P3",
+      "kind": "positive",
+      "procedure": "复核展示双端依据和每处缺口，遵守预算，核对 internal/analysis"
+    },
+    {
+      "id": "P3-negative",
+      "criterion": "AC-P3",
+      "kind": "negative",
+      "procedure": "注入并拒绝残缺契约确证、错证通过或等价正例误拦，核对 internal/analysis"
+    },
+    {
+      "id": "P4-positive",
+      "criterion": "AC-P4",
+      "kind": "positive",
+      "procedure": "复核变更可比性与阻断原因可追溯，核对 internal/intel/cache.go"
+    },
+    {
+      "id": "P4-negative",
+      "criterion": "AC-P4",
+      "kind": "negative",
+      "procedure": "注入并拒绝误报零移除或空证据通过，核对 internal/intel/cache.go"
+    },
+    {
+      "id": "P5-positive",
+      "criterion": "AC-P5",
+      "kind": "positive",
+      "procedure": "复核清单保留失败、缺失、冲突与分层差异，核对 scripts/measurement/benchmark.py"
+    },
+    {
+      "id": "P5-negative",
+      "criterion": "AC-P5",
+      "kind": "negative",
+      "procedure": "注入并拒绝污染、失踪、错版、超时被当成成功，核对 scripts/measurement/benchmark.py"
+    },
+    {
+      "id": "P6-positive",
+      "criterion": "AC-P6",
+      "kind": "positive",
+      "procedure": "复核去重、恢复、隔离、追证、打回和下游失效可验证，核对 scripts/measurement/ledger.py"
+    },
+    {
+      "id": "P6-negative",
+      "criterion": "AC-P6",
+      "kind": "negative",
+      "procedure": "注入并拒绝撤权可见、重复计费、缺失填零、旧结果准出，核对 scripts/measurement/ledger.py"
+    },
+    {
+      "id": "P7-positive",
+      "criterion": "AC-P7",
+      "kind": "positive",
+      "procedure": "复核留存逐项证据、差异、失败和独立裁决，核对 docs/changes/CA-LOOP-01/README.md"
+    },
+    {
+      "id": "P7-negative",
+      "criterion": "AC-P7",
+      "kind": "negative",
+      "procedure": "注入并拒绝借历史分数或模拟结果替代生产审批，核对 docs/changes/CA-LOOP-01/README.md"
+    }
+  ]
+}

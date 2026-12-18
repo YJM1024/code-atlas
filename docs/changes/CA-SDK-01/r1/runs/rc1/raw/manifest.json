@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "agentSDK": "0.27.0",
+  "openai": "3.72.0",
+  "cli": "64f4c1f791b626c10b3f63e05ba38cf06fc6252b2a44ebfc0cedd41dcd0a7e42",
+  "web": {
+    "assets/index-BQWxDCuC.js": "2d9a7c3cf881854223f09db7bacf0029802785aec750b6cdcfc01035ef6d8a34",
+    "assets/index-DMMP8prU.css": "224975c04c95e8ea271131e6fb01601005e46f46459e343c279771b41aae6b3c",
+    "index.html": "94b2072b637f2ddd251be1700d5dbe35636c3f46845df170d0c43f16c2dd42f0"
+  },
+  "freeze": {
+    "public": {
+      "trial": "050b4d4d036c1fabd73cc8347fe1ac0606b196d36315e731e85bae176f9971eb",
+      "worker.py": "bc74adebd94c74e2d0d1376b8d8bb84bef80e05af920290520ab2c0f45e64760",
+      "syntax.py": "3b323384106292264267a8437a068aec18b2fbb18e4b3c91608aa424b733aeea",
+      "tasks": "24a1a147f75b7575c02c72b30228881c947f45900f8a1d9dc0c6577b0ed62cfb"
+    },
+    "validation": {
+      "trial": "050b4d4d036c1fabd73cc8347fe1ac0606b196d36315e731e85bae176f9971eb",
+      "worker.py": "bc74adebd94c74e2d0d1376b8d8bb84bef80e05af920290520ab2c0f45e64760",
+      "syntax.py": "3b323384106292264267a8437a068aec18b2fbb18e4b3c91608aa424b733aeea",
+      "tasks": "b983ab6bf25e9e87bdc18147ef4ec2f5893a8c8904dec5642e6d6a5ddf44df62"
+    },
+    "flow": {
+      "trial": "050b4d4d036c1fabd73cc8347fe1ac0606b196d36315e731e85bae176f9971eb",
+      "worker.py": "bc74adebd94c74e2d0d1376b8d8bb84bef80e05af920290520ab2c0f45e64760",
+      "syntax.py": "3b323384106292264267a8437a068aec18b2fbb18e4b3c91608aa424b733aeea",
+      "tasks": "24a1a147f75b7575c02c72b30228881c947f45900f8a1d9dc0c6577b0ed62cfb"
+    }
+  },
+  "holdout": {
+    "adjudicator": "judge_pro",
+    "artifact_sha256": {
+      "corpus.json": "bf092e4ce427034b546faf569f060c3b9575cf7e875afff8e4d171fba2776f1b",
+      "first/oracle.json": "e62a9a473eacdce61b7deb81351cdd84b4fc1fd8546b6e80fd9bfba39d4625ba",
+      "inputs/tasks.json": "b983ab6bf25e9e87bdc18147ef4ec2f5893a8c8904dec5642e6d6a5ddf44df62",
+      "oracle.json": "3f71bdefbe36015c2b57ea65c7fde48f33d6f91ebf915e91169a7a3759c228f6",
+      "pilots/index.json": "7239f51d24bb6f5e534563f924d13107e45c5255da6b6f0ead0ee6a9b101e804",
+      "review/adjudication.json": "efb82f7f99eb1e1f71e7cf36a3e4a6f9570713433396a457adba34c2ca63fe74",
+      "review/holdout-cases.json": "5aa5515a408dfc8ee819ca61ffa60f105a2094b6919da3379dc14e6037397aa1",
+      "review/selection-digests.json": "100b2d831e3741642d33a348dd47f3310cc0e3a79820b2714e865bf760fa3cbe",
+      "review/trees.json": "3001e596abe6b1773bc056d688c7aa4d16dd0aca1f3dcb52cb2950bc52faf954",
+      "round2/oracle.json": "7cb2b7b4d8eed2550eeb0f0f2b2f318a19f4fb3af4406f11841877ab7f420d9e"
+    },
+    "cases_n": 40,
+    "facts_n": 111,
+    "mirrors_n": 9,
+    "repeats": 3,
+    "reviewers": [
+      "judge_pro",
+      "repo_pro"
+    ],
+    "schema": 1,
+    "systems_n": 4,
+    "version": "M27-H1"
+  },
+  "publicOracle": "4c35010cc2146f5a6c64e5ee7f19c22443106abe7d3c6badc56e1770f70ef4c5",
+  "baseline": "90c6d9254a952a06a129fe480a5164ce3cee49a1c1b0ab74e60c87b835f97af3",
+  "tools": 32,
+  "turns": 10,
+  "seconds": 150,
+  "bytes": 80000,
+  "maxTaskUSD": 0.2,
+  "maxFlowUSD": 0.4,
+  "maxFlowTasks": 3,
+  "rateUSDperMillion": {
+    "input": 2,
+    "cached": 0.1,
+    "write": 2.5,
+    "output": 10
+  },
+  "experimentalAttempts": {
+    "records": 89,
+    "status": {
+      "ok": 71,
+      "provider": 18
+    },
+    "measuredUSD": 5.745171
+  },
+  "measuredUSD": {
+    "public": 13.1673441,
+    "holdout": 14.8159343,
+    "workflow": 6.9684184,
+    "live": 0.0386823,
+    "review": 1.73065,
+    "exploratory": 5.745171
+  },
+  "totalMeasuredUSD": 42.4662001,
+  "sources": {
+    "scripts/raa/agent.py": "9df1179e28ee44dfdb12cb49ce9c36d3279cd9854e372378b75d7ecb4fab578f",
+    "scripts/raa/bench.py": "46c118b804ed3aca88b383ccb848da860aa94ba0364e8798b2303dac92847af4",
+    "scripts/raa/prepare.py": "0a8317a4fb8a4901e6e57cc3665ff75a0d6806c3b651c4079315ea3dd466a661",
+    "scripts/raa/report.py": "ad92acb49a178a0a8335a24d3535f617b9ddf9248ac1bbac02dab27732abe570",
+    "scripts/raa/requirements.txt": "ba86234dc6385c82a675bce8c48dc45bf969dc42954cdc527132a3f3446b9165",
+    "scripts/raa/review.py": "27bc7b8054c28464010f9e901f1a131f15d1b730ec8c22c9513968d3ecca7a59",
+    "scripts/raa/sdk_worker.py": "ad9d095737fd87366b4b6ea98020b7c7cb9a7bead56776c86f0adb974dcb062f",
+    "scripts/raa/test_raa.py": "dc95cdc412f987b36b9adfdc169dd25d236a1e27ef6c2163d3cfcff2e6da8673",
+    "scripts/raa/verify_export.py": "724478c639264aeb7185433034abedbf744215f92cb84bf96bccdf7a26aa3971",
+    "scripts/sdk/adjudicate.py": "7cda43b6ccae3af52dbd27c8b5d4b36d9cf44f5b476156b78062e1b44c848b96",
+    "scripts/sdk/requirements.txt": "d7be637f9b3d52aa5f852fa4fdb358cfdb9aa948698a26faa1b57e79af10fb7f",
+    "scripts/sdk/score.py": "9b4a3704b4d71d8799318d4d3a44147a72da2a6779a0a8cc9c83649d11b322e4",
+    "scripts/sdk/syntax.py": "3b323384106292264267a8437a068aec18b2fbb18e4b3c91608aa424b733aeea",
+    "scripts/sdk/test_final_turn.py": "6262b33a41f33c115456d8e5fd37255e36c701763bf4031a26b34150a4fc12f0",
+    "scripts/sdk/test_syntax.py": "fbc3f167f4f097e7d8aa47ce3e02ddc855d8a08d784575fe85fb6bf22da2f765",
+    "scripts/sdk/trial/main.go": "e38fc7375b109479db09cf1e6831ffcf319da5d60b345be78233db6d815b760c",
+    "scripts/sdk/trial.py": "f48c3d39ae1f7cdb043d72076719fcf84e3319ced246137c6c21d19e5d11aaca",
+    "scripts/sdk/verify_export.py": "36af65bf53fc059f7f741b49efac6a91f39d1a4fcf9ea190481eef7cc9c9ef49",
+    "scripts/sdk/worker.py": "bc74adebd94c74e2d0d1376b8d8bb84bef80e05af920290520ab2c0f45e64760",
+    "scripts/sdk/workflow_report.py": "c71588d65b26e5da9b99b2c954c6dfb549c99c2d0ea07afac6b6a221a98832d9"
+  },
+  "evidence": {
+    "adjudications.json": "462ddf29b22bda453871bcce4ff5165a924407cc4dc26c2bc0e46dcfc856a483",
+    "boundaries.txt": "b0b6c862b4c96e9514cbd0d212dc66bd45e4f5b6ee79fb25d8249cceb31f5814",
+    "browser.txt": "cf12002330b3160cbd8d1bd4ba252cedb8fded555b64d0141a7d02955c0eda72",
+    "checks.txt": "22c9630dd2b8dccdb8ba8ef8f0ef0f3be9820acd8c34ca73578d8bfc9c8abe88",
+    "gate.json": "959fe52a0a47cab2c7355b01f1733fdb4dde64239e8385e79332f82c74307bad",
+    "holdout-review.md": "4c6d9f0033366d546479733aba89ed0c14391118863cfc344fa429f2a02947e9",
+    "holdout.csv": "63e6477bd9e01e2bccb6cb41a0cdbfaecb0dca3edd51ad386efa436e596e42f3",
+    "holdout.json": "d9018fbb9b636cd82f12194801efc41bc4d3b66ca8fee9020031315787646fbb",
+    "initial.csv": "74fd607aa734e7f70e007e1a63adc0f5bc1c576ccd9eca1538558b2b3ee7a7c8",
+    "initial.json": "1b915dc6a6541c1cb68b796c1707e6a9fa5d2213d63a47eece4455c9c26d41e2",
+    "live.txt": "5b792979e1f6afd2f7dd3434c191ca03685b3113328f07b519acb9460c6a92ad",
+    "public.csv": "61f63b5afe53bcbdb4e0dab2fbf93a1dbad322a706ad45659ab608665e1f7310",
+    "public.json": "834734334d6caf56484b3976bc17cda6dbc4e21d01a5f9e4abe1849c40e7b834",
+    "workflow.csv": "d21d59c3044d47b8298e4344984d0330f852f465a17d8b71c2d9ccc626743d8f",
+    "workflow.json": "d97f268eae6d5e01376d2b2496339c10859f9f061e074ef54939bd2dd7fc87b1"
+  }
+}

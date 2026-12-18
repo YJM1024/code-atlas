@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "candidate_sha256": "42dc10d983bc226ac784205d4b2bdaef5e84b40960396b516c6128ce250bee94",
+  "results_sha256": "1759bef5e99d1c62b542c2a89a9e3f0ef7be9243eea9315aa2a559c811d9a15f",
+  "reviewer": "audit",
+  "probe": "独立复核目录为 /private/tmp/atlas-ca-dev01/audit/local-1/。verify.py 与 verify.log 记录 93 个输入文件、4 个产物、6 仓提交和树及时间、5 份命令日志与退出码、2 份评测文件和 12 张截图的核对。按三个 run_id 重算六个金额的四项结果，核查证据与关键步骤，72/72 吻合。抽看 desktop-evidence、mobile-source。首次重跑误用另一份 Thrift 稀疏检出，失败记录保留在 g5.log。改用清单匹配的 protocol/thrift 后在源码副本中运行 Go 的 analysis、app、resource 三包，38 项通过，见 g5-verified.log。另加的 reaudit_test.go 复现了金额乘二、篡改配送与保存、概述和证据同时夸大、伪造时间及 E1 替代 E2，均被拦截。追加 internal/app/g5_extra_test.go 复核退回阶段 4 后可重新运行，但 TestAuditPartialRetry 失败。私有镜像的 orders 使用 HEAD，首次指向 fa64bbeae71d67906aa23ce634a88cb508dd154c。第二仓 payment 不可用，程序已检出 orders 却未留存提交。恢复缺仓并把 HEAD 前移后，同一 run-ed10c667b9b72070f57f 第 2 次尝试改用 000a6c13458dc299b591c4a132b5414e11c4143b，候选无阻断。g5-extra.log 的 SHA-256 为 4700f321b754eb5b97d907df4c5aed1188a66fe194b66ae31220c24d71bd1b42。",
+  "reason": "CA-ENV 的 ENV-N 明确拒绝重试跟随分支。原回执覆盖计划过期与审批时分支移动，漏掉了多仓固定输入中途失败。首次已解析目标在同一运行重试时被替换，违反输入固定要求，故拒绝 local-1。修复后需用新候选复核部分失败、暂停或重启后重试、配置及目录锁定、审批新鲜度与监控恢复。其余观察限定在公开回归和隔离工作区，未独立重启浏览器或联网，无独立留出、生产规模或真实业务签署结论。",
+  "verdict": "reject"
+}

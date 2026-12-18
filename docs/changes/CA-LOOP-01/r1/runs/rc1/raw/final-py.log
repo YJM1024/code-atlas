@@ -1,0 +1,71 @@
+test_contamination (test_benchmark.Protocol.test_contamination) ... ok
+test_missing (test_benchmark.Protocol.test_missing) ... ok
+test_paired (test_benchmark.Protocol.test_paired) ... ok
+test_pending_arbitration (test_benchmark.Protocol.test_pending_arbitration) ... ok
+test_anonymous_output (test_history.HistoryTests.test_anonymous_output) ... ok
+test_bad_record_lineage_or_cost (test_history.HistoryTests.test_bad_record_lineage_or_cost) ... ok
+test_independent_denominators (test_history.HistoryTests.test_independent_denominators) ... ok
+test_public_only (test_history.HistoryTests.test_public_only) ... ok
+test_reject_duplicates_reuse_and_omissions (test_history.HistoryTests.test_reject_duplicates_reuse_and_omissions) ... ok
+test_saved_output_drift (test_history.HistoryTests.test_saved_output_drift) ... ok
+test_summary_fields_and_gates (test_history.HistoryTests.test_summary_fields_and_gates) ... ok
+test_untrusted_source (test_history.HistoryTests.test_untrusted_source) ... ok
+test_presence_and_consistency (test_history.ObservationTests.test_presence_and_consistency) ... ok
+test_repeat_order_is_keyed (test_history.ObservationTests.test_repeat_order_is_keyed) ... ok
+test_repeated_key (test_history.ObservationTests.test_repeated_key) ... ok
+test_wrong_percentile (test_history.ObservationTests.test_wrong_percentile) ... ok
+test_bound_identity_and_invalid_request_manifests (test_ledger.LedgerTest.test_bound_identity_and_invalid_request_manifests) ... ok
+test_frozen_head_detects_suffix_removal (test_ledger.LedgerTest.test_frozen_head_detects_suffix_removal) ... ok
+test_idempotent_across_recovery_and_distinct_executions (test_ledger.LedgerTest.test_idempotent_across_recovery_and_distinct_executions) ... ok
+test_interrupted_insert_is_not_cached_as_paid (test_ledger.LedgerTest.test_interrupted_insert_is_not_cached_as_paid) ... ok
+test_old_database_keeps_provenance_without_estimated_cost (test_ledger.LedgerTest.test_old_database_keeps_provenance_without_estimated_cost) ... ok
+test_prices_and_complete_success_failure_records (test_ledger.LedgerTest.test_prices_and_complete_success_failure_records) ... ok
+test_recomputed_chain_cannot_bypass_causality (test_ledger.LedgerTest.test_recomputed_chain_cannot_bypass_causality) ... ok
+test_recover_trace_and_review_versions (test_ledger.LedgerTest.test_recover_trace_and_review_versions) ... ok
+test_strict_permission_and_late_revocation (test_ledger.LedgerTest.test_strict_permission_and_late_revocation) ... ok
+test_tamper_while_open_and_on_recovery (test_ledger.LedgerTest.test_tamper_while_open_and_on_recovery) ... ok
+test_fail_closed (test_loop.ReviewCycle.test_fail_closed) ... ok
+test_rework (test_loop.ReviewCycle.test_rework) ... ok
+test_admission_requires_independent_series (test_summary.DecisionReview.test_admission_requires_independent_series) ... ok
+test_offline_round_trip (test_summary.DecisionReview.test_offline_round_trip) ... ok
+test_reject_mixed_case_evidence (test_summary.DecisionReview.test_reject_mixed_case_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.044s
+
+OK
+test_replay (test_contract.Contracts.test_replay) ... ok
+test_substitutions (test_contract.Contracts.test_substitutions) ... ok
+test_types (test_contract.Contracts.test_types) ... ok
+test_bad_card (test_metrics.RegistryTest.test_bad_card) ... ok
+test_bindings (test_metrics.RegistryTest.test_bindings) ... ok
+test_dictionary_and_baseline (test_metrics.RegistryTest.test_dictionary_and_baseline) ... ok
+test_exact_targets (test_metrics.RegistryTest.test_exact_targets) ... ok
+test_wrong_source (test_metrics.RegistryTest.test_wrong_source) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.071s
+
+OK
+test_lost_duplicate_or_relabelled (test_report.ReplayAudit.test_lost_duplicate_or_relabelled) ... ok
+test_no_release_by_location (test_report.ReplayAudit.test_no_release_by_location) ... ok
+test_each_claim_needs_its_own_reference (test_report_integrity.InvestigationIntegrity.test_each_claim_needs_its_own_reference) ... ok
+test_each_grade_needs_a_reason (test_report_integrity.InvestigationIntegrity.test_each_grade_needs_a_reason) ... ok
+test_no_observations_or_claims (test_report_integrity.InvestigationIntegrity.test_no_observations_or_claims) ... ok
+test_read_claim_and_grade (test_report_integrity.InvestigationIntegrity.test_read_claim_and_grade) ... ok
+test_bound_copy_matches_baseline (test_report_integrity.ReportIntegrity.test_bound_copy_matches_baseline) ... ok
+test_cross_side_relabelling (test_report_integrity.ReportIntegrity.test_cross_side_relabelling) ... ok
+test_pair_fields_independently (test_report_integrity.ReportIntegrity.test_pair_fields_independently) ... ok
+test_repeated_single_system_without_receipts (test_report_integrity.ReportIntegrity.test_repeated_single_system_without_receipts) ... ok
+test_sample_fields_independently (test_report_integrity.ReportIntegrity.test_sample_fields_independently) ... ok
+test_seal (test_report_integrity.ReportIntegrity.test_seal) ... ok
+test_unbound_freeze (test_report_integrity.ReportIntegrity.test_unbound_freeze) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.104s
+
+OK
+M18 aggregate_only M21 M27 M36 recounted; N0 unmeasured
+M18 recounted M21 M27 M36 recounted; N0 unmeasured
+指标体系 V2.0（兼容 V1 历史） · 38 项，历史基线一致
+通过。宪法覆盖 23 条领域规则，57 个条目，5 条验收条件，16 个离线规则示例。

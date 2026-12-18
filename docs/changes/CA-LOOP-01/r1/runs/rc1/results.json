@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "candidate_sha256": "bfecd5080827c5e50fa1adfea8135ad8772e186e60aa5ef236a6baed07112e48",
+  "runner": "leader",
+  "results": [
+    {
+      "id": "P0-positive",
+      "status": "pass",
+      "observed": "原始116份文件、30个输入、8个阶段和16项检查已冻结并核对。",
+      "log": "raw/rework.json",
+      "sha256": "fa9d50efebc1682b41635575983b3def0e53e2f71d794da7859cf454fa4b4c15"
+    },
+    {
+      "id": "P0-negative",
+      "status": "pass",
+      "observed": "旧构建保留18个失败顶层用例，漂移及缺项拒收。",
+      "log": "raw/rework.json",
+      "sha256": "fa9d50efebc1682b41635575983b3def0e53e2f71d794da7859cf454fa4b4c15"
+    },
+    {
+      "id": "P1-positive",
+      "status": "pass",
+      "observed": "38项类型和来源、四题双评、七项历史边界复核通过。",
+      "log": "raw/final-py.log",
+      "sha256": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "id": "P1-negative",
+      "status": "pass",
+      "observed": "缺分母及子集越界按未测或拒收，主指标替换被拒。",
+      "log": "raw/final-py.log",
+      "sha256": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "id": "P2-positive",
+      "status": "pass",
+      "observed": "13项原探针与追加检查通过，重复读取包级来源为2/2。",
+      "log": "raw/probes.log",
+      "sha256": "8a2705d63123458869ca7464233f8104a37f004ed0071ba78f87cf58a6d27ddf"
+    },
+    {
+      "id": "P2-negative",
+      "status": "pass",
+      "observed": "跨权限、变体歧义、分支串线和撤权测试通过。",
+      "log": "raw/probes.log",
+      "sha256": "8a2705d63123458869ca7464233f8104a37f004ed0071ba78f87cf58a6d27ddf"
+    },
+    {
+      "id": "P3-positive",
+      "status": "pass",
+      "observed": "两窗口均40/40完成必要仓，四构建输入一致。",
+      "log": "raw/probes.log",
+      "sha256": "8a2705d63123458869ca7464233f8104a37f004ed0071ba78f87cf58a6d27ddf"
+    },
+    {
+      "id": "P3-negative",
+      "status": "pass",
+      "observed": "三仓错误、遮蔽、分段和预算反例全过，错证6/6，正例误拦0/4。",
+      "log": "raw/probes.log",
+      "sha256": "8a2705d63123458869ca7464233f8104a37f004ed0071ba78f87cf58a6d27ddf"
+    },
+    {
+      "id": "P4-positive",
+      "status": "pass",
+      "observed": "3/3冷热比对、两宽度10流程和13项导出测试通过。",
+      "log": "raw/final-py.log",
+      "sha256": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "id": "P4-negative",
+      "status": "pass",
+      "observed": "缓存淘汰移除12与26正确，空读回、伪完成及错摘要拒绝。",
+      "log": "raw/final-py.log",
+      "sha256": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "id": "P5-positive",
+      "status": "pass",
+      "observed": "全部40题配对，130/131项完整，6道三仓独立挑战双读。",
+      "log": "raw/summary.json",
+      "sha256": "2f4849bef651561fd81fd71088debee97d38721f1bc69c387515899d3ded5d1c"
+    },
+    {
+      "id": "P5-negative",
+      "status": "pass",
+      "observed": "缺失和超时保留，污染、错版、重复及分歧不放行。",
+      "log": "raw/summary.json",
+      "sha256": "2f4849bef651561fd81fd71088debee97d38721f1bc69c387515899d3ded5d1c"
+    },
+    {
+      "id": "P6-positive",
+      "status": "pass",
+      "observed": "950条离线事件重开校验，四期复算，最终HTML双宽度通过。",
+      "log": "raw/final-py.log",
+      "sha256": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "id": "P6-negative",
+      "status": "pass",
+      "observed": "撤权、错误链头、重复计费、无价版及旧批准均受控。",
+      "log": "raw/final-py.log",
+      "sha256": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "id": "P7-positive",
+      "status": "pass",
+      "observed": "追加独立复验通过，竞态检查及全量工程套件通过。",
+      "log": "raw/final-go.log",
+      "sha256": "8e1bb4ba87678b14da29b72ec838147645cb9fc35c37756311062f5db3ac7233"
+    },
+    {
+      "id": "P7-negative",
+      "status": "pass",
+      "observed": "跨阶段退回后重新验证，生产判定未测仍不放行。",
+      "log": "raw/final-go.log",
+      "sha256": "8e1bb4ba87678b14da29b72ec838147645cb9fc35c37756311062f5db3ac7233"
+    }
+  ]
+}

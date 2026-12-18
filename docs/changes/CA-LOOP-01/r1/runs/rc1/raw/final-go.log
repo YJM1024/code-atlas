@@ -1,0 +1,13 @@
+ok  	codeatlas/cmd/atlas	3.873s
+ok  	codeatlas/cmd/raa	1.614s
+ok  	codeatlas/internal/analysis	59.727s
+ok  	codeatlas/internal/app	20.662s
+ok  	codeatlas/internal/intel	1.904s
+ok  	codeatlas/internal/raa	3.994s
+ok  	codeatlas/internal/resource	16.779s
+ok  	codeatlas/internal/sdk	1.522s
+ok  	codeatlas/internal/semantic	1.821s
+?   	codeatlas/scripts/intel/replay	[no test files]
+?   	codeatlas/scripts/sdk/trial	[no test files]
+f27ffd141a4ab792677c7592eac721d6f1a3c51475d20d3521c3d973917e6b99  .atlas/evaluations/loop-01/atlas-check
+分发文件 85，已知样本标记 0

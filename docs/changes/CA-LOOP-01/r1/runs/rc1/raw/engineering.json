@@ -1,0 +1,141 @@
+{
+  "scope": "本地工程复核。reviewer 指检查来源，仅工程证据。不是签批。",
+  "checks": [
+    {
+      "stage": "P0",
+      "author": "leader",
+      "reviewer": "scope-review",
+      "metric": "Q.freeze",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "fa9d50efebc1682b41635575983b3def0e53e2f71d794da7859cf454fa4b4c15"
+    },
+    {
+      "stage": "P1",
+      "author": "leader",
+      "reviewer": "loop_a",
+      "metric": "Q.contract",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "stage": "P2",
+      "author": "semantic",
+      "reviewer": "loop_c",
+      "metric": "M03.1",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "8a2705d63123458869ca7464233f8104a37f004ed0071ba78f87cf58a6d27ddf"
+    },
+    {
+      "stage": "P3",
+      "author": "scheduler",
+      "reviewer": "cross-check",
+      "metric": "M06.1",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "8a2705d63123458869ca7464233f8104a37f004ed0071ba78f87cf58a6d27ddf"
+    },
+    {
+      "stage": "P4",
+      "author": "maintainer",
+      "reviewer": "cross-check",
+      "metric": "M10.1",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "stage": "P5",
+      "author": "assessor",
+      "reviewer": "cross-check",
+      "metric": "Q.cohort",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "2f4849bef651561fd81fd71088debee97d38721f1bc69c387515899d3ded5d1c"
+    },
+    {
+      "stage": "P6",
+      "author": "platform",
+      "reviewer": "loop_a",
+      "metric": "Q.trace",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "92e59771545c225ddf22509eec135d2588dcb45fce2501fa181e9cdca5b29a23"
+    },
+    {
+      "stage": "P7",
+      "author": "reviewer",
+      "reviewer": "cross-check",
+      "metric": "Q.review",
+      "build": "248b5bce0c93",
+      "primary": "pass",
+      "guards": {
+        "M12.1": "pass",
+        "M12.3": "pass",
+        "M12.4": "pass",
+        "M12.2": "pass"
+      },
+      "positive": true,
+      "negative": true,
+      "log": "8e1bb4ba87678b14da29b72ec838147645cb9fc35c37756311062f5db3ac7233"
+    }
+  ]
+}

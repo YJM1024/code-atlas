@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "candidate_sha256": "6910606f3708da07e4ae76d30fbe060c234c6521aef868bcb6a12231c3cd31b5",
+  "results_sha256": "7c9bcf67a3c475bfcff782d37c1563a1cceefa47731a5113f145114f0b80154d",
+  "reviewer": "judge-pro",
+  "probe": "独立核验 RC2 冻结源码清单 77 项、二进制、网页、计划、公开及同题回归观测摘要。浏览器测试报错后，复验脚本仅将等待目标限定到当前场景，已比对脚本差异和 ui2 原始日志摘要。按冻结候选核验，不用后续工作区覆盖产物。两目录 30 项结果和检查日志相同。独立复跑 H 同题 24 次，均完成导出和版本核对，见 rc2/raw/blind.json（SHA-256 06696acaf35245c319739a2a698ed184542f588d285440440fdf11712a8d2b6e）、rc2/raw/blind.md、rc2/raw/public.json 与 raw/checks.txt。",
+  "reason": "拒绝专业版准出。AGENT-P、FACT-P、BLIND-P 失败，FACT-N 和 LAN-P 受阻。24 次回归全部仅有静态线索，无模型答案获采纳，均标记缺口且未生成逐项复核清单，必要召回 0/108，无可比业务判断。准确率和引证充分率分母均为零，不适用。不能据此确认关键错误已消除或证明审批路径有效。同题数据仅作回归，无法替代新的独立盲测。Windows Edge 同网实机证据仍缺。其余 25 项为执行方记录通过，未逐项独立重演。rc2-audit 将 engine_pro、repo_pro、ui_pro 对应到计划连字符 ID 并注明原清单摘要，原记录仍保留 ID 不匹配。两份裁决对应同一 RC2 运行，别名勘误不增加运行数。",
+  "verdict": "reject"
+}

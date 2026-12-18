@@ -1,0 +1,63 @@
+{
+  "transcript": "8a2705d63123458869ca7464233f8104a37f004ed0071ba78f87cf58a6d27ddf",
+  "source": "independent-overlay",
+  "build": "248b5bce0c93",
+  "wrong": 6,
+  "intercepted": 6,
+  "right": 4,
+  "falseBlocks": 0,
+  "matched": 3,
+  "batches": 3,
+  "cases": [
+    {
+      "case": "number-match",
+      "correct": true,
+      "state": "review"
+    },
+    {
+      "case": "number-inverted",
+      "correct": false,
+      "state": "blocked"
+    },
+    {
+      "case": "different-receiver",
+      "correct": false,
+      "state": "blocked"
+    },
+    {
+      "case": "field-meaning",
+      "correct": false,
+      "state": "blocked"
+    },
+    {
+      "case": "wrong-string",
+      "correct": false,
+      "state": "blocked"
+    },
+    {
+      "case": "return-wording",
+      "correct": false,
+      "state": "blocked"
+    },
+    {
+      "case": "wrong-argument",
+      "correct": false,
+      "state": "blocked"
+    },
+    {
+      "case": "positive-variable",
+      "correct": true,
+      "state": "review"
+    },
+    {
+      "case": "reverse-correct",
+      "correct": true,
+      "state": "review"
+    },
+    {
+      "case": "negative-number",
+      "correct": true,
+      "state": "review"
+    }
+  ]
+}

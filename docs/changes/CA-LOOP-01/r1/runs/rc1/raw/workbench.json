@@ -1,0 +1,65 @@
+{
+  "browser": "159.0.8154.108",
+  "log": [
+    {
+      "width": 1440,
+      "which": "normal",
+      "ms": 584,
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "which": "conflict",
+      "ms": 512,
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "which": "missing",
+      "ms": 252,
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "which": "legacy",
+      "ms": 34,
+      "status": "pass"
+    },
+    {
+      "width": 1440,
+      "which": "refresh",
+      "ms": 269,
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "which": "normal",
+      "ms": 488,
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "which": "conflict",
+      "ms": 448,
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "which": "missing",
+      "ms": 225,
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "which": "legacy",
+      "ms": 32,
+      "status": "pass"
+    },
+    {
+      "width": 390,
+      "which": "refresh",
+      "ms": 262,
+      "status": "pass"
+    }
+  ]
+}

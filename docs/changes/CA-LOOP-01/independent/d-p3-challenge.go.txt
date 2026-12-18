@@ -1,0 +1,52 @@
+package analysis
+
+import (
+	"codeatlas/internal/sdk"
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func TestDIndependentVariants(t *testing.T) {
+	route := file{"map.ts", `router.get('/ticker', list)`}
+	for _, tc := range []struct {
+		name, code string
+		want       bool
+	}{
+		{"globalFetch", `globalThis.fetch("/ticker")`, true},
+		{"lexicalShadow", `const fetch = (key:string)=>key; fetch("/ticker")`, false},
+		{"bindingParam", `function apply(fetch:Function) {return fetch("/ticker")}`, false},
+		{"dynamicMethod", `fetch("/ticker", {method: input.verb})`, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, s := dProbe(t, file{"scan.ts", tc.code}, route, 1, 1, 1, 1, sdk.Report{}, "")
+			if (len(s) > 0) != tc.want {
+				t.Errorf("protocol evidence got=%d want %v", len(s), tc.want)
+			}
+		})
+	}
+	for _, tc := range []struct {
+		name, second string
+		found        bool
+	}{
+		{"secondPath", "另一路查 /nextPage", false},
+		{"paraphrased", "另一处请求下一页", false},
+		{"bothResolved", "另一处请求下一页", true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			peer := route
+			end := 1
+			if tc.found {
+				peer.body += "\nrouter.get('/nextPage',next)"
+				end = 2
+			}
+			rep := sdk.Report{ExternalCalls: []sdk.Finding{{Text: "第一条请求读取时钟", Refs: []string{"row"}}, {Text: tc.second, Refs: []string{"row"}}}}
+			r, links := dProbe(t, file{"scan.ts", "fetch('/ticker')\nfetch('/nextPage')"}, peer, 1, 2, 1, end, rep, "ticker nextPage")
+			gaps := fmt.Sprint(r.out.Unknowns)
+			gap := strings.Contains(gaps, "nextPage") || strings.Contains(gaps, "下一页")
+			if gap == tc.found || len(links) != end {
+				t.Errorf("missing per-call diagnostic or spurious gap")
+			}
+		})
+	}
+}

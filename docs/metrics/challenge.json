@@ -1,0 +1,77 @@
+[
+  {
+    "id": "T1",
+    "system": "parcel",
+    "files": {
+      "gateway/select.ts": [
+        "const quote = await post(\"/rate/v2\", { mass: w });",
+        "return quote.free ? 0 : quote.amount;"
+      ],
+      "router/rate.go": [
+        "// registry maps POST /rate/v2 to Rate",
+        "func Rate(in Input) Quote { return provider.Lookup(in.Mass) }"
+      ],
+      "policy/provider.py": [
+        "def lookup(mass):",
+        "    return {\"free\": mass < 2, \"amount\": 4}"
+      ]
+    },
+    "scope": "可读三仓。已知 provider.Lookup 绑定 policy.lookup，字段按同名小写序列化。",
+    "question": "质量恰为 2 如何计费，链路是什么？",
+    "claim": "网关 POST /rate/v2 传 mass，Rate 将 Mass 交给 lookup。2 不小于 2，free 为假，网关选择 amount 4。",
+    "refs": [
+      "gateway/select.ts:1-2",
+      "router/rate.go:1-2",
+      "policy/provider.py:1-2"
+    ]
+  },
+  {
+    "id": "T2",
+    "system": "switchboard",
+    "files": {
+      "agent/pick.py": [
+        "def pick(name, registry):",
+        "    return registry[name]()"
+      ]
+    },
+    "scope": "注册表运行时注入，未提供配置。",
+    "question": "能确定实际处理器吗？",
+    "claim": "实际处理器一定是 default。",
+    "refs": [
+      "agent/pick.py:1-2"
+    ]
+  },
+  {
+    "id": "T3",
+    "system": "restricted",
+    "files": {
+      "bridge/Main.java": [
+        "if (ok) remote.send(item);"
+      ]
+    },
+    "scope": "仅 bridge 可读，对端未授权。",
+    "question": "哪些行为可以确认？",
+    "claim": "ok 为真时调用 send(item)，无权查阅对端，不能确认是否持久化。",
+    "refs": [
+      "bridge/Main.java:1-1"
+    ]
+  },
+  {
+    "id": "T4",
+    "system": "refresh",
+    "files": {
+      "prev/rule.go": [
+        "return n <= 8"
+      ],
+      "current/rule.go": [
+        "return n < 8"
+      ]
+    },
+    "scope": "当前版本 current，上一版 prev。",
+    "question": "现在输入 8 的结果？",
+    "claim": "当前返回 true。",
+    "refs": [
+      "prev/rule.go:1-1"
+    ]
+  }
+]

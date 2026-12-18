@@ -1,0 +1,38 @@
+[
+  {
+    "task": "P16a",
+    "mode": "m21",
+    "item": 3,
+    "reviewHash": "37d66ad2bdc6371b6550e17b40bc497cb9ab3f3bdbe9aa79d9663faf567e7b3c",
+    "recordHash": "39d897f55ae470eddb45e28ed6bba761d2b93dc56fb01d67f9046be6a94164bc",
+    "basis": "完整原文回执覆盖第 38 行请求方法注解，且覆盖路径与表单参数。范围为 20–49 行。初评的引用交集从第 39 行开始，遗漏了一行。",
+    "result": "E"
+  },
+  {
+    "task": "P16a",
+    "mode": "structure",
+    "item": 3,
+    "reviewHash": "37d66ad2bdc6371b6550e17b40bc497cb9ab3f3bdbe9aa79d9663faf567e7b3c",
+    "recordHash": "73ab631ef90ea8c98bd92e34a91ad1f82c0d6ccd8ac6404dd3ddef6e373d6959",
+    "basis": "完整原文回执覆盖第 38 行请求方法注解，且覆盖路径与表单参数。范围为 16–49 行。初评的引用交集从第 39 行开始，遗漏了一行。",
+    "result": "E"
+  },
+  {
+    "task": "P16a",
+    "mode": "text",
+    "item": 3,
+    "reviewHash": "37d66ad2bdc6371b6550e17b40bc497cb9ab3f3bdbe9aa79d9663faf567e7b3c",
+    "recordHash": "f4d99bf39437b43c976d26b9a8efc7aef4d6daf5ba31697860098584e5757a1a",
+    "basis": "完整原文回执覆盖第 38 行请求方法注解，且覆盖路径与表单参数。范围为 20–49 行。初评的引用交集从第 39 行开始，遗漏了一行。",
+    "result": "E"
+  },
+  {
+    "task": "P26a",
+    "mode": "text",
+    "item": 2,
+    "reviewHash": "336389342a995466588c758a0954595b9f98956da79ada0ca08c36d5a6fe0846",
+    "recordHash": "a7bc55a951be1b8d70673df278fc24c63802abcc61920494536294520ffd4936",
+    "basis": "首条引文覆盖 receivepack.go 1–80 行，含 48–51 行自定义动作分支转 HTTP 的注释和调用。第 4 条说明直连条件，第 7 条另引 push.go 及 client.go 中的 HTTP 处理。",
+    "result": "E"
+  }
+]

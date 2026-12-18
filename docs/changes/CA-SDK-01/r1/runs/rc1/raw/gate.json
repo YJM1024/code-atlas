@@ -1,0 +1,41 @@
+{
+  "numerical": {
+    "public": {
+      "facts": false,
+      "full": false,
+      "pairs": false,
+      "peer": false,
+      "time": false,
+      "cost": false
+    },
+    "holdout-structure": {
+      "facts": true,
+      "full": true,
+      "pairs": true,
+      "peer": true,
+      "time": true,
+      "cost": true
+    },
+    "holdout-repeat2": {
+      "facts": true,
+      "full": true,
+      "pairs": true,
+      "peer": true,
+      "time": true,
+      "cost": true
+    },
+    "holdout-repeat3": {
+      "facts": true,
+      "full": true,
+      "pairs": true,
+      "peer": true,
+      "time": true,
+      "cost": true
+    }
+  },
+  "allNumerical": false,
+  "criticalErrors": "unverified",
+  "permissionViolations": "unverified",
+  "independentApproval": "absent",
+  "release": "blocked"
+}

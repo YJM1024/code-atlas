@@ -1,0 +1,150 @@
+package analysis
+
+import (
+	"codeatlas/internal/sdk"
+	"context"
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func dProbe(t *testing.T, a, b file, first, last, start, end int, rep sdk.Report, question string) (*sdkRun, []string) {
+	t.Helper()
+	ctx := context.Background()
+	r, _ := contractSimulation(t, a, b)
+	r.seen = map[string]bool{}
+	r.req.MaxTasks = 4
+	r.req.MaxDepth = 3
+	r.req.Question = question
+	r.req.SDK = &SDKOptions{}
+	r.out.Insight = &Insight{}
+	convert := func(j sdkJob, f file, l, h int) Source {
+		t.Helper()
+		idx := r.indexes[j.repo]
+		idx.original = map[string]string{f.name: f.body}
+		lines := strings.Split(f.body, "\n")[l-1 : h]
+		rr := sdk.Report{Sources: map[string]sdk.Receipt{"row": {File: f.name, Start: l, End: h, Hash: readDigest("row", f.name, l, lines)}}, Findings: []sdk.Finding{{Text: "复核源码", Refs: []string{"row"}}}}
+		if j.repo == "sim/a" {
+			rr.ExternalCalls = rep.ExternalCalls
+		}
+		src, err := r.convert(ctx, j, TaskReport{ID: j.repo, Repo: j.repo, Commit: idx.repo.Commit}, rr)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return src
+	}
+	j := sdkJob{repo: "sim/a", chain: []string{"sim/a"}}
+	r.queue = []sdkJob{j}
+	src := convert(j, a, first, last)
+	if err := r.discover(ctx, j, rep, src); err != nil {
+		t.Fatal(err)
+	}
+	for _, job := range r.queue[1:] {
+		if err := r.connect(job, convert(job, b, start, end)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var strong []string
+	for _, e := range r.out.Evidence {
+		for _, link := range e.Links {
+			if !strings.Contains(link.Detail, "仅共享符号") {
+				strong = append(strong, link.Detail)
+			}
+		}
+	}
+	var labels []string
+	for _, j := range r.queue[1:] {
+		labels = append(labels, j.via+" "+j.entry)
+	}
+	t.Logf("jobs=%v strong=%v gaps=%v", labels, strong, r.out.Unknowns)
+	return r, strong
+}
+
+func TestDIndependentProtocol(t *testing.T) {
+	q := file{"use.gql", "query Schedule {\n  nextMarker\n}"}
+	schema := file{"api.gql", "type Query {\n  nextMarker: String\n}"}
+	cfg := file{"use.py", `config.get("render.color")`}
+	yaml := file{"env.yml", "render:\n  color: blue"}
+	client := file{"g.go", `c.Invoke(ctx, "/frame.v4.Board/Place", in, out)`}
+	server := file{"s.go", "package clock\nimport pb \"example.org/frame/v4\"\nfunc bind(){ pb.RegisterBoardServer(s, board) }\nvar d=grpc.ServiceDesc{ServiceName:\"frame.v4.Board\",\nMethods: []grpc.MethodDesc{{MethodName:\"Place\",\n Handler:run}}}"}
+	route := file{"s.ts", `router.get("/grid", show)`}
+	for _, tt := range []struct {
+		name                    string
+		a, b                    file
+		first, last, start, end int
+		want                    bool
+	}{
+		{"httpPositive", file{"use.ts", `fetch("/grid")`}, route, 1, 1, 1, 1, true},
+		{"httpOverridden", file{"use.ts", `fetch("/grid",{method:"GET", ...opts})`}, route, 1, 1, 1, 1, false},
+		{"httpShadow", file{"use.ts", `const cache={fetch:(key:string)=>key}; cache.fetch("/grid")`}, route, 1, 1, 1, 1, false},
+		{"gqlPositive", q, schema, 1, 3, 1, 3, true},
+		{"gqlWrongRoot", q, file{"api.gql", "type Mutation {\n  nextMarker: String\n}"}, 1, 3, 1, 3, false},
+		{"gqlFieldsOnly", q, schema, 2, 2, 2, 2, false},
+		{"configPositive", cfg, yaml, 1, 1, 1, 2, true},
+		{"configLeafOnly", cfg, yaml, 1, 1, 2, 2, false},
+		{"rpcPositive", client, server, 1, 1, 1, 6, true},
+		{"rpcMismatch", client, file{"s.go", strings.Replace(server.body, "/v4", "/v3", 1)}, 1, 1, 1, 6, false},
+		{"rpcNoHandlerRead", client, server, 1, 1, 4, 5, false},
+		{"rpcWrongRegistration", client, file{"s.go", strings.Replace(server.body, "example.org/frame/v4", "example.org/other/v4", 1)}, 1, 1, 1, 6, false},
+		{"messagePositive", file{"a.ts", `producer.publish("stamps.v7", data)`}, file{"s.ts", `consumer.subscribe("stamps.v7", onStamp)`}, 1, 1, 1, 1, true},
+		{"messageMismatch", file{"a.ts", `producer.publish("stamps.v7", data)`}, file{"s.ts", `consumer.subscribe("stamps.v8", onStamp)`}, 1, 1, 1, 1, false},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			_, strong := dProbe(t, tt.a, tt.b, tt.first, tt.last, tt.start, tt.end, sdk.Report{}, "")
+			if (len(strong) > 0) != tt.want {
+				t.Errorf("nonweak link got=%d wanted=%v", len(strong), tt.want)
+			}
+		})
+	}
+}
+
+func TestDIndependentDispatch(t *testing.T) {
+	a := file{"x.ts", "fetch('/windowScale')\nfetch('/archiveNib')"}
+	rep := sdk.Report{ExternalCalls: []sdk.Finding{{Text: "调用 /windowScale 读取刻度", Refs: []string{"row"}}, {Text: "向 /archiveNib 获取记录", Refs: []string{"row"}}}}
+	for _, tt := range []struct {
+		name    string
+		b       file
+		wantGap bool
+		end     int
+	}{
+		{"sameReceipt", file{"y.ts", `router.get("/windowScale", peek)`}, true, 1},
+		{"onePeerPartial", file{"y.ts", "router.get('/windowScale',peek)\nrouter.get('/archiveNib',list)"}, true, 1},
+		{"onePeerFull", file{"y.ts", "router.get('/windowScale',peek)\nrouter.get('/archiveNib',list)"}, false, 2},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			r, strong := dProbe(t, a, tt.b, 1, 2, 1, tt.end, rep, "核对 windowScale 和 archiveNib")
+			if len(r.queue) != 2 || len(strong) != tt.end {
+				t.Errorf("extra task or missing valid link")
+			}
+			if strings.Contains(fmt.Sprint(r.out.Unknowns), "archiveNib") != tt.wantGap {
+				t.Errorf("missing per-call gap or spurious gap")
+			}
+		})
+	}
+	t.Run("weakIrrelevant", func(t *testing.T) {
+		r, strong := dProbe(t, file{"a.ts", `const createdAt = 0`}, file{"b.py", `created_at = None`}, 1, 1, 1, 1, sdk.Report{}, "核对特定接口 orderWarehouse")
+		if len(strong) > 0 {
+			t.Error("weak clue promoted")
+		}
+		if len(r.queue) > 1 {
+			t.Errorf("unrelated inspection scheduled")
+		}
+	})
+	t.Run("weakNamed", func(t *testing.T) {
+		r, strong := dProbe(t, file{"a.ts", `const orderWarehouse = get`}, file{"b.py", `order_warehouse = None`}, 1, 1, 1, 1, sdk.Report{}, "核对特定接口 orderWarehouse")
+		if len(strong) > 0 || len(r.queue) != 2 {
+			t.Error("named weak clue absent or promoted")
+		}
+	})
+}
+
+func TestDIndependentBudgetAccounting(t *testing.T) {
+	p := TaskReport{}
+	higher, lower := 0.24, 0.01
+	p.update(2, 200, 1, 50, &higher)
+	p.update(1, 100, 1, 20, &lower)
+	t.Logf("progress cost=%g; final=%g; retained=%g calls=%d tokens=%d", higher, lower, *p.Cost, p.Calls, *p.Tokens)
+	if *p.Cost < higher {
+		t.Error("smaller final value erased larger progress estimate")
+	}
+}

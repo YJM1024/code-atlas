@@ -1,0 +1,177 @@
+package semantic
+
+import (
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"go/types"
+	"strings"
+	"testing"
+)
+
+// Only check synthetic source as data, with no importers or target execution.
+func oracleB(t *testing.T, texts map[string]string) {
+	t.Helper()
+	fs := token.NewFileSet()
+	var syntax []*ast.File
+	for name, text := range texts {
+		f, err := parser.ParseFile(fs, name, text, parser.SkipObjectResolution)
+		if err != nil {
+			t.Fatal(err)
+		}
+		syntax = append(syntax, f)
+	}
+	cfg := types.Config{}
+	if _, err := cfg.Check("fixture", fs, syntax, nil); err != nil {
+		t.Fatal(err)
+	}
+}
+func dataB(t *testing.T, texts map[string]string, hint string) []Edge {
+	t.Helper()
+	var units []*Unit
+	for name, src := range texts {
+		unit := Parse(name, src)
+		if unit.Partial {
+			t.Fatalf("unexpected parser degradation %s", name)
+		}
+		units = append(units, unit)
+	}
+	index := Build("independent", "m30m31", units)
+	edges := index.Query([]string{hint}, 1024)
+	t.Logf("truncated=%t; query=%d", index.Truncated, len(edges))
+	for _, e := range edges {
+		switch e.Kind {
+		case "call", "receiver", "result", "argument", "return", "exit", "control", "skip", "choice.then", "choice.else", "condition":
+			t.Logf("%s %s %d->%d %s -> %s", e.Status, e.Kind, e.Line, e.TargetLine, e.From, e.To)
+		}
+	}
+	return edges
+}
+func fixtureB(t *testing.T, src string) []Edge {
+	t.Helper()
+	texts := map[string]string{"p.go": src}
+	oracleB(t, texts)
+	return dataB(t, texts, "Start")
+}
+func TestIndependentBPlatformAlias(t *testing.T) {
+	common := `package p
+type First struct{}
+type Second struct{}
+func (r First) Rate() int { return 1 }
+func (r Second) Rate() int { return 2 }
+func Start(v Local) int {return v.Rate()}`
+	lin, win := "package p\ntype Local = First", "package p\ntype Local = Second"
+	for name, src := range map[string]string{"os_linux.go": lin, "os_windows.go": win} {
+		oracleB(t, map[string]string{"common.go": common, name: src})
+	}
+	es := dataB(t, map[string]string{"common.go": common, "os_linux.go": lin, "os_windows.go": win}, "Start")
+	if len(matches(es, "call", "resolved", 6, 0)) != 0 {
+		t.Error("conditional alias collapsed into resolved call")
+	}
+}
+func TestIndependentBEmbeddedInterface(t *testing.T) {
+	es := fixtureB(t, `package p
+type Price interface { Rate() int; Tag() }
+type Base struct{}
+func (Base) Rate() int { return 1 }
+type Local struct{ Base }
+func (Local) Tag(){}
+type Other struct{}
+func (Other) Rate() int { return 2 }
+func (Other) Tag(){}
+var _ Price = Local{}
+var _ Price = Other{}
+func Start(p Price) int {return p.Rate()}`)
+	if len(matches(es, "call", "candidate", 12, 4)) != 1 || len(matches(es, "call", "candidate", 12, 8)) != 1 {
+		t.Error("valid promoted method absent among interface candidates")
+	}
+}
+func TestIndependentBParenthesizedResult(t *testing.T) {
+	es := fixtureB(t, `package p
+func Pair() (int,bool){return 1,true}
+func Start() (int,bool){return (Pair())}`)
+	if len(matches(es, "result", "", 2, 3)) != 2 || len(matches(es, "exit", "", 3, 3)) != 2 {
+		t.Error("parentheses discarded one result")
+	}
+}
+func TestIndependentBParenthesizedArgument(t *testing.T) {
+	es := fixtureB(t, `package p
+func Pair() (int,bool){return 1,true}
+func Save(n int,b bool){}
+func Start(){Save((Pair()))}`)
+	if len(matches(es, "argument", "", 4, 3)) != 2 {
+		t.Error("parentheses discarded one argument")
+	}
+}
+func TestIndependentBSwitchGuard(t *testing.T) {
+	es := fixtureB(t, `package p
+func Start(b bool,x,y int) int {
+ switch b {
+ case true: return x
+ default:
+ }
+ return y
+}`)
+	if len(matches(es, "control", "", 5, 7)) == 0 && len(matches(es, "skip", "", 3, 0)) == 0 {
+		t.Error("lost guard on only surviving switch arm")
+	}
+}
+func TestIndependentBSelect(t *testing.T) {
+	es := fixtureB(t, `package p
+func Start(a,b chan int) int {
+ select {
+ case <-a: return 1
+ case <-b: return 2
+ }
+ return 3
+}`)
+	if len(matches(es, "return", "resolved", 7, 0)) != 0 || len(matches(es, "skip", "resolved", 3, 0)) != 0 {
+		t.Error("blocking select with only terminating arms cannot skip to post-select return")
+	}
+}
+func TestIndependentBCallContexts(t *testing.T) {
+	src := `package p
+func Echo(v int) int {return v}
+func Start(ok bool,x,y int) int {
+ if ok { return Echo(x) }
+ return Echo(y)
+}`
+	oracleB(t, map[string]string{"p.go": src})
+	es := dataB(t, map[string]string{"p.go": src}, "p.go")
+	seen := map[string]bool{}
+	for _, e := range es {
+		if e.Kind == "argument" && strings.Contains(e.From, ".x@") {
+			seen[e.From] = true
+		}
+	}
+	for i := 0; i < len(es); i++ {
+		for _, e := range es {
+			if e.Status != "resolved" || !seen[e.From] {
+				continue
+			}
+			switch e.Kind {
+			case "argument", "return", "exit", "result":
+				seen[e.To] = true
+			}
+		}
+	}
+	for _, e := range es {
+		if e.Kind == "return" && e.Line == 5 && seen[e.To] {
+			t.Error("resolved data path from true-only argument to false-only return")
+		}
+	}
+}
+func TestIndependentBMethodControl(t *testing.T) {
+	es := fixtureB(t, `package p
+type Price interface { Rate() int }
+type Local struct{}
+func (Local) Rate() int {return 1}
+type Other struct{}
+func (Other) Rate() int {return 2}
+func Start(x Local,p Price) int {
+ return x.Rate()+p.Rate()
+}`)
+	if len(matches(es, "call", "resolved", 8, 4)) != 1 || len(matches(es, "call", "candidate", 8, 0)) != 2 {
+		t.Fatal("direct and multi-interface case failed")
+	}
+}

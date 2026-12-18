@@ -1,0 +1,211 @@
+package analysis
+
+import (
+	"codeatlas/internal/intel"
+	"codeatlas/internal/resource"
+	"codeatlas/internal/semantic"
+	"context"
+	"errors"
+	"fmt"
+	"go/ast"
+	"go/parser"
+	gotoken "go/token"
+	"go/types"
+	"reflect"
+	"strings"
+	"testing"
+)
+
+func TestIndAScopeControls(t *testing.T) {
+	c := &intel.Cache{}
+	ctx := context.Background()
+	run := func(env, id, url, commit string, rev int, allow, deny []string) intel.Snapshot {
+		x := newIndex(resource.Repo{ID: id, URL: url, Commit: commit})
+		x.original = map[string]string{"src/a.go": "package api\nfunc Caller(){Target()}", "src/b.go": "package api\nfunc Target(){}"}
+		for _, n := range []string{"src/a.go", "src/b.go"} {
+			x.addFile(n, x.original[n])
+		}
+		opt := &SDKOptions{Allow: map[string][]string{id: allow}, Deny: map[string][]string{id: deny}}
+		if err := x.prepare(ctx, AnalysisRequest{Cache: c, Scope: opt, EnvironmentID: env, EnvironmentRevision: rev}); err != nil {
+			t.Fatal(err)
+		}
+		return x.snapshot
+	}
+	p := []string{"src"}
+	first := run("prod", "demo", "host/A", "one", 1, p, nil)
+	second := run("prod", "demo", "host/A", "two", 1, p, nil)
+	t.Logf("first=%+v second=%+v", first.Stats, second.Stats)
+	if second.Stats.Reused != 2 || first.Stats.Parsed != 2 || reflect.DeepEqual(first.Graph.Query(nil, 100), second.Graph.Query(nil, 100)) {
+		t.Fatal("expected same units, distinct commit identities")
+	}
+	for _, s := range []intel.Snapshot{run("staging", "demo", "host/A", "two", 1, p, nil), run("prod", "other", "host/A", "two", 1, p, nil), run("prod", "demo", "host/B", "two", 1, p, nil), run("prod", "demo", "host/A", "two", 2, p, nil), run("prod", "demo", "host/A", "two", 1, []string{"."}, nil), run("prod", "demo", "host/A", "two", 1, p, []string{"src/b.go"})} {
+		if s.Stats.Reused != 0 {
+			t.Errorf("scope reuse %+v", s.Stats)
+		}
+		if s.Stats.Files == 1 {
+			for _, e := range s.Graph.Query(nil, 100) {
+				if e.File == "src/b.go" || e.TargetFile == "src/b.go" {
+					t.Fatalf("scope mismatch %+v", e)
+				}
+			}
+		}
+	}
+	k := intel.Scope{Env: "same", Repo: "repo", Policy: "policy"}
+	docs := []intel.Document{{Path: "a.go", Text: "package p\nfunc Foo(){}"}}
+	permit := func() error { return nil }
+	if _, e := c.Refresh(ctx, k, "one", docs, permit); e != nil {
+		t.Fatal(e)
+	}
+	checks := 0
+	s, e := c.Refresh(ctx, k, "two", docs, func() error {
+		checks++
+		if checks == 4 {
+			return resource.ErrDenied
+		}
+		return nil
+	})
+	if !errors.Is(e, resource.ErrDenied) || s.Graph != nil {
+		t.Fatalf("late deny %v %+v", e, s)
+	}
+	checks = 0
+	s, e = c.Refresh(ctx, k, "three", docs, func() error {
+		checks++
+		if checks == 2 {
+			c.Clear()
+		}
+		return nil
+	})
+	if e == nil || s.Graph != nil {
+		t.Fatalf("clear during refresh %v %+v", e, s)
+	}
+	s, e = c.Refresh(ctx, k, "four", docs, permit)
+	if e != nil || s.Stats.Reused != 0 {
+		t.Fatalf("clear did not force cold %v %+v", e, s)
+	}
+	t.Log("no reuse across six scope changes; denied target omitted; late denial, clear in refresh, and cold recovery passed")
+}
+func TestIndARemovalBaseline(t *testing.T) {
+	c := &intel.Cache{}
+	k := intel.Scope{Env: "same", Repo: "repo", Policy: "policy"}
+	var docs []intel.Document
+	body := strings.Repeat(" ", 1<<20)
+	for j := 0; j < 13; j++ {
+		docs = append(docs, intel.Document{Path: fmt.Sprintf("a%d.py", j), Text: body})
+	}
+	for i, d := range [][]intel.Document{docs, docs[:1]} {
+		s, e := c.Refresh(context.Background(), k, fmt.Sprint(i), d, func() error { return nil })
+		if e != nil {
+			t.Fatal(e)
+		}
+		t.Logf("%+v", s.Stats)
+		if i == 1 && s.Stats.Removed != 12 {
+			t.Errorf("expected 12 removals relative to previous successful manifest, got %d", s.Stats.Removed)
+		}
+	}
+}
+func TestIndAPartial(t *testing.T) {
+	x := newIndex(resource.Repo{ID: "demo", URL: "local", Commit: "one"})
+	x.original = map[string]string{"a.go": "package p\nfunc Broken("}
+	x.addFile("a.go", x.original["a.go"])
+	if err := x.prepare(context.Background(), AnalysisRequest{}); err != nil {
+		t.Fatal(err)
+	}
+	out := explain(Request{Repos: []resource.Repo{x.repo}}, map[string]*index{"demo": x})
+	t.Logf("index=%+v checks=%+v", out.Indexes, out.Checks)
+	if out.Indexes[0].Partial != 1 {
+		t.Fatal("missing partial count")
+	}
+	if len(out.Checks) == 0 {
+		t.Error("no review check for invalid Go syntax")
+	}
+}
+func TestIndASemanticCases(t *testing.T) {
+	build := func(body string) *semantic.Index {
+		return semantic.Build("demo", "commit", []*semantic.Unit{semantic.Parse("main.go", "package p\n"+body)})
+	}
+	original := func(body string) (types.Info, error) {
+		set := gotoken.NewFileSet()
+		file, err := parser.ParseFile(set, "main.go", "package p\n"+body, parser.SkipObjectResolution)
+		if err != nil {
+			t.Fatal(err)
+		}
+		info := types.Info{Implicits: map[ast.Node]types.Object{}}
+		_, err = (&types.Config{}).Check("demo", set, []*ast.File{file}, &info)
+		return info, err
+	}
+	t.Run("type-switch", func(t *testing.T) {
+		body := "func Type(x any) int {\n switch v := x.(type) {\n case int: return v\n case string: return len(v)\n };return 0\n}"
+		info, err := original(body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		distinct := map[types.Object]bool{}
+		for n, obj := range info.Implicits {
+			if _, ok := n.(*ast.CaseClause); ok {
+				distinct[obj] = true
+			}
+		}
+		t.Logf("unmodified Go AST implicit variables: %v", distinct)
+		if len(distinct) != 2 {
+			t.Fatal("invalid control")
+		}
+		graph := build(body)
+		ids := map[string]bool{}
+		for _, e := range graph.Query(nil, 500) {
+			if (e.Kind == "use" || e.Kind == "declare") && strings.Contains(e.To, ".v@") {
+				t.Logf("%+v", e)
+				if e.Kind == "use" {
+					ids[e.To] = true
+				}
+			}
+		}
+		if len(ids) != 2 {
+			t.Errorf("two differently typed case-local v variables map to %d identities, truncated=%t", len(ids), graph.Truncated)
+		}
+	})
+	t.Run("global-initializer", func(t *testing.T) {
+		graph := build("func Load() int {return 3}\nvar OnStart=Load()\nfunc OnDemand() int {return Load()}")
+		calls := 0
+		for _, e := range graph.Query([]string{"Load"}, 256) {
+			if e.Kind == "call" {
+				calls++
+				t.Logf("%+v", e)
+			}
+		}
+		if calls != 2 {
+			t.Errorf("got %d/2 Load references as calls, truncated=%t", calls, graph.Truncated)
+		}
+	})
+	t.Run("array-lengths", func(t *testing.T) {
+		body := "func Accept(x [2]int){}\nfunc Use(){Accept([3]int{})}"
+		_, err := original(body)
+		if err == nil {
+			t.Fatal("invalid control")
+		}
+		t.Logf("unmodified Go check: %v", err)
+		graph := build(body)
+		for _, e := range graph.Query(nil, 256) {
+			if e.Kind == "call" {
+				t.Logf("%+v", e)
+				if e.Status == "resolved" {
+					t.Error("invalid array argument resolved")
+				}
+			}
+		}
+	})
+	t.Run("control-shadow-and-comment", func(t *testing.T) {
+		graph := build("// HiddenName()\nfunc Read(x int) int {\n {x := 2; _ = x}\n return x\n}")
+		ids := map[string]bool{}
+		for _, e := range graph.Query(nil, 500) {
+			if e.Kind == "use" {
+				ids[e.To] = true
+			}
+			if strings.Contains(e.To, "HiddenName") {
+				t.Fatal(e)
+			}
+		}
+		if len(ids) != 2 {
+			t.Errorf("shadowed references %+v", ids)
+		}
+	})
+}

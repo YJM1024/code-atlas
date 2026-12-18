@@ -1,0 +1,50 @@
+[
+  {
+    "indexes": [
+      {
+        "repo": "gitlab/gitlab-shell",
+        "commit": "de00bfb36ee2f2c23683ee609a3515bc108f37b4",
+        "files": 105,
+        "parsed": 105,
+        "reused": 0,
+        "removed": 0,
+        "partial": 8,
+        "symbols": 3764,
+        "edges": 41456
+      }
+    ],
+    "relations": 16
+  },
+  {
+    "indexes": [
+      {
+        "repo": "gitlab/gitlab-shell",
+        "commit": "de00bfb36ee2f2c23683ee609a3515bc108f37b4",
+        "files": 105,
+        "parsed": 0,
+        "reused": 105,
+        "removed": 0,
+        "partial": 8,
+        "symbols": 3764,
+        "edges": 41456
+      }
+    ],
+    "relations": 16
+  },
+  {
+    "indexes": [
+      {
+        "repo": "gitlab/gitlab-shell",
+        "commit": "de00bfb36ee2f2c23683ee609a3515bc108f37b4",
+        "files": 0,
+        "parsed": 0,
+        "reused": 0,
+        "removed": 0,
+        "partial": 0,
+        "symbols": 0,
+        "edges": 0
+      }
+    ],
+    "relations": 0
+  }
+]

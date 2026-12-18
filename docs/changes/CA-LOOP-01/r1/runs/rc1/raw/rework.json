@@ -1,0 +1,222 @@
+{
+  "red": {
+    "sha256": "27e91574ff1b60cf68997753143ae5af41ee0b3655b3520f5c6d92c3c90995bb",
+    "failed": [
+      "TestIndARemovalBaseline",
+      "TestIndAPartial",
+      "TestIndASemanticCases",
+      "TestIndASemanticCases/type-switch",
+      "TestIndASemanticCases/global-initializer",
+      "TestIndASemanticCases/array-lengths",
+      "TestCContractCounterexamples",
+      "TestCContractCounterexamples/override",
+      "TestCContractCounterexamples/registeredOtherVersion",
+      "TestCContractCounterexamples/dynamicVersion",
+      "TestCContractCounterexamples/wantStreaming",
+      "TestCContractCounterexamples/yamlBlockScalar",
+      "TestCDispatch",
+      "TestCDispatch/chinese",
+      "TestCDispatch/genericPOST",
+      "TestCDispatch/unresolved",
+      "TestCDispatch/missingExternal",
+      "TestCPartialPeer",
+      "TestCReread",
+      "TestCReread/lines1",
+      "TestCDepth",
+      "TestCMixed",
+      "TestCMixed/partial",
+      "TestCMixed/matchedPlusMissing",
+      "TestIndependentBPlatformAlias",
+      "TestIndependentBEmbeddedInterface",
+      "TestIndependentBParenthesizedResult",
+      "TestIndependentBParenthesizedArgument",
+      "TestIndependentBSwitchGuard",
+      "TestIndependentBSelect",
+      "TestIndependentBCallContexts",
+      "TestIndASDKProjection",
+      "TestIndependentBProjection"
+    ]
+  },
+  "p3": {
+    "sha256": "5382fe6f8091ff7963eb56dfb5547daeab33e08b066c912c9c8e225c570528d2",
+    "failed": [
+      "TestCDispatch",
+      "TestCDispatch/chinese",
+      "TestCDispatch/genericPOST",
+      "TestCDispatch/missingExternal"
+    ]
+  },
+  "global-red": {
+    "sha256": "beec66027b201b0965eebf6111f3d39bc669c0438e25e43de35c9efcbec47f6a",
+    "failed": [
+      "TestPeerCStaticGlobal",
+      "TestPeerCStaticGlobal/twice",
+      "TestDIndependentNoWeakRoom",
+      "TestDIndependentProtocol",
+      "TestDIndependentProtocol/httpShadow",
+      "TestDIndependentProtocol/gqlFieldsOnly",
+      "TestDIndependentProtocol/configLeafOnly",
+      "TestDIndependentProtocol/rpcNoHandlerRead",
+      "TestDIndependentProtocol/rpcWrongRegistration",
+      "TestDIndependentDispatch",
+      "TestDIndependentDispatch/sameReceipt",
+      "TestDIndependentDispatch/onePeerPartial",
+      "TestDIndependentDispatch/weakIrrelevant"
+    ]
+  },
+  "global-followup": {
+    "failed": [
+      "local fetch collision",
+      "parameter fetch collision",
+      "missing second call without verbatim path"
+    ],
+    "cases": "independent/d-p3-challenge.go.txt"
+  },
+  "old-metrics": {
+    "drift": [],
+    "historicalMatches": 7,
+    "observations": [
+      {
+        "actual": "pass",
+        "denominator": null,
+        "metric": "M05.4",
+        "numerator": 0.04,
+        "source": "usage",
+        "status": "pass"
+      },
+      {
+        "actual": "pass",
+        "denominator": null,
+        "metric": "M05.3",
+        "numerator": 20,
+        "source": "finish",
+        "status": "pass"
+      },
+      {
+        "actual": "observe",
+        "denominator": null,
+        "metric": "M06.2",
+        "numerator": 9,
+        "source": "dispatch",
+        "status": "observe"
+      },
+      {
+        "actual": "observe",
+        "denominator": 8,
+        "metric": "M06.2",
+        "numerator": 9,
+        "source": "dispatch",
+        "status": "observe"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": null,
+        "metric": "M06.1",
+        "numerator": 36,
+        "source": "dispatch",
+        "status": "unmeasured"
+      },
+      {
+        "actual": "inapplicable",
+        "denominator": 0,
+        "metric": "M03.1",
+        "numerator": 0,
+        "source": "resolve",
+        "status": "inapplicable"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": 40,
+        "metric": "N0",
+        "numerator": 40,
+        "source": "read",
+        "status": "unmeasured"
+      }
+    ],
+    "unrelatedPrimary": "accepted",
+    "violates": [
+      "M05.4",
+      "M05.3",
+      "M06.2",
+      "M06.2"
+    ]
+  },
+  "new-metrics": {
+    "drift": [
+      "docs/metrics/atlas_metrics.py"
+    ],
+    "historicalMatches": 3,
+    "observations": [
+      {
+        "actual": "unmeasured",
+        "denominator": null,
+        "metric": "M05.4",
+        "numerator": 0.04,
+        "source": "usage",
+        "status": "pass"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": null,
+        "metric": "M05.3",
+        "numerator": 20,
+        "source": "finish",
+        "status": "pass"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": null,
+        "metric": "M06.2",
+        "numerator": 9,
+        "source": "dispatch",
+        "status": "observe"
+      },
+      {
+        "actual": "reject",
+        "denominator": 8,
+        "metric": "M06.2",
+        "numerator": 9,
+        "source": "dispatch",
+        "status": "observe"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": null,
+        "metric": "M06.1",
+        "numerator": 36,
+        "source": "dispatch",
+        "status": "unmeasured"
+      },
+      {
+        "actual": "inapplicable",
+        "denominator": 0,
+        "metric": "M03.1",
+        "numerator": 0,
+        "source": "resolve",
+        "status": "inapplicable"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": 40,
+        "metric": "N0",
+        "numerator": 40,
+        "source": "read",
+        "status": "unmeasured"
+      }
+    ],
+    "unrelatedPrimary": "rejected",
+    "violates": []
+  },
+  "r1": {
+    "exact": [
+      "P01",
+      "P05",
+      "P18"
+    ],
+    "wide": [
+      "P01",
+      "P05",
+      "P18"
+    ]
+  }
+}

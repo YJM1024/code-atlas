@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "candidate_sha256": "f984c9b7b740e217a61ad3782bc98e13c595d1f73ab85c0ca7a1687ebbdd1fe9",
+  "runner": "leader",
+  "results": [
+    {
+      "id": "E01-p",
+      "status": "pass",
+      "observed": "指标字典含 N0 与 37 个领域指标，明确 L0 至 L4 的观察边界。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E01-n",
+      "status": "pass",
+      "observed": "test_wrong_source 拒绝把 read 事件计入 N0 和 M07.1。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E02-p",
+      "status": "pass",
+      "observed": "注册表校验 Q01 至 Q12 与 12 个领域齐备。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E02-n",
+      "status": "pass",
+      "observed": "test_bad_card 删除 Q10 或 Q08 均被拒绝。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E03-p",
+      "status": "pass",
+      "observed": "38 个编码唯一，37 张领域卡均包含公式、目标及来源。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E03-n",
+      "status": "pass",
+      "observed": "test_bad_card 拒绝重复编号和空白事件。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E04-p",
+      "status": "pass",
+      "observed": "test_exact_targets 复核精确阈值、0.15/3 与 0.151/3、零分母。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E04-n",
+      "status": "pass",
+      "observed": "缺少模型费用返回 unmeasured，实际未调用的请求数可为零。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E05-p",
+      "status": "pass",
+      "observed": "M18/21/27 复算无漂移，14 个任务绑定通过。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "E05-n",
+      "status": "pass",
+      "observed": "test_bindings 拒绝未知指标、缺任务、错误列表和空白目标。",
+      "log": "raw/verify.log",
+      "sha256": "6a9d2baf98eb670ea1386e33eb1bb20d9b7c30fb5fa96f26b61572b820004c96"
+    },
+    {
+      "id": "M28-p",
+      "status": "pass",
+      "observed": "TestQuestionIndependentPreparation 变更问题复用索引，TestStructuredScope 与 TestNavigationReceipts 分开核验派生查询和读回。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M28-n",
+      "status": "pass",
+      "observed": "TestObservationScopes、TestAbortAndConcurrentRead 和 TestIndexLifecycle 验证撤权、拒绝范围和失效。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M29-p",
+      "status": "pass",
+      "observed": "TestScopeBindingFlow 和 TestPhysicalLinesAndRevocation 通过，语法位置可按符号查询。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M29-n",
+      "status": "pass",
+      "observed": "TestScopeBindingFlow 验证遮蔽及注释，TestPartial 验证不支持输入的降级。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M30-p",
+      "status": "pass",
+      "observed": "TestTypeAndScopeCounterexamples 与 TestInvestigation 验证接收者、指针和方法表达式。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M30-n",
+      "status": "pass",
+      "observed": "TestScopeBindingFlow 保留接口歧义，缺类型、重名和参数不合不作唯一绑定。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M31-p",
+      "status": "pass",
+      "observed": "TestInvestigation、TestForwardedTuple 验证实参、返回槽、跳过与异常出口。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M31-n",
+      "status": "pass",
+      "observed": "TestMutuallyExclusiveFlow、TestSwitchScope 通过，互斥出口分开保留。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M32-p",
+      "status": "pass",
+      "observed": "TestContractSimulation 五类协议通过，TestContractDispatchAndReadback 核验两端实际读取。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M32-n",
+      "status": "pass",
+      "observed": "TestContractIncompatible、TestContractProtoVersion、TestContractDynamic 与 TestContractDenyPathAndNoReceipt 通过。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M33-p",
+      "status": "pass",
+      "observed": "40 题同条件回放，必要协作仓启动 35→36，候选 30→37，额外任务 9→3，M06.1 未达 97%。",
+      "log": "raw/summary.json",
+      "sha256": "ccc8e38a1d6d467c757087329263906b8a12bdf114e59c815962baa58a2fd137"
+    },
+    {
+      "id": "M33-n",
+      "status": "pass",
+      "observed": "TestFocusedDispatch 验证延后路径保留未知，TestSDKFailureBoundaries 验证原有工具、费用及任务上限。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M34-p",
+      "status": "pass",
+      "observed": "TestEvidenceReviewPropagates 保留有引证的阻断。TestIndependentReview 逐项区分对象、条件、出口和运行断言。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M34-n",
+      "status": "pass",
+      "observed": "伪造摘要、越界、错分支和跨回执拼接被阻断。TestReviewBlockerSurvivesMissingUnknowns 验证服务端兜底。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M35-p",
+      "status": "pass",
+      "observed": "宽窄屏正常与冲突追溯 4/4，缺证、旧版、刷新及撤权 6/6。增量三批与冷建一致，另见 go-tests.log 和 cli.json。",
+      "log": "raw/ui-browser.log",
+      "sha256": "3c52a709613052660bda92d2297e7558ac7e8d11a4af9adcb321f208281eda8b"
+    },
+    {
+      "id": "M35-n",
+      "status": "pass",
+      "observed": "TestIncrementalMatchesCold 新增、删除、修改重连，TestBuildConstraintsAndRelinking、TestIndexLifecycle 与撤权重查均通过。",
+      "log": "raw/go-tests.log",
+      "sha256": "8c555a01bd9db6a79878faa794177006d68f440c411f203ed075780e0575b400"
+    },
+    {
+      "id": "M36-p",
+      "status": "pass",
+      "observed": "每版均含 40 题及失败，额外复跑同版 40/40 评分及校验一致。子智能体独立读码 8 题、17 项另表。无付费调用。",
+      "log": "raw/summary.json",
+      "sha256": "ccc8e38a1d6d467c757087329263906b8a12bdf114e59c815962baa58a2fd137"
+    },
+    {
+      "id": "M36-n",
+      "status": "pass",
+      "observed": "N0 和 M06.3 记未测，M06.1 未达标，eligible=false。test_lost_duplicate_or_relabelled 检查缺题及改标。",
+      "log": "raw/summary.json",
+      "sha256": "ccc8e38a1d6d467c757087329263906b8a12bdf114e59c815962baa58a2fd137"
+    }
+  ]
+}

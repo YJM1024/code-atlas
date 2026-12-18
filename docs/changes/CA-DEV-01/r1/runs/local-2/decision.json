@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "candidate_sha256": "9a2b3781698a3f518f4b0776f9925836d9149c82971ac87542249a7e87d5dec2",
+  "results_sha256": "c24d5b2dd5daaa19ab8aa94fa707154c8189a6fad04e945b58ba9866dd4372cb",
+  "reviewer": "audit",
+  "probe": "独立复验目录为 /private/tmp/atlas-ca-dev01/audit/local-2/。verify.py 和 verify.log 核对了 93 个输入文件、4 个产物、6 仓提交及树和时间、5 份命令日志及退出码、12 张截图及 2 份评测文件。对 /private/tmp/atlas-ca-dev01/local-2/evaluation/ 的三次正式生产逐项重算，六个金额的四项结论、选区及依据共 72/72 匹配。抽看 desktop-evidence.png 的 50、80 配送格与 E2，以及 mobile-source.png 的 S-P 提交和入口。复查工作流、资源与分析副本的 41 项 Go 测试均通过，含独立反例。g5-verified.log 的 SHA-256 为 6abab34326fe2f8b47f9d44d34a28473fb24c4b7a111a7e5ac8ffe5daf6465a6。逐项确认金额乘二、伪造时间、配送反转、保存过度推断、概述与证据同步篡改、E1 代替 E2 均受阻。复跑 local-1 的 TestAuditPartialRetry，在全新镜像中令 payment 不可用，首次 orders 已固定 fa64bbeae71d67906aa23ce634a88cb508dd154c。恢复缺仓并前移 HEAD 后，同一 run-a73054efdc9a738f063f 第 2 次尝试仍使用原提交。另在首仓解析后令检出缓存不可用，停服后将限额 50 改为 65、清空服务目录并前移 HEAD。重启后 run-627a0138746eb36b265c 第 2 次尝试保留旧仓、原限额和目录摘要，旧候选未获批准，基线保持为空。见 extra/internal/app/g5_checkout_test.go 和 extra/g5-checkout.log，日志 SHA-256 为 e3131bc25b0bb034856919e41fde8926dc4a809a74002476e27a394ea8acacc0。",
+  "reason": "CA-DEV-01 r1 的 26 项条件、52 项检查与候选一致。raw/receipts.json 摘要为 36f0a5a2b50297cd653fb02e70a7b245dc998c71a91a57fb1d98ea99b7917207。原执行的 38 项 Go 顶层测试无跳过，所引测试均可定位。补验确认此前 ENV-N 阻断已消除，配置与仓库在后续读取失败前分别持久化，暂停恢复、移动目标审批和监控重试回归通过。通过范围限于本地单工作区、指定公开代码与合成故障负载。HTTP 多仓、Thrift 单仓与模拟消息分别评估。联网和浏览器部分核对原始回执与截图，未独立重跑。无独立留出准确率、生产规模、线上部署、实际存储成功或业务负责人正式签署结论。临时目录清理后需重跑才能再核原件。",
+  "verdict": "pass"
+}

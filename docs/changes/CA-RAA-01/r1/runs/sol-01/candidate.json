@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "run": "sol-01",
+  "package_sha256": "cefd052361fad6aac5e9c223c89a03d9dc507f864fea10870e0ebf808304f9ed",
+  "artifact": "raw/manifest.json SHA-256 76571799acc2bd3c053abec70b471e9a37d88b70bff79bd8d3c6ea065ea19c74 · raa f500e69f1ab95c769cf17088754cf61eb95b1b83364917ce0c507ed2faa7312b",
+  "environment": "darwin/arm64, Go 1.27.4, Python 3.12.16, Codex CLI 0.169.0, openai-agents 0.27.0, gpt-6.2-sol medium",
+  "inputs": "公开 CA-PRO-01 47ea0308959c3dee36f0858c430937a487f2113427ab490fefeaabd2a72e4281 · tasks 24a1a147f75b7575c02c72b30228881c947f45900f8a1d9dc0c6577b0ed62cfb · oracle 4c35010cc2146f5a6c64e5ee7f19c22443106abe7d3c6badc56e1770f70ef4c5",
+  "contributors": [
+    "leader"
+  ]
+}

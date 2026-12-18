@@ -1,0 +1,26 @@
+test mode static
+atlas sha256 64f4c1f791b626c10b3f63e05ba38cf06fc6252b2a44ebfc0cedd41dcd0a7e42
+chrome 159.0.8154.59
+desktop 新建、试点比较、结构检查、无权限拒绝和临时工作区审批通过
+desktop 嵌套需求、追加结论、动态单元格、引用、源码、深链与选区评论通过
+desktop 监控、需求变更、退回、只读回看与废弃版本筛选通过
+desktop 二次生产、版本比较通过
+mobile 新建、试点比较、结构检查、无权限拒绝和临时工作区审批通过
+mobile 嵌套需求、追加结论、动态单元格、引用、源码、深链与选区评论通过
+mobile 监控、需求变更、退回、只读回看与废弃版本筛选通过
+mobile 二次生产、版本比较通过
+
+test mode mock-worker
+atlas sha256 64f4c1f791b626c10b3f63e05ba38cf06fc6252b2a44ebfc0cedd41dcd0a7e42
+chrome 159.0.8154.59
+真实 CLI/SDK Client + 离线伪 Python Worker，读取回执与候选导出通过。模拟用量 330 Token、估价 0.0017 美元，无模型请求，无人工勾选。
+
+1440 进度、工具轨迹、用量未知、介入、取消与恢复、重试历史、撤权隐藏通过
+390 进度、工具轨迹、用量未知、介入、取消与恢复、重试历史、撤权隐藏通过
+1440 模型清单界面样例，默认未勾选，审批禁用，无写请求
+390 模型清单界面样例，默认未勾选，审批禁用，无写请求
+
+test mode injected
+atlas sha256 954fe06a6de27eab68c2b885f6df933bfea9c4633ace6efecd8737be7f13f4a3
+chrome 159.0.8154.59
+内置测试 Analyzer · Go Store + 调度 + 浏览器：读取进度、取消、继续、失败、重试、候选证据和未勾选审批拦截；未运行模型或 Python Worker。

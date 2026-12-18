@@ -1,0 +1,91 @@
+package semantic
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestPeerCStaticGlobal(t *testing.T) {
+	for _, row := range []struct {
+		name, ret string
+		n         int
+	}{{"single", "Pick()", 1}, {"twice", "Pick(), Pick()", 2}} {
+		t.Run(row.name, func(t *testing.T) {
+			results := "int"
+			if row.n == 2 {
+				results = "(int,int)"
+			}
+			u := Parse("read.go", "package x\nvar memory = Seed()\nfunc Seed() int {return 3}\nfunc Pick() int {return memory}\nfunc Run() "+results+" {return "+row.ret+"}\n")
+			idx := Build("r", "v", []*Unit{u})
+			if u.Partial || idx.Truncated {
+				t.Fatal("incomplete")
+			}
+			es := idx.Query(nil, 1024)
+			seen := map[string]bool{}
+			for _, e := range es {
+				if e.Kind == "assign" && strings.Contains(e.To, ".memory@") {
+					seen[e.To] = true
+				}
+			}
+			for changed := true; changed; {
+				changed = false
+				for _, e := range es {
+					switch e.Kind {
+					case "return", "exit", "result", "assign", "operand", "argument":
+						if e.Status == "resolved" && seen[e.From] && !seen[e.To] {
+							seen[e.To] = true
+							changed = true
+						}
+					}
+				}
+			}
+			n := 0
+			for id := range seen {
+				if strings.Contains(id, ".Run@") && strings.Contains(id, "#result") {
+					n++
+				}
+			}
+			t.Logf("input → Run results %d/%d", n, row.n)
+			if n != row.n {
+				for _, e := range es {
+					if e.Kind == "return" || e.Kind == "assign" || e.Kind == "result" {
+						t.Logf("%s %s → %s %s", e.Kind, e.From, e.To, e.Status)
+					}
+				}
+				t.Errorf("lost shared package input")
+			}
+		})
+	}
+}
+
+func TestPeerCAliasWrapper(t *testing.T) {
+	base := Parse("common.go", "package x\ntype A struct{}\ntype B struct{}\nfunc(A) Send(){}\nfunc(B) Send(){}\ntype Envelope struct{Local}\nfunc Run(e Envelope, s A){\ne.Send()\ns.Send()\n}")
+	for _, row := range []struct {
+		name                string
+		extras              []*Unit
+		wantDirect, wantAlt int
+	}{
+		{"direct", []*Unit{Parse("local.go", "package x; type Local = A")}, 2, 0},
+		{"platform", []*Unit{Parse("alt_linux.go", "package x; type Local = A"), Parse("alt_windows.go", "package x; type Local = B")}, 1, 2},
+		{"malformed", []*Unit{Parse("local.go", "package x; type Local = A"), Parse("broken.go", "package x; func bad(")}, 0, 2},
+	} {
+		t.Run(row.name, func(t *testing.T) {
+			idx := Build("r", "v", append(row.extras, base))
+			direct, alt := 0, 0
+			for _, e := range idx.Query(nil, 512) {
+				if e.Kind == "call" {
+					t.Logf("L%d -> L%d %s", e.Line, e.TargetLine, e.Status)
+					switch e.Status {
+					case "resolved":
+						direct++
+					case "candidate":
+						alt++
+					}
+				}
+			}
+			if direct != row.wantDirect || alt != row.wantAlt {
+				t.Fatalf("resolved/candidate %d/%d, wanted %d/%d", direct, alt, row.wantDirect, row.wantAlt)
+			}
+		})
+	}
+}

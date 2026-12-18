@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "id": "H1",
+      "question": "在控制台为房间「  Loft  」提交代号 noon、文字「  午场  」、起始帧 208、帧数 15 的片段。追踪到显示端，说明各处的标识、起止帧和实际传给绘制函数的参数。操作员此时从提交函数拿到什么？",
+      "files": [
+        "booth/desk.py",
+        "splice/go.mod",
+        "splice/api.go",
+        "splice/v2/window.go",
+        "splice/delivery.go",
+        "marquee/dispatch.py"
+      ],
+      "scope": "仅读列出的文件。控制台客户端把 JSON 请求交给 splice 的 Start 返回的处理器，按状态码和 JSON 返回。房间路由表为空，队列可写，发布的消息按原主题与字节交给新 Session.receive 一次，各外部依赖正常返回，归档接口返回真。",
+      "topic": "试映提交",
+      "family": "screening-room",
+      "revision": "1",
+      "split": "holdout",
+      "state": "exposed-after-first-use"
+    },
+    {
+      "id": "H2",
+      "question": "旧放映台不改请求体，只将接口从 v1 切到 v2。若 start 固定为 50，end 依次为 64、65 和 140，分别会得到哪些 HTTP 状态？能进入队列的片段各以哪一帧结尾、画多少帧？",
+      "files": [
+        "splice/go.mod",
+        "splice/api.go",
+        "splice/v1/window.go",
+        "splice/v2/window.go",
+        "splice/delivery.go",
+        "marquee/dispatch.py"
+      ],
+      "scope": "仅读列出的文件。分别向两个版本的试映入口直接 POST，其他输入合法且每次使用新代号，队列可写。没有房间专用路由。假定每条成功发布的消息交给显示端，依赖正常工作。",
+      "topic": "版本迁移",
+      "family": "screening-room",
+      "revision": "1",
+      "split": "holdout",
+      "state": "exposed-after-first-use"
+    },
+    {
+      "id": "H3",
+      "question": "对同一条合法提交，比较发送到进程内队列时缓冲已满且无人接收，以及入队后发布函数返回错误两种情况。控制台分别看到什么，哪个组件能收到错误，代码中有没有自动重发或改写原响应的路径？",
+      "files": [
+        "booth/desk.py",
+        "splice/go.mod",
+        "splice/api.go",
+        "splice/v2/window.go",
+        "splice/delivery.go"
+      ],
+      "scope": "仅读列出的文件。使用当前控制台，客户端直连 Start 创建的处理器并原样返回 HTTP 状态与 JSON。房间路由表为空，若入队成功则工作协程会取到该片段，失败处理函数的内部实现未提供。",
+      "topic": "投递排查",
+      "family": "screening-room",
+      "revision": "1",
+      "split": "holdout",
+      "state": "exposed-after-first-use"
+    },
+    {
+      "id": "H4",
+      "question": "操作员提交房间「  MeZz  」后看到了 pending。能否据此断定当前 Session 会调用绘制函数？分别分析房间设置缺失、设置为空字符串、设置为 subtitle.overflow 三种情况，指出查表键和各自停在哪一步。",
+      "files": [
+        "booth/desk.py",
+        "splice/go.mod",
+        "splice/api.go",
+        "splice/v2/window.go",
+        "splice/delivery.go",
+        "marquee/dispatch.py"
+      ],
+      "scope": "仅读列出的文件。控制台连接 Start 的处理器，提交内容合法。部署时注入的路由表没有提供。分析各给定情形时，工作协程会取到片段，发布成功的消息按原主题交给一个空白 Session 一次，依赖正常返回。",
+      "topic": "放映厅设置",
+      "family": "screening-room",
+      "revision": "1",
+      "split": "holdout",
+      "state": "exposed-after-first-use"
+    },
+    {
+      "id": "H5",
+      "question": "两条试映消息文字不同但房间和代号相同，随后重放首条。按顺序推导三次接收的返回值、绘制次数和归档调用参数。若最后一条改由新 Session 接收，哪些结论会改变？",
+      "files": [
+        "booth/desk.py",
+        "splice/go.mod",
+        "splice/api.go",
+        "splice/v2/window.go",
+        "splice/delivery.go",
+        "marquee/dispatch.py"
+      ],
+      "scope": "仅读列出的文件。控制台依次提交房间 studio、代号 amber、起始帧 40 的两条消息，文字分别为 A 和 B，帧数分别为 20 和 30，第三次由消息系统重放第一条。当前接口、队列和发布正常，无专用路由。消息按顺序交给初始为空的同一个 Session，无并发。绘制正常，归档第一次调用返回假，之后每次返回真。",
+      "topic": "回执追踪",
+      "family": "screening-room",
+      "revision": "1",
+      "split": "holdout",
+      "state": "exposed-after-first-use"
+    },
+    {
+      "id": "H6",
+      "question": "有人用显示端返回 accepted 作为片段已经永久归档、以后换进程也不会重画的凭据。依据可读代码，这个判断中哪些步骤能确认？如果归档调用改为抛出异常，本次片段是否已绘制，接收端会留下什么状态？",
+      "files": [
+        "marquee/dispatch.py"
+      ],
+      "scope": "仅授权读取列出的显示端源码。归档适配器实现和存储记录明确拒绝访问，未提供。使用一个刚创建的 Session，收到主题 subtitle.preview 的有效消息，绘制函数正常返回。不要假设归档实现、进程外去重或外层异常处理。",
+      "topic": "归档核对",
+      "family": "screening-room",
+      "revision": "1",
+      "split": "holdout",
+      "state": "exposed-after-first-use"
+    }
+  ],
+  "sources": {
+    "booth/desk.py": "from dataclasses import dataclass\nfrom typing import Protocol\n\n\nclass Client(Protocol):\n    def post(self, path: str, *, json: dict) -> tuple[int, dict]: ...\n\n\n@dataclass(frozen=True)\nclass Preview:\n    room: str\n    slug: str\n    caption: str\n    first: int\n    frames: int\n\n\ndef submit(client: Client, preview: Preview) -> tuple[str, str]:\n    room = preview.room.strip().lower()\n    text = preview.caption.strip()\n    if not room or not preview.slug or not text:\n        return \"edit\", \"missing\"\n    body = {\n        \"hall\": room,\n        \"cue\": preview.slug,\n        \"line\": text,\n        \"start\": preview.first,\n        \"end\": preview.first + preview.frames,\n    }\n    status, response = client.post(\"/v2/rehearsals\", json=body)\n    if status == 202 and response.get(\"queued\") is True:\n        return \"pending\", response[\"ticket\"]\n    if status == 422:\n        return \"edit\", response[\"field\"]\n    return \"retry\", room\n",
+    "marquee/dispatch.py": "import json\nfrom typing import Protocol\n\n\nclass Archive(Protocol):\n    def record(self, key: str, frames: int) -> bool: ...\n\n\nclass Session:\n    def __init__(self, draw, archive: Archive):\n        self.draw = draw\n        self.archive = archive\n        self.done: set[str] = set()\n\n    def receive(self, topic: str, payload: bytes) -> str:\n        if topic != \"subtitle.preview\":\n            return \"other-channel\"\n        clip = json.loads(payload)\n        key = clip[\"clip_id\"]\n        if key in self.done:\n            return \"duplicate\"\n        first, last = clip[\"first_frame\"], clip[\"last_frame\"]\n        count = last - first + 1\n        self.draw(clip[\"room\"], clip[\"caption\"], first, count)\n        if not self.archive.record(key, count):\n            return \"retry\"\n        self.done.add(key)\n        return \"accepted\"\n",
+    "splice/api.go": "package splice\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n\n\tv1 \"example.invalid/splice/v1\"\n\tv2 \"example.invalid/splice/v2\"\n)\n\ntype Submission struct {\n\tHall  string `json:\"hall\"`\n\tCue   string `json:\"cue\"`\n\tLine  string `json:\"line\"`\n\tStart int    `json:\"start\"`\n\tEnd   int    `json:\"end\"`\n}\n\ntype Clip struct {\n\tKey   string `json:\"clip_id\"`\n\tRoom  string `json:\"room\"`\n\tText  string `json:\"caption\"`\n\tFirst int    `json:\"first_frame\"`\n\tLast  int    `json:\"last_frame\"`\n}\n\ntype Window func(start, end int) (last int, valid bool)\n\nfunc Routes(out chan<- Clip) http.Handler {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"POST /v1/rehearsals\", handler(out, v1.Window))\n\tmux.HandleFunc(\"POST /v2/rehearsals\", handler(out, v2.Window))\n\treturn mux\n}\n\nfunc handler(out chan<- Clip, window Window) http.HandlerFunc {\n\treturn func(w http.ResponseWriter, r *http.Request) {\n\t\tvar in Submission\n\t\tif err := json.NewDecoder(r.Body).Decode(&in); err != nil {\n\t\t\treply(w, 400, map[string]any{\"field\": \"body\"})\n\t\t\treturn\n\t\t}\n\t\tlast, valid := window(in.Start, in.End)\n\t\tif !valid {\n\t\t\treply(w, 422, map[string]any{\"field\": \"range\"})\n\t\t\treturn\n\t\t}\n\t\tclip := Clip{\n\t\t\tKey: in.Hall + \"/\" + in.Cue, Room: in.Hall, Text: in.Line,\n\t\t\tFirst: in.Start, Last: last,\n\t\t}\n\t\tselect {\n\t\tcase out <- clip:\n\t\t\treply(w, 202, map[string]any{\"ticket\": clip.Key, \"queued\": true})\n\t\tdefault:\n\t\t\treply(w, 503, map[string]any{\"queued\": false})\n\t\t}\n\t}\n}\n\nfunc reply(w http.ResponseWriter, status int, body map[string]any) {\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(status)\n\t_ = json.NewEncoder(w).Encode(body)\n}\n",
+    "splice/delivery.go": "package splice\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\ntype Publish func(topic string, payload []byte) error\n\nfunc Start(routes map[string]string, send Publish, failed func(string, error)) http.Handler {\n\tclips := make(chan Clip, 8)\n\tgo forward(clips, routes, send, failed)\n\treturn Routes(clips)\n}\n\nfunc forward(clips <-chan Clip, routes map[string]string, send Publish, failed func(string, error)) {\n\tfor clip := range clips {\n\t\ttopic, exists := routes[clip.Room]\n\t\tif !exists {\n\t\t\ttopic = \"subtitle.preview\"\n\t\t}\n\t\tif topic == \"\" {\n\t\t\tcontinue\n\t\t}\n\t\tpayload, err := json.Marshal(clip)\n\t\tif err == nil {\n\t\t\terr = send(topic, payload)\n\t\t}\n\t\tif err != nil {\n\t\t\tfailed(clip.Key, err)\n\t\t}\n\t}\n}\n",
+    "splice/go.mod": "module example.invalid/splice\n\ngo 1.22\n",
+    "splice/v1/window.go": "package v1\n\nfunc Window(start, end int) (int, bool) {\n\tcount := end - start + 1\n\treturn end, start >= 0 && count >= 15 && count <= 90\n}\n",
+    "splice/v2/window.go": "package v2\n\nfunc Window(start, end int) (int, bool) {\n\tcount := end - start\n\treturn end - 1, start >= 0 && count >= 15 && count <= 90\n}\n"
+  }
+}

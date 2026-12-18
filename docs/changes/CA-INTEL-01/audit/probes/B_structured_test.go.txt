@@ -1,0 +1,27 @@
+package raa
+
+import (
+	"codeatlas/internal/semantic"
+	"context"
+	"strings"
+	"testing"
+)
+
+func TestIndependentBProjection(t *testing.T) {
+	w := &Workspace{Req: Request{Allow: []string{"src"}}, ctx: context.Background(), ids: map[string]string{"src/common.go": "a", "src/os_linux.go": "b", "src/os_windows.go": "c"}}
+	n := w.Navigate("", "", "")
+	n.Graph = semantic.Build("independent", "m30m31", []*semantic.Unit{
+		semantic.Parse("src/common.go", `package p
+type First struct{}
+type Second struct{}
+func (r First) Rate() int { return 1 }
+func (r Second) Rate() int { return 2 }
+func Start(v Local) int {return v.Rate()}`),
+		semantic.Parse("src/os_linux.go", "package p\ntype Local = First"),
+		semantic.Parse("src/os_windows.go", "package p\ntype Local = Second")})
+	hits := strings.Join(n.structured(Input{Action: "find_callers", Query: "Rate"}), "\n")
+	t.Log(hits)
+	if strings.Contains(hits, "static resolved call") {
+		t.Error("ambiguous receiver projected as resolved")
+	}
+}

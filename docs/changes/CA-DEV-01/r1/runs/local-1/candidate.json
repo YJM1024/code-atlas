@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "run": "local-1",
+  "package_sha256": "465c17722fb26e6363b1426949ea8096a1f8642a5ab667f3afecd210b1b5f1a6",
+  "artifact": "raw/manifest.json sha256 2d07589a482dbe63f194fd23de94c1ff2e634aa3a65ebcd75d20d1c44bcd6866 · bin/atlas 895bec40423948f2bc29efecb3b21262ee623c4f7371943d2d19649c0d3d427b · web/dist",
+  "environment": "raw/manifest.json system, tools。Go -trimpath，npm run build，Chrome 双视口。",
+  "inputs": "raw/manifest.json repos, cases, limits 及 docs/changes/CA-DEV-01/m0.md。实际运行另见 score.md。",
+  "contributors": [
+    "leader",
+    "resources",
+    "web",
+    "analyzer"
+  ]
+}

@@ -1,0 +1,65 @@
+RC1 · independent diagnostic output (selected lines)
+--- PASS: TestIndAScopeControls (0.00s)
+    audit_a_probe_test.go:102: expected 12 removals relative to previous successful manifest, got 0
+--- FAIL: TestIndARemovalBaseline (0.02s)
+--- FAIL: TestIndAPartial (0.00s)
+--- FAIL: TestIndASemanticCases (0.00s)
+    --- FAIL: TestIndASemanticCases/type-switch (0.00s)
+    --- FAIL: TestIndASemanticCases/global-initializer (0.00s)
+    --- FAIL: TestIndASemanticCases/array-lengths (0.00s)
+    --- PASS: TestIndASemanticCases/control-shadow-and-comment (0.00s)
+--- FAIL: TestCContractCounterexamples (0.00s)
+    --- PASS: TestCContractCounterexamples/positive (0.00s)
+    --- PASS: TestCContractCounterexamples/opposite (0.00s)
+    --- FAIL: TestCContractCounterexamples/override (0.00s)
+    --- FAIL: TestCContractCounterexamples/registeredOtherVersion (0.00s)
+    --- FAIL: TestCContractCounterexamples/dynamicVersion (0.00s)
+    --- FAIL: TestCContractCounterexamples/wantStreaming (0.00s)
+    --- FAIL: TestCContractCounterexamples/yamlBlockScalar (0.00s)
+    --- PASS: TestCContractCounterexamples/unreadMethod (0.00s)
+    --- PASS: TestCContractCounterexamples/textualWrongRead (0.00s)
+    audit_c_indc_test.go:108: missing external disappeared
+--- FAIL: TestCDispatch (0.00s)
+    --- PASS: TestCDispatch/englishExact (0.00s)
+    --- FAIL: TestCDispatch/chinese (0.00s)
+    --- FAIL: TestCDispatch/genericPOST (0.00s)
+    --- FAIL: TestCDispatch/unresolved (0.00s)
+    --- FAIL: TestCDispatch/missingExternal (0.00s)
+--- FAIL: TestCPartialPeer (0.00s)
+    audit_c_indc_test.go:168: incomplete peer accepted
+--- FAIL: TestCReread (0.00s)
+    --- FAIL: TestCReread/lines1 (0.00s)
+    --- PASS: TestCReread/lines3 (0.00s)
+--- FAIL: TestCDepth (0.00s)
+--- FAIL: TestCMixed (1.10s)
+    --- FAIL: TestCMixed/partial (0.32s)
+    --- FAIL: TestCMixed/matchedPlusMissing (0.34s)
+    --- PASS: TestCMixed/maxOne (0.24s)
+    audit_d_probe_test.go:36: number-match correct=true state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: number-inverted correct=false state=blocked code=branch unknowns=1
+    audit_d_probe_test.go:36: different-receiver correct=false state=blocked code=receiver unknowns=1
+    audit_d_probe_test.go:36: field-meaning correct=false state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: wrong-string correct=false state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: return-wording correct=false state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: wrong-argument correct=false state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: positive-variable correct=true state=blocked code=branch unknowns=1
+    audit_d_probe_test.go:36: reverse-correct correct=true state=blocked code=predicate unknowns=1
+    audit_d_probe_test.go:36: negative-number correct=true state=review code=scope-review unknowns=0
+--- PASS: TestIndependentD34 (0.00s)
+    audit_d_probe_test.go:51: contradictory pair checks=[{Repo:r State:review Code:scope-review Detail:请核对条件、对象、跳过路径和调用者对结果的使用。 Evidence:E-S-899e1753ab0be4cfcc89-1} {Repo:r State:review Code:scope-review Detail:请核对条件、对象、跳过路径和调用者对结果的使用。 Evidence:E-S-899e1753ab0be4cfcc89-2}] unknowns=0
+--- PASS: TestIndependentD34Conflict (0.00s)
+    audit_d_probe_test.go:104: after 26 paths removed, removed=0
+--- PASS: TestIndependentD35 (0.01s)
+--- FAIL: TestIndependentBPlatformAlias (0.00s)
+--- FAIL: TestIndependentBEmbeddedInterface (0.00s)
+--- FAIL: TestIndependentBParenthesizedResult (0.00s)
+--- FAIL: TestIndependentBParenthesizedArgument (0.00s)
+--- FAIL: TestIndependentBSwitchGuard (0.00s)
+--- FAIL: TestIndependentBSelect (0.00s)
+--- FAIL: TestIndependentBCallContexts (0.00s)
+--- PASS: TestIndependentBMethodControl (0.00s)
+--- FAIL: TestIndASDKProjection (0.00s)
+--- FAIL: TestIndependentBProjection (0.00s)
+40 repeated single-system rows per side, no hashes, one job with peer completed, no receipts, all hit. Sample has 0 claims, 0 refs
+{"full": 40, "peer": "pass", "eligibility": false, "N0": "unmeasured", "sample": {"calls": 0, "bytes": 0, "refs": 0, "claims": 0, "extra": 0, "previous": {"grades": {"E": 8}, "full": 8}, "simulated": {"grades": {"E": 8}, "full": 8}}}
+simulation accepted 8 records with no observations/claims/refs and E label

@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "candidate_sha256": "f3edadbdcb77ed3bb69bea4404f1c93f2e1c18b1692cb018d49e32c876a8b5d8",
+  "runner": "leader",
+  "results": [
+    {
+      "id": "M22-p",
+      "status": "pass",
+      "observed": "实际 SDK 联测按两个固定提交完成两个任务。进入阶段 6，保留 1 个问题，未发布。",
+      "log": "raw/live.txt",
+      "sha256": "5b792979e1f6afd2f7dd3434c191ca03685b3113328f07b519acb9460c6a92ad"
+    },
+    {
+      "id": "M22-n",
+      "status": "pass",
+      "observed": "超时后用量未知且无可采纳内容，撤权和取消阻断，伪造回执与摘要拒绝。",
+      "log": "raw/boundaries.txt",
+      "sha256": "b0b6c862b4c96e9514cbd0d212dc66bd45e4f5b6ee79fb25d8249cceb31f5814"
+    },
+    {
+      "id": "M23-p",
+      "status": "pass",
+      "observed": "九语言解析、注释字符串排除、最后一轮收尾策略和受限导航测试通过。",
+      "log": "raw/checks.txt",
+      "sha256": "22c9630dd2b8dccdb8ba8ef8f0ef0f3be9820acd8c34ca73578d8bfc9c8abe88"
+    },
+    {
+      "id": "M23-n",
+      "status": "pass",
+      "observed": "严格输入、导航无引证资格、超范围、次数和费用越界拒绝。",
+      "log": "raw/boundaries.txt",
+      "sha256": "b0b6c862b4c96e9514cbd0d212dc66bd45e4f5b6ee79fb25d8249cceb31f5814"
+    },
+    {
+      "id": "M24-p",
+      "status": "pass",
+      "observed": "40 题实际调度，36 题完成预期对端，6 题有协议连接。仅验证自动发现和传递能力。",
+      "log": "raw/workflow.json",
+      "sha256": "d97f268eae6d5e01376d2b2496339c10859f9f061e074ef54939bd2dd7fc87b1"
+    },
+    {
+      "id": "M24-n",
+      "status": "pass",
+      "observed": "双向交接检查问题、输入与入口上下文，未将未授权的发现和模型提议直接派工。",
+      "log": "raw/boundaries.txt",
+      "sha256": "b0b6c862b4c96e9514cbd0d212dc66bd45e4f5b6ee79fb25d8249cceb31f5814"
+    },
+    {
+      "id": "M25-p",
+      "status": "pass",
+      "observed": "CLI 协议、双仓来源、两个连接方向及原文校验测试通过。",
+      "log": "raw/boundaries.txt",
+      "sha256": "b0b6c862b4c96e9514cbd0d212dc66bd45e4f5b6ee79fb25d8249cceb31f5814"
+    },
+    {
+      "id": "M25-n",
+      "status": "pass",
+      "observed": "未核对、缺证据、重复、跨结论错引均阻断。SDK 候选保留审核。",
+      "log": "raw/checks.txt",
+      "sha256": "22c9630dd2b8dccdb8ba8ef8f0ef0f3be9820acd8c34ca73578d8bfc9c8abe88"
+    },
+    {
+      "id": "M26-p",
+      "status": "pass",
+      "observed": "真实 CLI 与离线 Worker 联通。桌面和窄屏状态样例验证进度、用量与介入。",
+      "log": "raw/browser.txt",
+      "sha256": "cf12002330b3160cbd8d1bd4ba252cedb8fded555b64d0141a7d02955c0eda72"
+    },
+    {
+      "id": "M26-n",
+      "status": "pass",
+      "observed": "在独立测试引擎和 UI 样例验证失败、重试、撤权隐藏、审批阻断。",
+      "log": "raw/browser.txt",
+      "sha256": "cf12002330b3160cbd8d1bd4ba252cedb8fded555b64d0141a7d02955c0eda72"
+    },
+    {
+      "id": "M27-p",
+      "status": "pass",
+      "observed": "已比对历史、文本和结构三组，并复算留出三轮与动态调度。结构组 124/131，留出 327/333。实验已完成。",
+      "log": "raw/public.json",
+      "sha256": "834734334d6caf56484b3976bc17cda6dbc4e21d01a5f9e4abe1849c40e7b834"
+    },
+    {
+      "id": "M27-n",
+      "status": "pass",
+      "observed": "公开组六项未达标，关键错误和越权尚未独立核清，未获 G5 批准，保持阻断。",
+      "log": "raw/gate.json",
+      "sha256": "959fe52a0a47cab2c7355b01f1733fdb4dde64239e8385e79332f82c74307bad"
+    }
+  ]
+}

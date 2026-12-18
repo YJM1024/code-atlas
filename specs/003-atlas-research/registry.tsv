@@ -1,0 +1,145 @@
+A	P001	11	S	abhigyanpatwari/GitNexus
+A	P002	02	S	AsyncFuncAI/deepwiki-open
+A	P003	02	A	AIDotNet/OpenDeepWiki
+A	P004	02	A	FSoft-AI4Code/CodeWiki
+A	P005	02	S	OpenBMB/RepoAgent
+A	P006	01	S	continuedev/continue
+A	P007	01	A	TabbyML/tabby
+A	P008	04	A	QwenLM/qwen-code
+A	P009	01	B	BloopAI/bloop
+A	P010	03	A	Tencent/CodeAnalysis
+B	P011	04	A	anomalyco/opencode
+B	P012	04	S	openai/codex
+B	P013	04	A	cline/cline
+B	P014	06	S	openai/openai-agents-python
+B	P015	06	B	openai/openai-go
+B	P016	06	A	OpenHands/software-agent-sdk
+B	P017	04	A	google-gemini/gemini-cli
+B	P018	07	S	Aider-AI/aider
+B	P019	04	B	RooCodeInc/Roo-Code
+B	P020	05	S	SWE-agent/SWE-agent
+B	P021	06	A	cloudwego/eino
+B	P022	05	B	SWE-agent/mini-swe-agent
+C	P023	08	A	BurntSushi/ripgrep
+C	P024	08	B	universal-ctags/ctags
+C	P025	08	B	oracle/opengrok
+C	P026	08	S	sourcegraph/zoekt
+C	P027	08	B	sourcegraph/scip-typescript
+B	P028	05	S	oraios/serena
+C	P029	08	B	livegrep/livegrep
+C	P030	08	A	kythe/kythe
+C	P031	08	B	github/stack-graphs
+C	P032	09	S	tree-sitter/tree-sitter
+C	P033	09	A	ast-grep/ast-grep
+C	P034	10	S	golang/tools
+C	P035	10	B	soot-oss/soot
+C	P036	10	S	wala/WALA
+C	P037	09	B	tree-sitter/tree-sitter-java
+C	P038	09	A	microsoft/TypeScript
+C	P039	10	A	llvm/llvm-project
+C	P040	09	B	javaparser/javaparser
+C	P041	09	B	INRIA/spoon
+C	P042	10	B	soot-oss/SootUp
+C	P043	09	A	eclipse-jdt/eclipse.jdt.core
+A	P044	11	A	HKUDS/LightRAG
+A	P045	11	A	microsoft/graphrag
+A	P046	11	B	neo4j/neo4j
+A	P047	11	B	FalkorDB/FalkorDB
+A	P048	11	B	memgraph/memgraph
+A	P049	11	B	kuzudb/kuzu
+A	P050	07	A	run-llama/llama_index
+A	P051	07	B	RUC-NLPIR/FlashRAG
+A	P052	07	B	QwenLM/Qwen3-Embedding
+B	P053	06	B	OpenBMB/ChatDev
+B	P054	07	B	microsoft/CodeBERT
+M	P055	16	B	microsoft/CodeXGLUE
+B	P056	07	A	yamadashy/repomix
+B	P057	07	B	coderamp-labs/gitingest
+B	P058	05	B	AutoCodeRoverSG/auto-code-rover
+B	P059	05	A	OpenAutoCoder/Agentless
+B	P060	05	S	gersteinlab/LocAgent
+C	P061	12	A	protocolbuffers/protobuf
+C	P062	12	B	grpc/grpc
+C	P063	12	A	backstage/backstage
+C	P064	12	B	OpenAPITools/openapi-generator
+C	P065	12	S	grpc/grpc-go
+C	P066	12	A	bufbuild/buf
+D	P067	12	A	apache/skywalking
+D	P068	12	B	jaegertracing/jaeger
+D	P069	12	A	open-telemetry/opentelemetry-collector
+D	P070	12	A	asyncapi/spec
+C	P071	12	B	spring-cloud/spring-cloud-openfeign
+D	P072	12	B	pact-foundation/pact-go
+C	P073	12	B	graphql/graphql-js
+D	P074	13	S	open-policy-agent/opa
+D	P075	13	B	camunda/camunda
+D	P076	12	B	graphql-hive/graphql-inspector
+D	P077	13	A	kiegroup/drools
+D	P078	15	B	nrwl/nx
+D	P079	15	B	bazelbuild/bazel
+D	P080	03	B	TNG/ArchUnit
+D	P081	15	B	pantsbuild/pants
+D	P082	14	B	pydantic/pydantic
+D	P083	14	B	confident-ai/deepeval
+D	P084	14	A	Arize-ai/phoenix
+D	P085	14	B	truera/trulens
+D	P086	14	A	langfuse/langfuse
+D	P087	14	B	open-metadata/OpenMetadata
+D	P088	14	B	datahub-project/datahub
+D	P089	14	B	json-schema-org/json-schema-spec
+D	P090	14	S	OpenLineage/OpenLineage
+D	P091	14	B	in-toto/attestation
+B	P092	06	B	microsoft/autogen
+D	P093	15	B	apache/airflow
+D	P094	15	B	PrefectHQ/prefect
+D	P095	15	B	argoproj/argo-workflows
+D	P096	15	B	dagster-io/dagster
+B	P097	06	A	langchain-ai/langgraph
+D	P098	15	S	temporalio/temporal
+B	P099	06	B	google/adk-python
+B	P100	06	B	google/adk-go
+D	P101	15	B	temporalio/sdk-go
+B	P102	06	B	microsoft/agent-framework
+D	P103	15	S	git/git
+D	P104	15	B	gradle/gradle
+D	P105	15	B	apache/doris
+D	P106	15	B	libgit2/libgit2
+D	P107	15	B	go-git/go-git
+A	P108	08	B	elastic/elasticsearch
+A	P109	11	B	milvus-io/milvus
+A	P110	11	B	qdrant/qdrant
+D	P111	15	B	vercel/turborepo
+A	P112	08	B	apache/lucene
+M	P113	16	B	openai/evals
+M	P114	16	B	EleutherAI/lm-evaluation-harness
+M	P115	16	B	openai/simple-evals
+M	P116	16	B	bigcode-project/bigcode-evaluation-harness
+M	P117	16	S	SWE-bench/SWE-bench
+M	P118	16	B	bigcode-project/bigcodebench
+M	P119	16	A	Leolty/repobench
+M	P120	16	A	amazon-science/cceval
+M	P121	16	B	JetBrains-Research/lca-baselines
+A	P122	01	A	Sourcegraph（代码导航与 Cody）
+A	P123	02	A	Devin DeepWiki
+A	P124	01	A	GitHub Copilot Spaces
+A	P125	01	A	Qoder
+A	P126	01	A	腾讯 CodeBuddy
+A	P127	02	A	Google Code Wiki
+A	P128	01	A	Cursor
+A	P129	01	A	Greptile
+A	P130	03	A	CodeScene
+A	P131	03	B	Understand / SciTools
+A	P132	03	B	Structure101
+A	P133	01	B	Augment Code
+B	P134	04	A	Claude Code
+B	P135	06	B	OpenAI Agents SDK for TypeScript
+B	P136	04	B	OpenHands CLI
+B	P137	04	B	Goose
+C	P138	08	A	SCIP（协议）
+C	P139	12	A	OpenTelemetry Go
+C	P140	09	B	Java Language Server / Eclipse JDT LS
+C	P141	09	B	clangd
+C	P142	09	B	Gopls
+D	P143	03	A	dbt Exposures
+D	P144	03	A	Datadog Service Map
+D	P145	03	A	GitLab Code Owners

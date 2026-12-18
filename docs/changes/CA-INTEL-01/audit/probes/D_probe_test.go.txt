@@ -1,0 +1,105 @@
+package analysis
+
+import (
+	"codeatlas/internal/intel"
+	"codeatlas/internal/sdk"
+	"context"
+	"errors"
+	"reflect"
+	"strings"
+	"testing"
+)
+
+func TestIndependentD34(t *testing.T) {
+	for _, p := range []struct {
+		name, src, claim string
+		correct          bool
+	}{
+		{"number-match", "if x > 5 { return false }", "x > 5 时返回 false", true},
+		{"number-inverted", "if x > 5 { return false }", "x > 5 时返回 true", false},
+		{"different-receiver", "store.Put(a)", "cache.Put(a)", false},
+		{"field-meaning", "if ready { return false }; return true", "ready 为真时返回 true", false},
+		{"wrong-string", "if state == \"off\" { return \"wait\" }; return \"go\"", "state == \"off\" 时返回 \"go\"", false},
+		{"return-wording", "if x > 5 { return false }", "x > 5 时返回值为 true", false},
+		{"wrong-argument", "store.Put(a)", "store.Put(b)", false},
+		{"positive-variable", "if x > 5 { n := 1; return n }", "x > 5 时返回 1", true},
+		{"reverse-correct", "if 5 < x { return true }", "x > 5 时返回 true", true},
+		{"negative-number", "if x > 5 { return -1 }", "x > 5 时返回 -1", true},
+	} {
+		r := sdkRun{req: Request{SDK: &SDKOptions{}}, out: &Result{Insight: &Insight{}, ReviewRequired: true}, indexes: map[string]*index{"r": {original: map[string]string{"x.go": p.src}}}}
+		report := sdk.Report{Findings: []sdk.Finding{{Text: p.claim, Refs: []string{"a"}}}, Sources: map[string]sdk.Receipt{"a": {File: "x.go", Start: 1, End: 1, Hash: readDigest("a", "x.go", 1, []string{p.src})}}}
+		_, err := r.convert(context.Background(), sdkJob{repo: "r", entry: "entry"}, TaskReport{Repo: "r", ID: "t1", Commit: "c"}, report)
+		if err != nil {
+			t.Fatal(p.name, err)
+		}
+		c := r.out.Insight.Checks[0]
+		t.Logf("%s correct=%t state=%s code=%s unknowns=%d", p.name, p.correct, c.State, c.Code, len(r.out.Unknowns))
+		report.Sources["a"] = sdk.Receipt{File: "x.go", Start: 1, End: 1, Hash: "bad"}
+		if _, e := r.convert(context.Background(), sdkJob{repo: "r"}, TaskReport{Repo: "r"}, report); e == nil {
+			t.Fatal("accepted bad digest")
+		}
+	}
+}
+func TestIndependentD34Conflict(t *testing.T) {
+	src := "if ready { return false }; return true"
+	r := sdkRun{req: Request{SDK: &SDKOptions{}}, out: &Result{Insight: &Insight{}, ReviewRequired: true}, indexes: map[string]*index{"r": {original: map[string]string{"x.go": src}}}}
+	report := sdk.Report{Findings: []sdk.Finding{{Text: "ready 为真时返回 false", Refs: []string{"a"}}, {Text: "ready 为真时返回 true", Refs: []string{"a"}}}, Sources: map[string]sdk.Receipt{"a": {File: "x.go", Start: 1, End: 1, Hash: readDigest("a", "x.go", 1, []string{src})}}}
+	_, err := r.convert(context.Background(), sdkJob{repo: "r", entry: "entry"}, TaskReport{Repo: "r", ID: "t1", Commit: "c"}, report)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("contradictory pair checks=%+v unknowns=%d", r.out.Insight.Checks, len(r.out.Unknowns))
+}
+func TestIndependentD35(t *testing.T) {
+	key := intel.Scope{Env: "local", Repo: "r", Policy: "fixed"}
+	ctx := context.Background()
+	allow := func() error { return nil }
+	c := new(intel.Cache)
+	caller := intel.Document{Path: "a.go", Text: "package p\nfunc Caller(){ target() }"}
+	target := intel.Document{Path: "b.go", Text: "package p\nfunc target() {}"}
+	for i, docs := range [][]intel.Document{{caller}, {caller, target}, {caller}} {
+		warm, e := c.Refresh(ctx, key, string(rune(97+i)), docs, allow)
+		cold, e2 := new(intel.Cache).Refresh(ctx, key, string(rune(97+i)), docs, allow)
+		if e != nil || e2 != nil || !reflect.DeepEqual(warm.Graph.Query(nil, 100), cold.Graph.Query(nil, 100)) {
+			t.Fatal("mismatch", i, e, e2)
+		}
+		t.Logf("warm %d %+v edges=%+v", i, warm.Stats, warm.Graph.Query(nil, 100))
+	}
+	denied := errors.New("revoked")
+	n := 0
+	if _, e := c.Refresh(ctx, key, "deny", []intel.Document{target}, func() error {
+		n++
+		if n == 4 {
+			return denied
+		}
+		return nil
+	}); !errors.Is(e, denied) {
+		t.Fatal(e)
+	}
+	again, e := c.Refresh(ctx, key, "next", []intel.Document{caller}, allow)
+	if e != nil || again.Stats.Reused != 1 {
+		t.Fatal("revoke changed baseline", e)
+	}
+	t.Logf("mid-refresh revoke rejected, baseline retained, checks=%d", n)
+	other := []intel.Document{{Path: "m.py", Text: "def f(x): return x+1"}}
+	for i := 0; i < 2; i++ {
+		view, e := c.Refresh(ctx, key, "python", other, allow)
+		if e != nil {
+			t.Fatal(e)
+		}
+		t.Logf("python run=%d stats=%+v", i, view.Stats)
+	}
+	// cache eviction can make a new snapshot look as though no path disappeared
+	heavy := []intel.Document{}
+	for i := 0; i < 26; i++ {
+		heavy = append(heavy, intel.Document{Path: string(rune('a'+i)) + ".py", Text: "#" + strings.Repeat("d", 490000)})
+	}
+	if _, e := c.Refresh(ctx, key, "huge", heavy, allow); e != nil {
+		t.Fatal(e)
+	}
+	empty, e := c.Refresh(ctx, key, "empty", nil, allow)
+	if e != nil {
+		t.Fatal(e)
+	}
+	t.Logf("after 26 paths removed, removed=%d", empty.Stats.Removed)
+}

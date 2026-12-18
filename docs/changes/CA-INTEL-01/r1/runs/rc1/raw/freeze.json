@@ -1,0 +1,22 @@
+{
+  "answers": "6199ded3424ad5bc75108dc8bcf88e32cd988f06c153952d0b9c37397af9c237",
+  "before": {
+    "blockers": {},
+    "build": "f5519a75a3eca3d8a826db04a4e26982b7d49cf4ebd02dbfceb047ce98b2ff93",
+    "driver": "8b31aa3d7fa026f9f57ebd4fe2458c21bec67e38f4da81b699a01d95d25261f8",
+    "tasks": "24a1a147f75b7575c02c72b30228881c947f45900f8a1d9dc0c6577b0ed62cfb"
+  },
+  "grading": "b10dd4c9c7639058b751572a478b5045493541363ea1e4a96f9683e5faa088f1",
+  "rc1": {
+    "blockers": {
+      "exit": 13,
+      "predicate": 7,
+      "receiver": 10,
+      "runtime": 4,
+      "scope": 32
+    },
+    "build": "f03d043edf7bfb0cb918aa40d9dbae8abf8c4640af7dae208025b1f4fe9c0b71",
+    "driver": "8b31aa3d7fa026f9f57ebd4fe2458c21bec67e38f4da81b699a01d95d25261f8",
+    "tasks": "24a1a147f75b7575c02c72b30228881c947f45900f8a1d9dc0c6577b0ed62cfb"
+  }
+}

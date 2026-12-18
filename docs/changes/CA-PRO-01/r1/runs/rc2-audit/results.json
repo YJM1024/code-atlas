@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "run": "rc2-audit",
+  "candidate_sha256": "6910606f3708da07e4ae76d30fbe060c234c6521aef868bcb6a12231c3cd31b5",
+  "runner": "leader",
+  "results": [
+    {
+      "id": "LAN-P",
+      "status": "blocked",
+      "observed": "已通过 Mac 端局域网 HTTPS、证书和登录测试，缺独立 Windows Edge 实机证据。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "LAN-N",
+      "status": "pass",
+      "observed": "TestLANIsolation 和 TestHTTPEntry 覆盖跨来源、主机名、网段、明文与访问凭据。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "KIT-P",
+      "status": "pass",
+      "observed": "项目模板、宪法及 001-universal-atlas 的 spec、plan、tasks 已接入，前置检查通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "KIT-N",
+      "status": "pass",
+      "observed": "固定功能目录，逐条比对宪法与现有领域规则，通用 SDD 自测通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "PROBES-P",
+      "status": "pass",
+      "observed": "8 系统各 5 题、21 仓，131 处公开参考定位。另有 2 系统 6 仓独立保管。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "PROBES-N",
+      "status": "pass",
+      "observed": "每题新建工作区，仅发送公开问句、初始入口、提示和预算。参考答案仅用于导出后复核。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "GENERIC-P",
+      "status": "pass",
+      "observed": "零产品改动接入公开系统及保管人独立系统，检查已知业务专用标记无命中。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "GENERIC-N",
+      "status": "pass",
+      "observed": "check_general.py 含反例自检。TestLanguagePaths 和 TestLiteralAndCommentIsolation 覆盖运算符变异、注释干扰。静态查找不证明绝对无泄漏。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "HOSTS-P",
+      "status": "pass",
+      "observed": "四类托管分别实际下载一个固定提交，21 仓清单校验通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "HOSTS-N",
+      "status": "pass",
+      "observed": "TestHostIsolation、TestSearchRevocation、TestPartialAcquisitionAcrossRestart 通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "AGENT-P",
+      "status": "fail",
+      "observed": "真实本地模型已运行。受控工具契约有多轮测试，真实语义与充分举证未达到要求。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "AGENT-N",
+      "status": "pass",
+      "observed": "TestModelReview、TestModelRevocation、TestBoundedModelTransport 拒绝越界工具、伪造来源与无效响应。语义单独记入 FACT。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "LANG-P",
+      "status": "pass",
+      "observed": "TestLanguagePaths 的八种语言合成用例通过，覆盖入口、条件与调用，未据此推定完整编译语义。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "LANG-N",
+      "status": "pass",
+      "observed": "TestLiteralAndCommentIsolation 和八语言运算符变异通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "DISPATCH-P",
+      "status": "pass",
+      "observed": "双向公开入口、三仓合成返回与协议定位通过。40 题有 10 题协议候选，29 题仅符号补查，1 题单仓。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "DISPATCH-N",
+      "status": "pass",
+      "observed": "TestWeakSymbolIsNotCall、TestClippedPathsStayUnknown 通过，未把共享符号认定为已部署调用。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "FACT-P",
+      "status": "fail",
+      "observed": "多结论、选区和来源区间可校验。40 题首轮静态材料只有 3 题可人工复核全部必要项，摘要独立完整回答 0 题。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "FACT-N",
+      "status": "blocked",
+      "observed": "结构拒绝反例均通过。24 次模型答案全部降级，没有业务断言，不能证明语义错位已消除。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "CLIENT-P",
+      "status": "pass",
+      "observed": "桌面 1440×960、窄屏 390×844 完成四入口、嵌套需求、版本树、选区与评论。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "CLIENT-N",
+      "status": "pass",
+      "observed": "浏览器撤权与恢复、旧版回看及选区反例通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "ENTRY-P",
+      "status": "pass",
+      "observed": "同一候选二进制 CLI 正式生产与 HTTP 状态、导出逐项一致，网页另做跨入口读取。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "ENTRY-N",
+      "status": "pass",
+      "observed": "普通身份拒绝、幂等、撤权导出及 TestModelApprovalReview 的缺项、重复、跨版本均拒绝。未代替用户核准业务事实。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "HISTORY-P",
+      "status": "pass",
+      "observed": "TestDoubleRollback、TestPublishReplayAndComments 通过，保留单线旧节点及原选区。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "HISTORY-N",
+      "status": "pass",
+      "observed": "TestPermissionAndPreview、TestMovingRefRequiresNewAnalysis 和临时 CLI 试点保留边界通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "MONITOR-P",
+      "status": "pass",
+      "observed": "实际外部配置变动、无变化结束、检查先行、基线保留和问题级复用通过。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "MONITOR-N",
+      "status": "pass",
+      "observed": "部分获取、中断、重试与输入变化反例通过。代码或环境变化时保守全查。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "OPS-P",
+      "status": "pass",
+      "observed": "TestIsolatedRecovery、TestRestart、TestSyntheticConcurrentScale、慢下游取消及实测分布见日志。成本未被服务提供。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "OPS-N",
+      "status": "pass",
+      "observed": "错误摘要、已有目标及不兼容格式被拒绝。失败、无权和未知分别记录。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "BLIND-P",
+      "status": "fail",
+      "observed": "8 题 24 次，独立报告未达验收阈值。本轮为同题回归，不能充当新盲测。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    },
+    {
+      "id": "BLIND-N",
+      "status": "pass",
+      "observed": "留出题与评分独立保管，未答和未举证均保留在必要事实分母，关键失败阻断交付。",
+      "log": "raw/checks.txt",
+      "sha256": "0dcadc04689db0f5623e5099d7e3541aff628652646de687d2775261b9508fe9"
+    }
+  ]
+}

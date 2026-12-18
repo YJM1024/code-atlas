@@ -1,0 +1,138 @@
+package analysis
+
+import (
+	"codeatlas/internal/resource"
+	"codeatlas/internal/sdk"
+	"context"
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func TestDIndependentExecution(t *testing.T) {
+	bodies := map[string]string{
+		"desk":  "fetch('/issueMarker')\nfetch('/moveBeacon')",
+		"alpha": "router.get('/issueMarker', present)\nfetch('/moveBeacon')",
+		"beta":  "router.get('/moveBeacon', send)\nfetch('/issueMarker')",
+	}
+	indexes := map[string]*index{}
+	var repos []resource.Repo
+	for _, name := range []string{"desk", "alpha", "beta"} {
+		idx := fixture(name, "unit.ts", bodies[name])
+		idx.repo.Dir = t.TempDir()
+		cleanup, err := resource.DIndependentWorkspace(idx.repo, "unit.ts", bodies[name])
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(cleanup)
+		idx.original = map[string]string{"unit.ts": bodies[name]}
+		indexes[name] = idx
+		repos = append(repos, idx.repo)
+	}
+	for _, tc := range []struct {
+		name      string
+		fail      error
+		maxTasks  int
+		wantCalls int
+		success   bool
+	}{
+		{"cycle", nil, 4, 3, true},
+		{"unavailable", resource.ErrUnavailable, 4, 3, true},
+		{"unavailableLast", resource.ErrUnavailable, 4, 3, false},
+		{"denied", resource.ErrDenied, 4, 2, false},
+		{"quota", sdk.ErrBudget, 4, 2, false},
+		{"resourceLimit", resource.ErrLimit, 4, 2, false},
+		{"provider", sdk.ErrProvider, 4, 2, false},
+		{"invalid", sdk.ErrInvalid, 4, 2, false},
+		{"timeout", context.DeadlineExceeded, 4, 2, false},
+		{"toolCap", resource.ErrUnavailable, 4, 2, false},
+		{"costCap", resource.ErrUnavailable, 4, 2, false},
+		{"totalCap", resource.ErrUnavailable, 4, 2, false},
+		{"decreasingCost", resource.ErrUnavailable, 4, 2, false},
+		{"taskCap", nil, 2, 2, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			opt := &SDKOptions{MaxCost: .8, MaxTaskCost: .25, MaxTools: 4}
+			if tc.name == "totalCap" {
+				opt.MaxCost = .26
+			}
+			if tc.name == "decreasingCost" {
+				opt.MaxCost = .25
+			}
+			req := Request{SDK: opt, Entry: "desk", Question: "issueMarker moveBeacon", MaxDepth: 4, MaxTasks: tc.maxTasks, Repos: repos}
+			var calls []string
+			opt.Analyzer = sdkFunc(func(ctx context.Context, repo resource.Repo, task sdk.Task, emit func(sdk.Event)) (sdk.Report, error) {
+				calls = append(calls, fmt.Sprintf("%s(%.2f)", repo.ID, task.MaxCost))
+				victim := "alpha"
+				if tc.name == "unavailableLast" {
+					victim = "beta"
+				}
+				if repo.ID == victim && tc.fail != nil {
+					detail := sdk.Report{Calls: 2}
+					switch tc.name {
+					case "toolCap":
+						detail.Calls = 5
+					case "costCap":
+						over := .30
+						detail.Cost = &over
+					case "decreasingCost":
+						used := .24
+						low := .01
+						emit(sdk.Event{Cost: &used, Calls: 2})
+						detail.Cost = &low
+					}
+					return detail, tc.fail
+				}
+				cost := .01
+				lines := strings.Split(bodies[repo.ID], "\n")
+				return sdk.Report{Cost: &cost, Calls: 1, Tokens: 10, Sources: map[string]sdk.Receipt{"read": {File: "unit.ts", Start: 1, End: 2, Hash: readDigest("read", "unit.ts", 1, lines)}}, Findings: []sdk.Finding{{Text: "核对路由", Refs: []string{"read"}}}}, nil
+			})
+			out := Result{Insight: &Insight{}}
+			err := analyzeSDK(context.Background(), req, indexes, &out)
+			var stages []string
+			for _, p := range out.TaskReports {
+				stages = append(stages, p.Repo+"-"+p.Stage+"-"+p.Code)
+			}
+			t.Logf("calls=%v stages=%v err=%v gaps=%v", calls, stages, err, out.Unknowns)
+			if len(calls) != tc.wantCalls || (err == nil) != tc.success {
+				t.Errorf("wanted %d calls success=%t", tc.wantCalls, tc.success)
+			}
+		})
+	}
+}
+
+func TestDIndependentNoWeakRoom(t *testing.T) {
+	bodies := map[string]string{"lamp": "const createdAt = 0", "shelf": "const created_at = null"}
+	indexes := map[string]*index{}
+	var repos []resource.Repo
+	for _, name := range []string{"lamp", "shelf"} {
+		idx := fixture(name, "unit.ts", bodies[name])
+		idx.repo.Dir = t.TempDir()
+		cleanup, err := resource.DIndependentWorkspace(idx.repo, "unit.ts", bodies[name])
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(cleanup)
+		idx.original = map[string]string{"unit.ts": bodies[name]}
+		indexes[name] = idx
+		repos = append(repos, idx.repo)
+	}
+	opt := &SDKOptions{MaxCost: .8, MaxTaskCost: .25, MaxTools: 4}
+	req := Request{SDK: opt, Entry: "lamp", Question: "核对 orderWarehouse", MaxDepth: 4, MaxTasks: 1, Repos: repos}
+	var calls []string
+	opt.Analyzer = sdkFunc(func(ctx context.Context, repo resource.Repo, task sdk.Task, emit func(sdk.Event)) (sdk.Report, error) {
+		calls = append(calls, repo.ID)
+		cost := .01
+		return sdk.Report{Cost: &cost, Calls: 1, Tokens: 10, Sources: map[string]sdk.Receipt{"read": {File: "unit.ts", Start: 1, End: 1, Hash: readDigest("read", "unit.ts", 1, []string{bodies[repo.ID]})}}, Findings: []sdk.Finding{{Text: "核对本地变量", Refs: []string{"read"}}}}, nil
+	})
+	out := Result{Insight: &Insight{}}
+	err := analyzeSDK(context.Background(), req, indexes, &out)
+	var stages []string
+	for _, p := range out.TaskReports {
+		stages = append(stages, p.Repo+"-"+p.Stage+"-"+p.Code)
+	}
+	t.Logf("calls=%v stages=%v err=%v gaps=%v", calls, stages, err, out.Unknowns)
+	if err != nil || len(calls) != 1 {
+		t.Error("an unrelated identifier exhausted an entry-only investigation")
+	}
+}

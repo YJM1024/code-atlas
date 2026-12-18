@@ -1,0 +1,53 @@
+
+> coding-atlas-web@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ 旧结果或空报告保留未知，不能推出没有调用或核查通过 (1.917292ms)
+✔ 增量以快照文件为分母，移除另计，降级不重复计文件，输入不被重排 (0.466917ms)
+✔ 证据必须存在于当前结论，不用相同位置或同名目标补齐 (0.241958ms)
+✔ 方向与关系状态区分，缺位置不补行号，未知类型绝不按已解析呈现 (0.227084ms)
+✔ 分窗和版本维持独立分母，保留全部并列最低系统 (65.704666ms)
+✔ 筛选可从阻断、系统及缺口追到题号 (1.824791ms)
+✔ 无法确认口径或重复的行会被拒绝 (2.396917ms)
+✔ 离线文件自包含，剔除附加字段，转义 JSON 并对脚本和样式做完整性约束 (3020.024083ms)
+✔ 分享链接保留版本、路径与中文选区，损坏编码安全回退 (1.736333ms)
+✔ 共享状态兼容空数组，增量事件续读去重，旧响应不覆盖当前数据 (0.365708ms)
+✔ 金额选区合并行列与单元格，排序不改变匹配 (0.486ms)
+✔ 实体按场景、类型、ID、版本去重，双向引用必须匹配版本 (1.292666ms)
+✔ 版本比较区分单元格改动和引用升级 (0.781125ms)
+✔ 源码定位仅对受支持的固定 GitHub 提交生成链接 (0.804166ms)
+✔ 新建场景不依赖样本，配置前提可往返，重复或缺值拒绝 (0.5645ms)
+✔ 多根需求递归浏览，追加问题按结论匹配依据和来源 (1.145375ms)
+✔ 多平台固定提交链接及路径限制 (0.547ms)
+✔ 已发现、执行中、核验中、完成、受阻分开计数，缺失用量不能当作零 (45.497166ms)
+✔ 运行快照优先，复用结论的旧任务不会重复计费 (0.559458ms)
+✔ 撤销任何声明仓或已发现仓权限后隐藏任务记录 (0.407333ms)
+✔ 仅允许对运行中、已暂停、失败状态发出匹配的恢复动作 (0.186792ms)
+✔ 静态结论保持原有审批流程 (1.169084ms)
+✔ 按结论解析依据，定位摘要与单元格，默认禁用审批 (0.957417ms)
+✔ 清单缺失、截断、ID 重复、证据缺失、跨结论错引均阻止审批 (0.30375ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3388.927417
+
+> coding-atlas-web@1.0.0 build
+> npm run typecheck && vite build --outDir node_modules/.atlas-loop-01
+
+
+> coding-atlas-web@1.0.0 typecheck
+> tsc --noEmit
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1755 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.atlas-loop-01/index.html                   0.41 kB │ gzip:  0.30 kB
+node_modules/.atlas-loop-01/assets/index-CdAvmfNw.css   18.13 kB │ gzip:  5.32 kB
+node_modules/.atlas-loop-01/assets/index-BYvqs03V.js   307.49 kB │ gzip: 97.49 kB
+✓ built in 2.72s

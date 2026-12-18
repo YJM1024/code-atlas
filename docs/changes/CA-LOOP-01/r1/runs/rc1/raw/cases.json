@@ -1,0 +1,1322 @@
+{
+  "P01": {
+    "family": "S04",
+    "reader": "A",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 24,
+    "size": 33932,
+    "reads": 19,
+    "claims": 6,
+    "refs": 30,
+    "answer": "acde5ecb9c72936a3e635dfc75a87d77d41be4dfba40c893685d81d079da2999",
+    "log": "0cfd0ba37ef35f585f59238b5337d0768c6539995a0cbe446c11961bd8e8d00a",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P02": {
+    "family": "S04",
+    "reader": "A",
+    "required": 5,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 12,
+    "size": 19452,
+    "reads": 9,
+    "claims": 5,
+    "refs": 24,
+    "answer": "7cf78e4d0cc6e45c4f1477baa800fd5bbdb29e7d7eba54f1215c27a0b35963b8",
+    "log": "a773f091bbb6e2132b86f7bca0286108962b31e43f0541e2a08e6530dff8caa4",
+    "grades": "EEEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P03": {
+    "family": "S04",
+    "reader": "A",
+    "required": 2,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 12,
+    "size": 11791,
+    "reads": 9,
+    "claims": 4,
+    "refs": 16,
+    "answer": "0a3bfa5212090a2c32c6f733734aa7350f67c0faa5ec7047c12dd10493a62fc0",
+    "log": "0f9dda196aacdda6751cf1abf84139e44b37b8da19a6c8293120438ce2230dca",
+    "grades": "EE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P04": {
+    "family": "S04",
+    "reader": "A",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 13,
+    "size": 11348,
+    "reads": 11,
+    "claims": 5,
+    "refs": 23,
+    "answer": "7be34cdacb99ba13cc1a5f19b060e8c9302b5a738ab6e3e2d306cf730dc616b6",
+    "log": "59a6bb5f4b71762c0727fa336463d4dd5be7c561cc7dcb883dc9a1b19683cbb6",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P05": {
+    "family": "S04",
+    "reader": "A",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 25,
+    "size": 24016,
+    "reads": 23,
+    "claims": 6,
+    "refs": 33,
+    "answer": "10537548ca9ebe091eb8faab671bdf6300532718038099162f7db4eb1681ae50",
+    "log": "0bcf13a6b87acbaf007ae947dadaa13340579f83f369398309eb56b9351e5459",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P06": {
+    "family": "S08",
+    "reader": "A",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 25,
+    "size": 34951,
+    "reads": 15,
+    "claims": 6,
+    "refs": 26,
+    "answer": "d30b009776c96383016853da89cee933707a48ad5a68848ad3dac7c4d6ce4fbf",
+    "log": "a452d138d4bdf5aa90b737e9f5310b3c5eb8a9255dd4dec80decbe7fe9799dd5",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P07": {
+    "family": "S08",
+    "reader": "A",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 24,
+    "size": 29005,
+    "reads": 15,
+    "claims": 6,
+    "refs": 28,
+    "answer": "c15d7ddab803c6fa9cf04ddae185fcb8cbcdc0c8ad39e9ce85896116283a390e",
+    "log": "2403a3f99b181fa6289f6ee70be3568207426fa48e9ae8e10ef5ea2427544445",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P08": {
+    "family": "S08",
+    "reader": "A",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEP",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEP",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 21,
+    "size": 28869,
+    "reads": 15,
+    "claims": 7,
+    "refs": 26,
+    "answer": "70224adacdf0d00d469904e1927df2088d77ad511165e6b3b8d091c78a9f4526",
+    "log": "22d6b86dd81767af0ef4dd9d7ee0f290bd390c9be6c74d0f5e03b3515af51144",
+    "grades": "EEP",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "fail",
+    "agreement": true
+  },
+  "P09": {
+    "family": "S08",
+    "reader": "A",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 26,
+    "size": 37621,
+    "reads": 17,
+    "claims": 7,
+    "refs": 36,
+    "answer": "52430508f7b5f9127cf5cca3908ca9f5dd828e2e9df834d45f3977c3d161fa39",
+    "log": "df41d52644e97c2682a3819abc3c799c0f24acf48ce522df05fa6515c06ce8ed",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P10": {
+    "family": "S08",
+    "reader": "A",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "a98b6a09bce4585d21fcacadee5c932971b69f1db2683a9bd2f6e2a1293423ce"
+      },
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "5f92b671feab90b90da1f2fa26c0adec1379d8bef84544e37cdb9e7c1a89f1b9"
+      }
+    ],
+    "calls": 32,
+    "size": 40120,
+    "reads": 25,
+    "claims": 7,
+    "refs": 34,
+    "answer": "58481bb56eb02cefd6eca34416dc722b14d4139198a8992ec0ed4c17a8788229",
+    "log": "6897e3fa5d55a59d63d6cf17dcd29adabdf9220e6318d7438284d65e4529d0d0",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P11": {
+    "family": "S06",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 16,
+    "size": 30653,
+    "reads": 13,
+    "claims": 8,
+    "refs": 28,
+    "answer": "dcf18d4dc28c5ff70144ad881b4ff8684f0240c92c4d34bfdbd141cba7154d6a",
+    "log": "be4138cbe97b3d7204754903fb64644d75fe7788e17db5acf8a3d1c4b730763d",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P12": {
+    "family": "S06",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 27,
+    "size": 37223,
+    "reads": 18,
+    "claims": 8,
+    "refs": 32,
+    "answer": "6955029b00f426e746ed4a1ccfd4ebba16eaef05ba8c83ac5e8d37db4b6c927a",
+    "log": "89ff2478c6f1d59f2020f47d003c7316079ef9bf9ea157a7c887066111b8e1b5",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P13": {
+    "family": "S06",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 25,
+    "size": 22194,
+    "reads": 19,
+    "claims": 7,
+    "refs": 27,
+    "answer": "b76a00d03ed3af571856f5e9fac5bd74a55b6e44002da5cf43da42a156e13e6b",
+    "log": "198bd5e15fd5800d270fde338bf03608968c9d174b1dde5bd6576d4c28f4c4df",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P14": {
+    "family": "S06",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 25,
+    "size": 21739,
+    "reads": 21,
+    "claims": 8,
+    "refs": 34,
+    "answer": "e705b06685c60bcc48fe1cf35a9aa62e271b800e1887f622ca9c0c5de01faee0",
+    "log": "5334c525d4e21ab4e111c12d2ff447000d7cf087e038069b4dbe62c090255f66",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P15": {
+    "family": "S06",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 21,
+    "size": 25794,
+    "reads": 16,
+    "claims": 8,
+    "refs": 34,
+    "answer": "76ac02f06505804447eab31ddc50c9038668813f59ae48346fbde41cab6b5261",
+    "log": "66db43d6c7f0af8eb409b38075e6b7a1bb35222c7275878cb5930ce8e1a515ed",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P16": {
+    "family": "S01",
+    "reader": "B",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 19,
+    "size": 22871,
+    "reads": 12,
+    "claims": 7,
+    "refs": 26,
+    "answer": "35efc440addabb4e366b6bfbcd81642652f994d56c0b9daeec82d5d38c866b51",
+    "log": "98921130887fe6305b7944c02889cde2e72bb4b78e2eb69cf0361a28c4f0e5e8",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P17": {
+    "family": "S01",
+    "reader": "B",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 16,
+    "size": 11055,
+    "reads": 14,
+    "claims": 6,
+    "refs": 20,
+    "answer": "40bad0e40dc2642c952ecc4a4ea694fce74e83c4f3bd03297e109e1af5ca6e31",
+    "log": "9b4962afefdc5bfbc0f3cea8cdaaba51ac772de36e54d8460c6d9db9082e5e9c",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P18": {
+    "family": "S01",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 22,
+    "size": 14111,
+    "reads": 18,
+    "claims": 7,
+    "refs": 30,
+    "answer": "96827ebb428c572e484e181954c726e18ddd0de9e6604f209aa3ba0fd376ec82",
+    "log": "5d58b616cd5685d8adf95423d05a26db38dc98ea8d7b7d407515971801d971b6",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P19": {
+    "family": "S01",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 24,
+    "size": 21207,
+    "reads": 17,
+    "claims": 8,
+    "refs": 29,
+    "answer": "66b6a78e2175da96adbc993c86b3ac2d8dd29201cb2015ed4b9bcbe253a43102",
+    "log": "b761278ec8cac0359a8766742bdeb4c76fa807c422e0625040ed9a318e7948bd",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P20": {
+    "family": "S01",
+    "reader": "B",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "7af891503b746837f40eac39fb7173a4957469788e292d4b76507e013c5655fb"
+      },
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "55f38f6f205cef3a7c962f4e91dfd53183cb38dfef0e61838f7694da700fad9f"
+      }
+    ],
+    "calls": 17,
+    "size": 10624,
+    "reads": 16,
+    "claims": 8,
+    "refs": 30,
+    "answer": "4ba6f989df610553a23e9b7916ac872b132c3890007947a9b78b52f0321f5f2d",
+    "log": "4e796bf9538793d43d75958cd6247caa577ea459198031c2475d4175248630a8",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P21": {
+    "family": "S05",
+    "reader": "C",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 16,
+    "size": 31605,
+    "reads": 10,
+    "claims": 4,
+    "refs": 17,
+    "answer": "1eaed5b161a5fb0838e5203d7e2989b1f295f33baae42a2d2974be651f7b8b49",
+    "log": "020e90309970fd26c72f3c035900d47268b98d0c3b8e970164a00662568e1b03",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P22": {
+    "family": "S05",
+    "reader": "C",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 13,
+    "size": 29884,
+    "reads": 10,
+    "claims": 5,
+    "refs": 18,
+    "answer": "7a3eb49ab32b345ef6303ff5b00c41b24b293a902f8efb2695259811d01647f3",
+    "log": "d23caa381fc9a59e6047a3ade1ed44b1740310291ed387cd694bcea6f86c6660",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P23": {
+    "family": "S05",
+    "reader": "C",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 24,
+    "size": 44340,
+    "reads": 19,
+    "claims": 5,
+    "refs": 33,
+    "answer": "3636968abfc53b06a2084c34725b607930921e386bd7362dbaeb9ca3edd02326",
+    "log": "3052ecfe9dc8f3da65da13a12a15dcfb2cf6aab01beb312ae9961f8fda381e00",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P24": {
+    "family": "S05",
+    "reader": "C",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 18,
+    "size": 29482,
+    "reads": 13,
+    "claims": 4,
+    "refs": 20,
+    "answer": "dc83f30b7087429d9bebe662da6baab37238cd08caee0140339e8aa0173b31f0",
+    "log": "dadbff9d251af7da61d45e214ce7aabccc618aa418c443b1e5246f10abf6db3f",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P25": {
+    "family": "S05",
+    "reader": "C",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 21,
+    "size": 45005,
+    "reads": 18,
+    "claims": 6,
+    "refs": 35,
+    "answer": "65c95e95f0e1ee58eade52eacdfdea6361c5c950344d1d6bd03d0029efe8858d",
+    "log": "baf9841f24900f4f6f189b6ac1728c094549a5e11a5553a4d955ef01a4cd46c9",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P26": {
+    "family": "S03",
+    "reader": "C",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 20,
+    "size": 23001,
+    "reads": 13,
+    "claims": 5,
+    "refs": 20,
+    "answer": "a5e2fd97629fe46f84124a322edd05215fd393469f014705d433d9a244521596",
+    "log": "d4eba151deccb8e969e8ec001c8e66325852f19109a8ee412aaa2d0dc3111a69",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P27": {
+    "family": "S03",
+    "reader": "C",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 14,
+    "size": 14557,
+    "reads": 11,
+    "claims": 4,
+    "refs": 16,
+    "answer": "89303c19df5ce85a36045adce804ee6b593dd949e2e84294e062fdb28ccc6930",
+    "log": "d5547c546a6bb8b3285db4c17e7c6a92b144994debc2055234480433ea81071f",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P28": {
+    "family": "S03",
+    "reader": "C",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 18,
+    "size": 28173,
+    "reads": 12,
+    "claims": 5,
+    "refs": 24,
+    "answer": "814d5f02b9559b9ba3db530ae11477c2a5038e547889f046ecf12eaa98d7f37f",
+    "log": "e9d14beb369b3dabe1faa88ef6faf1fae7b6a20bfb7432a1775d6abb1de2cf12",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P29": {
+    "family": "S03",
+    "reader": "C",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 22,
+    "size": 28217,
+    "reads": 14,
+    "claims": 5,
+    "refs": 25,
+    "answer": "7f83f405c4bbd7d4b39ac8f65dba364b5dc38adbffde11100c305a24ff02f959",
+    "log": "856d1a67e15e9ba0201309d649e43283e8d6fe7c15cabd40e1fcb2a220a73547",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P30": {
+    "family": "S03",
+    "reader": "C",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "A",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "2052c823f94ef1553f2e2ecc86d8cfe051b9b9939b2f5e2777b9421d2efbb219"
+      },
+      {
+        "actor": "D",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "b9c59a23518d3e31230b1a39601baaaa6a6d89bcce52fda573edb92af1f174ad"
+      }
+    ],
+    "calls": 19,
+    "size": 23892,
+    "reads": 12,
+    "claims": 6,
+    "refs": 22,
+    "answer": "ae38ea3fca17f09f8ea1878788d3b130a8da59b3e82efcbc616b782f2261073d",
+    "log": "e65374f46cdb601b1267442189673a2145f14c11df26f7411819ef951bf3f795",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P31": {
+    "family": "S07",
+    "reader": "D",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 15,
+    "size": 13451,
+    "reads": 8,
+    "claims": 4,
+    "refs": 10,
+    "answer": "62c7a93b1ca603cb71b47b0a3ec84f10ee41d680f06bc6287c443e2429409368",
+    "log": "2d5fd32968d9e0143721f7a465d6c49f9e51865c71187cce20f86c7a4d63a1af",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P32": {
+    "family": "S07",
+    "reader": "D",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 11,
+    "size": 8318,
+    "reads": 6,
+    "claims": 4,
+    "refs": 8,
+    "answer": "b3225a7ce002bca9deda139bff866477d5e354f69bc27e14f8fbb1583e3e7ba4",
+    "log": "ba6c86b45ba586a3962c8bbfc25b4fd0928396ee0bcc001ecda256c6335bf927",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P33": {
+    "family": "S07",
+    "reader": "D",
+    "required": 2,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 13,
+    "size": 29632,
+    "reads": 9,
+    "claims": 7,
+    "refs": 20,
+    "answer": "72a4ba8ded7f3fd8f8d68b3b970a67e99b150624497656bd62f1613a160510eb",
+    "log": "05d02405c344d916f9034dac940d4b08f5fd568993d2f04527fd04efd2ad4ede",
+    "grades": "EE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P34": {
+    "family": "S07",
+    "reader": "D",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 14,
+    "size": 25478,
+    "reads": 10,
+    "claims": 5,
+    "refs": 17,
+    "answer": "b2165861403af84a51c5b38251a81b6be630ad29dbe7f663bd1ab06c5c770228",
+    "log": "19da551796bfd52d8841fcc743e96fa74e86f6c236d96bd9afb6199f140006b0",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P35": {
+    "family": "S07",
+    "reader": "D",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 15,
+    "size": 21372,
+    "reads": 10,
+    "claims": 6,
+    "refs": 18,
+    "answer": "95775308e7c1861a32faf96529610da4700fb09e2b803c4ce83561664e82d185",
+    "log": "935d7d58a775b91feb71d5dfa1beec1d0533379bf867cd0840dffa389e6f0625",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P36": {
+    "family": "S02",
+    "reader": "D",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 28,
+    "size": 29502,
+    "reads": 21,
+    "claims": 7,
+    "refs": 26,
+    "answer": "2c825477965524fecaf721c563294692dde897bbf2bfc357ced18aa3dffbe1c0",
+    "log": "e78036e581457d38b40a96e765d3226bef6be8ede9a190e51704078829abe85d",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P37": {
+    "family": "S02",
+    "reader": "D",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 26,
+    "size": 31268,
+    "reads": 20,
+    "claims": 6,
+    "refs": 25,
+    "answer": "32d7c29cc4a402fef088f66a584461ece33d6464d1f0e46beaaf2b5adf58cc43",
+    "log": "6b6b7c0d81c7ee10d086ad47ab19d3b7ba29c2436e9c4eba85109b791aceb401",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P38": {
+    "family": "S02",
+    "reader": "D",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 14,
+    "size": 21656,
+    "reads": 11,
+    "claims": 5,
+    "refs": 24,
+    "answer": "9b5dd1b89a71e785a7f2a84aca2ea617205aab2c55b8bec2d8db84b1c7e988d0",
+    "log": "a52c9a0cb1ea196f445beadfe967e1d74b512dec3800edcff050fc1b9ca9b6da",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P39": {
+    "family": "S02",
+    "reader": "D",
+    "required": 3,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 17,
+    "size": 21288,
+    "reads": 12,
+    "claims": 6,
+    "refs": 22,
+    "answer": "3884f2321704e06b3315591790cc023aca54fee3e2bb99499cd957450c463ef3",
+    "log": "c8d01f34a5a46ae4ad8c31d95cdcccc345053b6a984e6b92974197a7869e2517",
+    "grades": "EEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  },
+  "P40": {
+    "family": "S02",
+    "reader": "D",
+    "required": 4,
+    "reviews": [
+      {
+        "actor": "B",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "79b88ae97721be63f17204d4f34e3c258281005c5514be8bc3e32f2ffb56951d"
+      },
+      {
+        "actor": "C",
+        "grades": "EEEE",
+        "relation": "proved",
+        "extra": 0,
+        "hash": "3edd6561e112e6f4054e31c686f786f70b70d2a9e894f71b2bc838b65aa52d83"
+      }
+    ],
+    "calls": 28,
+    "size": 28062,
+    "reads": 22,
+    "claims": 6,
+    "refs": 30,
+    "answer": "adbd4afbda2640be178ca6854fa6926ff8ed0a144dac7a52651ce3d65ceda0fe",
+    "log": "4f8d71c8ce5770a83b1541d5d6cf4f9e57732b4123c8012b2b7fa918106550cf",
+    "grades": "EEEE",
+    "extra": 0,
+    "relation": "proved",
+    "decision": "pass",
+    "agreement": true
+  }
+}

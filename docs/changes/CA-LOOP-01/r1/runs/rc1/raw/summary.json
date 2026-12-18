@@ -1,0 +1,634 @@
+{
+  "version": "2.0",
+  "study": {
+    "grades": {
+      "E": 130,
+      "P": 1
+    },
+    "necessary": 131,
+    "full": 39,
+    "extra": 0,
+    "agreements": 40,
+    "relations": 40,
+    "reads": 583,
+    "calls": 792,
+    "claims": 239,
+    "size": 1016759,
+    "refs": 996
+  },
+  "windows": {
+    "exact": {
+      "modes": {
+        "before": {
+          "started": 33,
+          "completed": 33,
+          "candidate": 38,
+          "joint": 33,
+          "jobs": 78,
+          "extra": 5,
+          "missing": 2,
+          "checkouts": null,
+          "blocked": 0,
+          "medianHostSeconds": 2.448,
+          "avgHostSeconds": 2.874
+        },
+        "index": {
+          "started": 33,
+          "completed": 33,
+          "candidate": 38,
+          "joint": 33,
+          "jobs": 78,
+          "extra": 5,
+          "missing": 2,
+          "checkouts": 105,
+          "blocked": 0,
+          "medianHostSeconds": 3.336,
+          "avgHostSeconds": 4.216
+        },
+        "scheduler": {
+          "started": 40,
+          "completed": 40,
+          "candidate": 40,
+          "joint": 40,
+          "jobs": 91,
+          "extra": 11,
+          "missing": 5,
+          "checkouts": null,
+          "blocked": 0,
+          "medianHostSeconds": 9.381,
+          "avgHostSeconds": 12.903
+        },
+        "after": {
+          "started": 40,
+          "completed": 40,
+          "candidate": 40,
+          "joint": 40,
+          "jobs": 91,
+          "extra": 11,
+          "missing": 5,
+          "checkouts": 105,
+          "blocked": 0,
+          "medianHostSeconds": 9.582,
+          "avgHostSeconds": 12.89
+        }
+      },
+      "pairs": {
+        "started": {
+          "gained": [
+            "P07",
+            "P12",
+            "P13",
+            "P16",
+            "P18",
+            "P37",
+            "P38"
+          ],
+          "lost": [],
+          "priorWins": 33,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              4,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              3,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              3,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 17.5,
+          "cluster95PP": [
+            5.0,
+            30.0
+          ]
+        },
+        "completed": {
+          "gained": [
+            "P07",
+            "P12",
+            "P13",
+            "P16",
+            "P18",
+            "P37",
+            "P38"
+          ],
+          "lost": [],
+          "priorWins": 33,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              4,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              3,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              3,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 17.5,
+          "cluster95PP": [
+            5.0,
+            30.0
+          ]
+        },
+        "candidate": {
+          "gained": [
+            "P12",
+            "P13"
+          ],
+          "lost": [],
+          "priorWins": 38,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              5,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              5,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              5,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 5.0,
+          "cluster95PP": [
+            0.0,
+            15.0
+          ]
+        },
+        "joint": {
+          "gained": [
+            "P07",
+            "P12",
+            "P13",
+            "P16",
+            "P18",
+            "P37",
+            "P38"
+          ],
+          "lost": [],
+          "priorWins": 33,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              4,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              3,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              3,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 17.5,
+          "cluster95PP": [
+            5.0,
+            30.0
+          ]
+        }
+      }
+    },
+    "wide": {
+      "modes": {
+        "before": {
+          "started": 36,
+          "completed": 36,
+          "candidate": 38,
+          "joint": 36,
+          "jobs": 81,
+          "extra": 5,
+          "missing": 2,
+          "checkouts": null,
+          "blocked": 0,
+          "medianHostSeconds": 2.472,
+          "avgHostSeconds": 2.868
+        },
+        "index": {
+          "started": 36,
+          "completed": 36,
+          "candidate": 38,
+          "joint": 36,
+          "jobs": 81,
+          "extra": 5,
+          "missing": 2,
+          "checkouts": 105,
+          "blocked": 0,
+          "medianHostSeconds": 3.591,
+          "avgHostSeconds": 4.7
+        },
+        "scheduler": {
+          "started": 40,
+          "completed": 40,
+          "candidate": 40,
+          "joint": 40,
+          "jobs": 91,
+          "extra": 11,
+          "missing": 5,
+          "checkouts": null,
+          "blocked": 0,
+          "medianHostSeconds": 10.343,
+          "avgHostSeconds": 12.578
+        },
+        "after": {
+          "started": 40,
+          "completed": 40,
+          "candidate": 40,
+          "joint": 40,
+          "jobs": 91,
+          "extra": 11,
+          "missing": 5,
+          "checkouts": 105,
+          "blocked": 0,
+          "medianHostSeconds": 9.053,
+          "avgHostSeconds": 12.691
+        }
+      },
+      "pairs": {
+        "started": {
+          "gained": [
+            "P11",
+            "P14",
+            "P16",
+            "P18"
+          ],
+          "lost": [],
+          "priorWins": 36,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              5,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              3,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              5,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 10.0,
+          "cluster95PP": [
+            0.0,
+            25.0
+          ]
+        },
+        "completed": {
+          "gained": [
+            "P11",
+            "P14",
+            "P16",
+            "P18"
+          ],
+          "lost": [],
+          "priorWins": 36,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              5,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              3,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              5,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 10.0,
+          "cluster95PP": [
+            0.0,
+            25.0
+          ]
+        },
+        "candidate": {
+          "gained": [
+            "P11",
+            "P14"
+          ],
+          "lost": [],
+          "priorWins": 38,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              5,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              5,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              5,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 5.0,
+          "cluster95PP": [
+            0.0,
+            15.0
+          ]
+        },
+        "joint": {
+          "gained": [
+            "P11",
+            "P14",
+            "P16",
+            "P18"
+          ],
+          "lost": [],
+          "priorWins": 36,
+          "currentWins": 40,
+          "n": 40,
+          "systems": {
+            "S04": [
+              5,
+              5,
+              5
+            ],
+            "S08": [
+              5,
+              5,
+              5
+            ],
+            "S06": [
+              3,
+              5,
+              5
+            ],
+            "S01": [
+              3,
+              5,
+              5
+            ],
+            "S05": [
+              5,
+              5,
+              5
+            ],
+            "S03": [
+              5,
+              5,
+              5
+            ],
+            "S07": [
+              5,
+              5,
+              5
+            ],
+            "S02": [
+              5,
+              5,
+              5
+            ]
+          },
+          "deltaPP": 10.0,
+          "cluster95PP": [
+            0.0,
+            25.0
+          ]
+        }
+      }
+    }
+  },
+  "guards": {
+    "facts": "pass",
+    "wrong": "pass",
+    "right": "pass",
+    "update": "pass",
+    "exact": "pass",
+    "exact-started": "pass",
+    "exact-completed": "pass",
+    "exact-candidate": "pass",
+    "exact-joint": "pass",
+    "wide": "pass",
+    "wide-started": "pass",
+    "wide-completed": "pass",
+    "wide-candidate": "pass",
+    "wide-joint": "pass"
+  },
+  "production": {
+    "N0": "unmeasured",
+    "M06.3": "unmeasured"
+  }
+}

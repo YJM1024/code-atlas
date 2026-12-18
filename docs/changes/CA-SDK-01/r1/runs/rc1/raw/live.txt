@@ -1,0 +1,4 @@
+=== RUN   TestLiveSDKCandidate
+    live_sdk_test.go:65: stage=6 tasks=2 sources=2 evidence=6 links=3 review=19 issues=1 tokens=13991 usd=0.0386823
+--- PASS: TestLiveSDKCandidate (38.95s)
+PASS

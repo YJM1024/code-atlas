@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "package_sha256": "6e22f616741d29046b043e39238b7a693f4066c12b917eda3d6d7351a82db42c",
+  "artifact": "raw/manifest.json SHA-256 e7532703d74d5377aa9e8610fc606b4e2251f7d5264df4f2c7ce4e45ce46fd3c · CLI 64f4c1f791b626c10b3f63e05ba38cf06fc6252b2a44ebfc0cedd41dcd0a7e42 · trial 050b4d4d036c1fabd73cc8347fe1ac0606b196d36315e731e85bae176f9971eb · report 517cf5640d1f8b170dc1b0737ce18f9af094eddfdbffa1b09c14652edf1ab661",
+  "environment": "macOS darwin/arm64, Go 1.27.4, Python 3.12.16, Node.js 26.13.1, openai-agents 0.27.0, openai 3.72.0, gpt-6.2-sol medium",
+  "inputs": "M21 tasks 24a1a147f75b7575c02c72b30228881c947f45900f8a1d9dc0c6577b0ed62cfb · M27-H1 b983ab6bf25e9e87bdc18147ef4ec2f5893a8c8904dec5642e6d6a5ddf44df62 · source references in raw/manifest.json",
+  "contributors": [
+    "leader",
+    "engine_pro",
+    "ui_pro",
+    "judge_pro",
+    "repo_pro"
+  ]
+}

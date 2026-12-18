@@ -1,0 +1,156 @@
+{
+  "contracts": {
+    "drift": [],
+    "historicalMatches": 7,
+    "observations": [
+      {
+        "actual": "pass",
+        "denominator": null,
+        "metric": "M05.4",
+        "numerator": 0.04,
+        "source": "usage",
+        "status": "pass"
+      },
+      {
+        "actual": "pass",
+        "denominator": null,
+        "metric": "M05.3",
+        "numerator": 20,
+        "source": "finish",
+        "status": "pass"
+      },
+      {
+        "actual": "observe",
+        "denominator": null,
+        "metric": "M06.2",
+        "numerator": 9,
+        "source": "dispatch",
+        "status": "observe"
+      },
+      {
+        "actual": "observe",
+        "denominator": 8,
+        "metric": "M06.2",
+        "numerator": 9,
+        "source": "dispatch",
+        "status": "observe"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": null,
+        "metric": "M06.1",
+        "numerator": 36,
+        "source": "dispatch",
+        "status": "unmeasured"
+      },
+      {
+        "actual": "inapplicable",
+        "denominator": 0,
+        "metric": "M03.1",
+        "numerator": 0,
+        "source": "resolve",
+        "status": "inapplicable"
+      },
+      {
+        "actual": "unmeasured",
+        "denominator": 40,
+        "metric": "N0",
+        "numerator": 40,
+        "source": "read",
+        "status": "unmeasured"
+      }
+    ],
+    "unrelatedPrimary": "accepted",
+    "violates": [
+      "M05.4",
+      "M05.3",
+      "M06.2",
+      "M06.2"
+    ]
+  },
+  "history": {
+    "M18": {
+      "anchors": 282,
+      "completed": 120,
+      "launched": 120,
+      "required": 393
+    },
+    "M21_M27": {
+      "m21": {
+        "E": 120,
+        "full": 71,
+        "paired": 31,
+        "total": 131
+      },
+      "original": {
+        "E": 121,
+        "full": 72,
+        "paired": 32,
+        "total": 131
+      },
+      "structure": {
+        "E": 124,
+        "full": 74,
+        "paired": 34,
+        "total": 131
+      },
+      "text": {
+        "E": 121,
+        "full": 71,
+        "paired": 31,
+        "total": 131
+      }
+    },
+    "M27_completion_candidate": {
+      "00": 3,
+      "01": 1,
+      "10": 5,
+      "11": 31
+    },
+    "M36_completion_candidate": [
+      {
+        "00": 3,
+        "01": 2,
+        "10": 7,
+        "11": 28
+      },
+      {
+        "00": 2,
+        "01": 2,
+        "10": 1,
+        "11": 35
+      }
+    ],
+    "M36_gain": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P17",
+      "P20"
+    ],
+    "bothMissing": [
+      "P16",
+      "P18",
+      "P19"
+    ],
+    "candidatesWithBlocks": 28,
+    "candidatesWithoutPeer": [
+      "P30",
+      "P32"
+    ],
+    "cluster95PP": [
+      -0.79,
+      5.0
+    ],
+    "differencePP": 2.29,
+    "gainsWithBlocks": 7,
+    "gainsWithOldMissing": 6,
+    "missingPattern": {
+      "00": 31,
+      "10": 6,
+      "11": 3
+    }
+  }
+}

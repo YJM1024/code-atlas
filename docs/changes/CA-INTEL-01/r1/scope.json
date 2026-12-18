@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "change": "CA-INTEL-01",
+  "revision": "r1",
+  "author": "leader",
+  "mode": "high",
+  "baseline": "CA-SDK-01 rc1",
+  "criteria": [
+    {
+      "id": "AC-E01",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "指标层级与观察边界",
+      "reject": "不得把位置相交计成可信解答"
+    },
+    {
+      "id": "AC-E02",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "质量维度交叉映射",
+      "reject": "不得漏掉安全和费用"
+    },
+    {
+      "id": "AC-E03",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "领域指标可唯一查找",
+      "reject": "重复或无来源拒绝"
+    },
+    {
+      "id": "AC-E04",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "指标计算和缺测契约",
+      "reject": "不得将未知费用填零"
+    },
+    {
+      "id": "AC-E05",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "基线复算与任务绑定",
+      "reject": "不认识的指标拒绝"
+    },
+    {
+      "id": "AC-M28",
+      "rule": "CA-ANALYZE",
+      "domain": "D11",
+      "expect": "快照接入受控分析，冻结离线比较",
+      "reject": "跨权限、跨范围不可复用"
+    },
+    {
+      "id": "AC-M29",
+      "rule": "CA-SOURCE",
+      "domain": "D12",
+      "expect": "语法位置、作用域、符号身份可查询",
+      "reject": "同名声明和注释不可误连"
+    },
+    {
+      "id": "AC-M30",
+      "rule": "CA-ANALYZE",
+      "domain": "D11",
+      "expect": "解析调用方、接收者和类型",
+      "reject": "多候选不可强行唯一"
+    },
+    {
+      "id": "AC-M31",
+      "rule": "CA-IMPACT",
+      "domain": "D12",
+      "expect": "从出口追踪条件、实参和赋值",
+      "reject": "不得合并互斥路径"
+    },
+    {
+      "id": "AC-M32",
+      "rule": "CA-LOOKUP",
+      "domain": "D07",
+      "expect": "按跨仓契约筛选补查入口",
+      "reject": "方法、版本、方向不符不连"
+    },
+    {
+      "id": "AC-M33",
+      "rule": "CA-DISPATCH",
+      "domain": "D09",
+      "expect": "问题驱动补查，限制无关展开",
+      "reject": "保留未知和原有预算"
+    },
+    {
+      "id": "AC-M34",
+      "rule": "CA-EVIDENCE",
+      "domain": "D12",
+      "expect": "逐项检查声明、引证、冲突",
+      "reject": "错误引用、条件、结果不得自动确认"
+    },
+    {
+      "id": "AC-M35",
+      "rule": "CA-MONITOR",
+      "domain": "D09",
+      "expect": "增量维护、关系与风险可查",
+      "reject": "新增入口和撤权不能漏失效"
+    },
+    {
+      "id": "AC-M36",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "同条件回放、模拟和报告",
+      "reject": "不把缺测记成通过"
+    }
+  ]
+}

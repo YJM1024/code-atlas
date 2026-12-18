@@ -1,0 +1,524 @@
+{
+  "public": {
+    "manifest": {
+      "binary": "efd23ae0e631ab1adfce0b0da7a0eed08ea74cb6beb059648ddf6c3792e68d92",
+      "dataset": "47ea0308959c3dee36f0858c430937a487f2113427ab490fefeaabd2a72e4281",
+      "index": "129e7bae93919a1aef4401b4d9f097c4dfdd7ccb70fdb8e85cf0486b4208920b",
+      "model": null,
+      "budget": 32,
+      "repeat": 3,
+      "workers": 3
+    },
+    "scores": {
+      "total": {
+        "launched": 120,
+        "completed": 120,
+        "no_blockers": 111,
+        "multi_repo": 117,
+        "with_unknowns": 9,
+        "anchors": 282,
+        "required": 393,
+        "first_ms": {
+          "n": 40,
+          "p50": 5735,
+          "p95": 20526
+        },
+        "repeat_ms": {
+          "n": 80,
+          "p50": 4883,
+          "p95": 15850
+        },
+        "tools": {
+          "n": 120,
+          "p50": 548,
+          "p95": 4125
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 40,
+        "repeated": 40,
+        "semantic_status": "independent review required"
+      },
+      "acmeair": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 15,
+        "multi_repo": 15,
+        "with_unknowns": 0,
+        "anchors": 48,
+        "required": 51,
+        "first_ms": {
+          "n": 5,
+          "p50": 1345,
+          "p95": 4514
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 954,
+          "p95": 2294
+        },
+        "tools": {
+          "n": 15,
+          "p50": 98,
+          "p95": 98
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      },
+      "aosp": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 15,
+        "multi_repo": 15,
+        "with_unknowns": 0,
+        "anchors": 15,
+        "required": 54,
+        "first_ms": {
+          "n": 5,
+          "p50": 4811,
+          "p95": 5868
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 2930,
+          "p95": 3919
+        },
+        "tools": {
+          "n": 15,
+          "p50": 523,
+          "p95": 523
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      },
+      "gitlab": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 12,
+        "multi_repo": 12,
+        "with_unknowns": 3,
+        "anchors": 18,
+        "required": 48,
+        "first_ms": {
+          "n": 5,
+          "p50": 12938,
+          "p95": 13207
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 9774,
+          "p95": 16310
+        },
+        "tools": {
+          "n": 15,
+          "p50": 1200,
+          "p95": 1200
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      },
+      "helidon": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 15,
+        "multi_repo": 15,
+        "with_unknowns": 0,
+        "anchors": 54,
+        "required": 54,
+        "first_ms": {
+          "n": 5,
+          "p50": 2082,
+          "p95": 2478
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 2021,
+          "p95": 4026
+        },
+        "tools": {
+          "n": 15,
+          "p50": 154,
+          "p95": 156
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      },
+      "mojaloop": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 15,
+        "multi_repo": 15,
+        "with_unknowns": 0,
+        "anchors": 33,
+        "required": 54,
+        "first_ms": {
+          "n": 5,
+          "p50": 3293,
+          "p95": 3833
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 4106,
+          "p95": 5227
+        },
+        "tools": {
+          "n": 15,
+          "p50": 548,
+          "p95": 548
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      },
+      "openim": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 15,
+        "multi_repo": 15,
+        "with_unknowns": 0,
+        "anchors": 42,
+        "required": 45,
+        "first_ms": {
+          "n": 5,
+          "p50": 6136,
+          "p95": 10053
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 6272,
+          "p95": 12868
+        },
+        "tools": {
+          "n": 15,
+          "p50": 968,
+          "p95": 968
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      },
+      "openstack": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 9,
+        "multi_repo": 15,
+        "with_unknowns": 6,
+        "anchors": 36,
+        "required": 42,
+        "first_ms": {
+          "n": 5,
+          "p50": 20526,
+          "p95": 23104
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 12168,
+          "p95": 16070
+        },
+        "tools": {
+          "n": 15,
+          "p50": 4125,
+          "p95": 4125
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      },
+      "saleor": {
+        "launched": 15,
+        "completed": 15,
+        "no_blockers": 15,
+        "multi_repo": 15,
+        "with_unknowns": 0,
+        "anchors": 36,
+        "required": 45,
+        "first_ms": {
+          "n": 5,
+          "p50": 8712,
+          "p95": 9914
+        },
+        "repeat_ms": {
+          "n": 10,
+          "p50": 8053,
+          "p95": 16238
+        },
+        "tools": {
+          "n": 15,
+          "p50": 3600,
+          "p95": 3600
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 5,
+        "repeated": 5,
+        "semantic_status": "independent review required"
+      }
+    },
+    "observations_sha256": "9b7ee738e9157b2523708a637d405203931a0ef92e4f36b613f114abe6969d3e"
+  },
+  "public-model": {
+    "manifest": {
+      "binary": "efd23ae0e631ab1adfce0b0da7a0eed08ea74cb6beb059648ddf6c3792e68d92",
+      "dataset": "354023169177f7f7684679a77b54f330e80e03b4ba1bebcde91bb00206ff976e",
+      "index": "129e7bae93919a1aef4401b4d9f097c4dfdd7ccb70fdb8e85cf0486b4208920b",
+      "model": "default_model",
+      "budget": 32,
+      "repeat": 1,
+      "workers": 1
+    },
+    "scores": {
+      "total": {
+        "launched": 8,
+        "completed": 8,
+        "no_blockers": 0,
+        "multi_repo": 8,
+        "with_unknowns": 8,
+        "anchors": 20,
+        "required": 28,
+        "first_ms": {
+          "n": 8,
+          "p50": 25131,
+          "p95": 44466
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 8,
+          "p50": 549,
+          "p95": 4126
+        },
+        "measured_tokens": {
+          "n": 1,
+          "p50": 1849,
+          "p95": 1849
+        },
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "acmeair": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 4,
+        "required": 4,
+        "first_ms": {
+          "n": 1,
+          "p50": 12165,
+          "p95": 12165
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 99,
+          "p95": 99
+        },
+        "measured_tokens": {
+          "n": 1,
+          "p50": 1849,
+          "p95": 1849
+        },
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "aosp": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 1,
+        "required": 4,
+        "first_ms": {
+          "n": 1,
+          "p50": 35280,
+          "p95": 35280
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 524,
+          "p95": 524
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "gitlab": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 1,
+        "required": 4,
+        "first_ms": {
+          "n": 1,
+          "p50": 44466,
+          "p95": 44466
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 1201,
+          "p95": 1201
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "helidon": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 4,
+        "required": 4,
+        "first_ms": {
+          "n": 1,
+          "p50": 39617,
+          "p95": 39617
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 157,
+          "p95": 157
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "mojaloop": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 2,
+        "required": 3,
+        "first_ms": {
+          "n": 1,
+          "p50": 13647,
+          "p95": 13647
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 549,
+          "p95": 549
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "openim": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 2,
+        "required": 3,
+        "first_ms": {
+          "n": 1,
+          "p50": 25131,
+          "p95": 25131
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 969,
+          "p95": 969
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "openstack": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 3,
+        "required": 3,
+        "first_ms": {
+          "n": 1,
+          "p50": 18973,
+          "p95": 18973
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 4126,
+          "p95": 4126
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      },
+      "saleor": {
+        "launched": 1,
+        "completed": 1,
+        "no_blockers": 0,
+        "multi_repo": 1,
+        "with_unknowns": 1,
+        "anchors": 3,
+        "required": 3,
+        "first_ms": {
+          "n": 1,
+          "p50": 29483,
+          "p95": 29483
+        },
+        "repeat_ms": null,
+        "tools": {
+          "n": 1,
+          "p50": 3601,
+          "p95": 3601
+        },
+        "measured_tokens": null,
+        "cost_measured": 0,
+        "identical": 0,
+        "repeated": 0,
+        "semantic_status": "independent review required"
+      }
+    },
+    "observations_sha256": "be7ada3d08f9808d72d7c6bec8fff6e94ef409043dfe07861a432fbcb3b46fca"
+  }
+}

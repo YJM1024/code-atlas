@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "change": "CA-PRO-01",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "T-LAN",
+      "domain": "D14",
+      "owner": "leader",
+      "criteria": [
+        "AC-LAN"
+      ],
+      "depends": [],
+      "outputs": [
+        "cmd/atlas/lan.go",
+        "cmd/atlas/lan_test.go"
+      ]
+    },
+    {
+      "id": "T-KIT",
+      "domain": "D16",
+      "owner": "leader",
+      "criteria": [
+        "AC-KIT"
+      ],
+      "depends": [],
+      "outputs": [
+        ".specify/",
+        ".agents/",
+        "specs/001-universal-atlas/"
+      ]
+    },
+    {
+      "id": "T-PROBES",
+      "domain": "D13",
+      "owner": "leader",
+      "criteria": [
+        "AC-PROBES"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "scripts/evaluate.py",
+        "docs/changes/CA-PRO-01/r1/"
+      ]
+    },
+    {
+      "id": "T-GENERIC",
+      "domain": "D11",
+      "owner": "leader",
+      "criteria": [
+        "AC-GENERIC"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "scripts/check_general.py"
+      ]
+    },
+    {
+      "id": "T-HOSTS",
+      "domain": "D07",
+      "owner": "repo-pro",
+      "criteria": [
+        "AC-HOSTS"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/resource/",
+        "scripts/pilot_repos.py",
+        "docs/changes/CA-PRO-01/pilot-repos.md"
+      ]
+    },
+    {
+      "id": "T-AGENT",
+      "domain": "D11",
+      "owner": "engine-pro",
+      "criteria": [
+        "AC-AGENT"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/analysis/engine.go",
+        "internal/analysis/verify.go",
+        "internal/analysis/types.go",
+        "internal/analysis/impact.go",
+        "internal/analysis/compare.go",
+        "internal/analysis/configuration.go"
+      ]
+    },
+    {
+      "id": "T-LANG",
+      "domain": "D11",
+      "owner": "engine-pro",
+      "criteria": [
+        "AC-LANG"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/analysis/protocol.go",
+        "internal/analysis/syntax.go",
+        "internal/analysis/flow.go"
+      ]
+    },
+    {
+      "id": "T-DISPATCH",
+      "domain": "D09",
+      "owner": "engine-pro",
+      "criteria": [
+        "AC-DISPATCH"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/analysis/dispatch.go",
+        "internal/analysis/clues.go"
+      ]
+    },
+    {
+      "id": "T-FACT",
+      "domain": "D12",
+      "owner": "leader",
+      "criteria": [
+        "AC-FACT"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/app/facts.go",
+        "internal/app/integrity.go",
+        "internal/app/questions.go",
+        "internal/app/questions_test.go"
+      ]
+    },
+    {
+      "id": "T-CLIENT",
+      "domain": "D03",
+      "owner": "ui-pro",
+      "criteria": [
+        "AC-CLIENT"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "web/"
+      ]
+    },
+    {
+      "id": "T-ENTRY",
+      "domain": "D09",
+      "owner": "leader",
+      "criteria": [
+        "AC-ENTRY"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "cmd/atlas/main.go",
+        "cmd/atlas/model.go",
+        "internal/app/http.go",
+        "scripts/verify_local.py",
+        "cmd/atlas/model_test.go"
+      ]
+    },
+    {
+      "id": "T-HISTORY",
+      "domain": "D05",
+      "owner": "leader",
+      "criteria": [
+        "AC-HISTORY"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/app/types.go",
+        "internal/app/workflow.go"
+      ]
+    },
+    {
+      "id": "T-MONITOR",
+      "domain": "D09",
+      "owner": "leader",
+      "criteria": [
+        "AC-MONITOR"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/app/worker.go",
+        "internal/app/inputs.go"
+      ]
+    },
+    {
+      "id": "T-OPS",
+      "domain": "D15",
+      "owner": "leader",
+      "criteria": [
+        "AC-OPS"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "internal/app/store.go",
+        "docs/本地运行与验证.md",
+        "internal/app/backup.go",
+        "internal/app/backup_test.go"
+      ]
+    },
+    {
+      "id": "T-BLIND",
+      "domain": "D13",
+      "owner": "leader",
+      "criteria": [
+        "AC-BLIND"
+      ],
+      "depends": [
+        "T-KIT"
+      ],
+      "outputs": [
+        "README.md",
+        "HANDOFF.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "LAN-P",
+      "criterion": "AC-LAN",
+      "kind": "positive",
+      "procedure": "局域网验收与 HTTP 拒绝测试。验证以下预期。Windows Edge 从实际同网段经证书和令牌访问，场景创建分析与事实查看"
+    },
+    {
+      "id": "LAN-N",
+      "criterion": "AC-LAN",
+      "kind": "negative",
+      "procedure": "局域网验收与 HTTP 拒绝测试。验证可拦截或明确报告以下失败。仅以本机或浏览器 UA 模拟 Windows，明文凭据或无权读取"
+    },
+    {
+      "id": "KIT-P",
+      "criterion": "AC-KIT",
+      "kind": "positive",
+      "procedure": "check_prerequisites.py、sdd/check.py。验证以下预期。Codex Spec Kit 1.5.1 可解析规格计划及任务并复用 SDD 条款"
+    },
+    {
+      "id": "KIT-N",
+      "criterion": "AC-KIT",
+      "kind": "negative",
+      "procedure": "check_prerequisites.py、sdd/check.py。验证可拦截或明确报告以下失败。模板未实例化、读取错误目录或覆盖用户文件"
+    },
+    {
+      "id": "PROBES-P",
+      "criterion": "AC-PROBES",
+      "kind": "positive",
+      "procedure": "固定清单与公开评测脚本。验证以下预期。八系统各五道公开题，有输入版本、环境和人工参考定位，留出不同系统"
+    },
+    {
+      "id": "PROBES-N",
+      "criterion": "AC-PROBES",
+      "kind": "negative",
+      "procedure": "固定清单与公开评测脚本。验证可拦截或明确报告以下失败。用单仓或合成记录充抵实际多仓，题目传入预期答案"
+    },
+    {
+      "id": "GENERIC-P",
+      "criterion": "AC-GENERIC",
+      "kind": "positive",
+      "procedure": "生产代码审计、陌生系统复验和变形测试。验证以下预期。产品各层禁止固定业务名称或问法分流，项目接入零代码修改"
+    },
+    {
+      "id": "GENERIC-N",
+      "criterion": "AC-GENERIC",
+      "kind": "negative",
+      "procedure": "生产代码审计、陌生系统复验和变形测试。验证可拦截或明确报告以下失败。伪装成插件、提示词或配置的业务专用规则被放行"
+    },
+    {
+      "id": "HOSTS-P",
+      "criterion": "AC-HOSTS",
+      "kind": "positive",
+      "procedure": "多平台公开镜像与资源测试。验证以下预期。固定仓库身份、提交与时间，至少三种托管平台，撤权和重试保持边界"
+    },
+    {
+      "id": "HOSTS-N",
+      "criterion": "AC-HOSTS",
+      "kind": "negative",
+      "procedure": "多平台公开镜像与资源测试。验证可拦截或明确报告以下失败。重试更换已解析分支或访问未授权仓库"
+    },
+    {
+      "id": "AGENT-P",
+      "criterion": "AC-AGENT",
+      "kind": "positive",
+      "procedure": "分析器与模型契约正反例、真实推理。验证以下预期。按问题自主选工具、多轮观察、证据引用和未知披露，工具有界"
+    },
+    {
+      "id": "AGENT-N",
+      "criterion": "AC-AGENT",
+      "kind": "negative",
+      "procedure": "分析器与模型契约正反例、真实推理。验证可拦截或明确报告以下失败。越权路径、模型伪造来源或发布、预算耗尽仍确定作答"
+    },
+    {
+      "id": "LANG-P",
+      "criterion": "AC-LANG",
+      "kind": "positive",
+      "procedure": "各语言解析及无关文件对照。验证以下预期。Java、Go、Python、JS、TS、C、C++、Ruby 分别定位入口条件和调用，声明实际覆盖"
+    },
+    {
+      "id": "LANG-N",
+      "criterion": "AC-LANG",
+      "kind": "negative",
+      "procedure": "各语言解析及无关文件对照。验证可拦截或明确报告以下失败。仅靠文件后缀推定支持，缺失调用或注释冒充真实代码"
+    },
+    {
+      "id": "DISPATCH-P",
+      "criterion": "AC-DISPATCH",
+      "kind": "positive",
+      "procedure": "静态范围、多协议与深度预算测试。验证以下预期。从不同入口双向发现，识别协议、调用与返回，按固定上下文去重"
+    },
+    {
+      "id": "DISPATCH-N",
+      "criterion": "AC-DISPATCH",
+      "kind": "negative",
+      "procedure": "静态范围、多协议与深度预算测试。验证可拦截或明确报告以下失败。把同名或仅声明当成运行绑定，循环派发、超预算"
+    },
+    {
+      "id": "FACT-P",
+      "criterion": "AC-FACT",
+      "kind": "positive",
+      "procedure": "树结构、引用、来源、注册发布与真实样本检查。验证以下预期。多需求、多结论、表格与证据路径结构可验证，结论能由来源支持"
+    },
+    {
+      "id": "FACT-N",
+      "criterion": "AC-FACT",
+      "kind": "negative",
+      "procedure": "树结构、引用、来源、注册发布与真实样本检查。验证可拦截或明确报告以下失败。混挂需求与结论、悬空、语义错位、降版和跨结论选区污染"
+    },
+    {
+      "id": "CLIENT-P",
+      "criterion": "AC-CLIENT",
+      "kind": "positive",
+      "procedure": "前端单测、浏览器实操。验证以下预期。四入口、递归列表与详情、选区、双向版本历史、评论和移动布局可用"
+    },
+    {
+      "id": "CLIENT-N",
+      "criterion": "AC-CLIENT",
+      "kind": "negative",
+      "procedure": "前端单测、浏览器实操。验证可拦截或明确报告以下失败。错误选区、旧版本可写、未登录查看事实"
+    },
+    {
+      "id": "ENTRY-P",
+      "criterion": "AC-ENTRY",
+      "kind": "positive",
+      "procedure": "HTTP 及 CLI 闭环、权限和历史重放。验证以下预期。网站、CLI 和 API 对同一运行共享状态权限修订回执和结果导出"
+    },
+    {
+      "id": "ENTRY-N",
+      "criterion": "AC-ENTRY",
+      "kind": "negative",
+      "procedure": "HTTP 及 CLI 闭环、权限和历史重放。验证可拦截或明确报告以下失败。绕过人工批准、幂等、失权后仍能从导出取回数据"
+    },
+    {
+      "id": "HISTORY-P",
+      "criterion": "AC-HISTORY",
+      "kind": "positive",
+      "procedure": "工作流、撤权、快照检查。验证以下预期。单线追加、节点和版本区分、临时试点不入正式存储"
+    },
+    {
+      "id": "HISTORY-N",
+      "criterion": "AC-HISTORY",
+      "kind": "negative",
+      "procedure": "工作流、撤权、快照检查。验证可拦截或明确报告以下失败。回滚改写旧版本、过时摘要获批、原始试点泄露"
+    },
+    {
+      "id": "MONITOR-P",
+      "criterion": "AC-MONITOR",
+      "kind": "positive",
+      "procedure": "检查与恢复、差异传播和变更反例。验证以下预期。检查全部完成后按变化触发，增量复用需有覆盖保证，失败可恢复"
+    },
+    {
+      "id": "MONITOR-N",
+      "criterion": "AC-MONITOR",
+      "kind": "negative",
+      "procedure": "检查与恢复、差异传播和变更反例。验证可拦截或明确报告以下失败。检查不全启动、跳过新调用方、重试丢失上下文、审批前切换基线"
+    },
+    {
+      "id": "OPS-P",
+      "criterion": "AC-OPS",
+      "kind": "positive",
+      "procedure": "恢复演练与运行统计。验证以下预期。备份、恢复、升级隔离、进程中断、慢下游和并发有操作与量化证据"
+    },
+    {
+      "id": "OPS-N",
+      "criterion": "AC-OPS",
+      "kind": "negative",
+      "procedure": "恢复演练与运行统计。验证可拦截或明确报告以下失败。错误备份覆盖工作区或指标遗漏失败样本"
+    },
+    {
+      "id": "BLIND-P",
+      "criterion": "AC-BLIND",
+      "kind": "positive",
+      "procedure": "双人标注、隔离测试和 G5 复验。验证以下预期。冻结构建对未见多仓业务问题零业务改动，逐层达标，有独立裁决"
+    },
+    {
+      "id": "BLIND-N",
+      "criterion": "AC-BLIND",
+      "kind": "negative",
+      "procedure": "双人标注、隔离测试和 G5 复验。验证可拦截或明确报告以下失败。产品读取留出答案或同源复用，未答不计分，关键错误用总分抵消"
+    }
+  ]
+}

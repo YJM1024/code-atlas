@@ -1,0 +1,92 @@
+CA-SDK-01 · macOS · offline
+go version go1.27.4 darwin/arm64
+git version 2.39.2 (Apple Git-143)
+v26.13.1
+Python 3.12.16
+ok  	codeatlas/cmd/atlas	1.725s
+ok  	codeatlas/cmd/raa	1.674s
+ok  	codeatlas/internal/analysis	14.464s
+ok  	codeatlas/internal/app	9.794s
+ok  	codeatlas/internal/raa	1.976s
+ok  	codeatlas/internal/resource	5.420s
+ok  	codeatlas/internal/sdk	1.326s
+?   	codeatlas/scripts/sdk/trial	[no test files]
+go vet OK
+test_final_turn (test_final_turn.FinalTurn.test_final_turn) ... ok
+test_comments_and_strings_are_not_calls (test_syntax.TreeQueries.test_comments_and_strings_are_not_calls) ... ok
+test_nine_languages (test_syntax.TreeQueries.test_nine_languages) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.128s
+
+OK
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+分发文件 62，已知样本标记 0
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 0.171s
+
+OK
+通过。宪法覆盖 23 条领域规则，57 个条目，5 条验收条件，16 个离线规则示例。
+Spec Kit ['research.md', 'data-model.md', 'contracts/', 'quickstart.md', 'tasks.md']
+
+> coding-atlas-web@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ 分享链接保留版本、路径与中文选区，损坏编码安全回退 (0.766209ms)
+✔ 共享状态兼容空数组，增量事件续读去重，旧响应不覆盖当前数据 (0.16175ms)
+✔ 金额选区合并行列与单元格，排序不改变匹配 (0.66125ms)
+✔ 实体按场景、类型、ID、版本去重，双向引用必须匹配版本 (0.199042ms)
+✔ 版本比较区分单元格改动和引用升级 (0.309417ms)
+✔ 源码定位仅对受支持的固定 GitHub 提交生成链接 (0.367ms)
+✔ 新建场景不依赖样本，配置前提可往返，重复或缺值拒绝 (0.240584ms)
+✔ 多根需求递归浏览，追加问题按结论匹配依据和来源 (0.475125ms)
+✔ 多平台固定提交链接及路径限制 (0.200416ms)
+✔ 已发现、执行中、核验中、完成、受阻分开计数，缺失用量不能当作零 (11.696916ms)
+✔ 运行快照优先，复用结论的旧任务不会重复计费 (0.1675ms)
+✔ 撤销任何声明仓或已发现仓权限后隐藏任务记录 (0.120875ms)
+✔ 仅允许对运行中、已暂停、失败状态发出匹配的恢复动作 (0.067583ms)
+✔ 静态结论保持原有审批流程 (0.485625ms)
+✔ 按结论解析依据，定位摘要与单元格，默认禁用审批 (0.409833ms)
+✔ 清单缺失、截断、ID 重复、证据缺失、跨结论错引均阻止审批 (0.127875ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.303792
+
+> coding-atlas-web@1.0.0 build
+> npm run typecheck && vite build --outDir node_modules/.atlas-m27-rebuild
+
+
+> coding-atlas-web@1.0.0 typecheck
+> tsc --noEmit
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1753 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.atlas-m27-rebuild/index.html                   0.41 kB │ gzip:  0.30 kB
+node_modules/.atlas-m27-rebuild/assets/index-DMMP8prU.css   16.15 kB │ gzip:  4.91 kB
+node_modules/.atlas-m27-rebuild/assets/index-BQWxDCuC.js   300.32 kB │ gzip: 95.39 kB
+✓ built in 865ms
+git diff --check OK
+verified UI rebuild
+
+ok  	codeatlas/cmd/atlas	1.718s
+ok  	codeatlas/cmd/raa	1.662s
+ok  	codeatlas/internal/analysis	13.484s
+ok  	codeatlas/internal/app	11.064s
+ok  	codeatlas/internal/raa	2.369s
+ok  	codeatlas/internal/resource	6.239s
+ok  	codeatlas/internal/sdk	1.633s
+?   	codeatlas/scripts/sdk/trial	[no test files]
+go vet and binary checks passed

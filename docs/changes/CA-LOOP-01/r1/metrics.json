@@ -1,0 +1,109 @@
+{
+  "version": "2.0",
+  "tasks": {
+    "P0": {
+      "primary": [
+        "Q.freeze"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "保留原始基线、职责、验收条件和版本"
+    },
+    "P1": {
+      "primary": [
+        "Q.contract"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "按类型判定 38 项指标并保存双标和未决"
+    },
+    "P2": {
+      "primary": [
+        "M03.1"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "保留构建条件、分支身份、调用位置和降级"
+    },
+    "P3": {
+      "primary": [
+        "M06.1"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "展示双端依据和每处缺口，遵守预算"
+    },
+    "P4": {
+      "primary": [
+        "M10.1"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "变更可比性与阻断原因可追溯"
+    },
+    "P5": {
+      "primary": [
+        "Q.cohort"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "清单保留失败、缺失、冲突与分层差异"
+    },
+    "P6": {
+      "primary": [
+        "Q.trace"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "去重、恢复、隔离、追证、打回和下游失效可验证"
+    },
+    "P7": {
+      "primary": [
+        "Q.review"
+      ],
+      "guard": [
+        "M12.1",
+        "M12.3",
+        "M12.4",
+        "M12.2"
+      ],
+      "baseline": "CA-INTEL-01 r1 rc1",
+      "target": "留存逐项证据、差异、失败和独立裁决"
+    }
+  }
+}

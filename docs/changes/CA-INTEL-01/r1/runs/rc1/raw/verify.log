@@ -1,0 +1,48 @@
+Spec Kit prerequisites PASS · ["research.md","data-model.md","contracts/","quickstart.md","tasks.md"]}
+指标体系 V1.0 · 38 项，历史基线一致
+通过。宪法覆盖 23 条领域规则，57 个条目，5 条验收条件，16 个离线规则示例。
+test_bad_card (test_metrics.RegistryTest.test_bad_card) ... ok
+test_bindings (test_metrics.RegistryTest.test_bindings) ... ok
+test_dictionary_and_baseline (test_metrics.RegistryTest.test_dictionary_and_baseline) ... ok
+test_exact_targets (test_metrics.RegistryTest.test_exact_targets) ... ok
+test_wrong_source (test_metrics.RegistryTest.test_wrong_source) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.008s
+
+OK
+test_lost_duplicate_or_relabelled (test_report.ReplayAudit.test_lost_duplicate_or_relabelled) ... ok
+test_no_release_by_location (test_report.ReplayAudit.test_no_release_by_location) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+OK
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 0.147s
+
+OK
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.110s
+
+OK
+分发文件 76，已知样本标记 0
+    engine_test.go:237: inputs 40 cross-repository inspections including weak signals 39 only weak 29 with gaps 3
+--- PASS: TestPilotSmoke (28.89s)
+--- PASS: TestPublicInputCoverage (28.08s)
+--- PASS: TestPilotManifest (9.58s)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.048541
+computing gzip size...
+node_modules/.atlas-m36-rebuild/index.html                   0.41 kB │ gzip:  0.29 kB
+node_modules/.atlas-m36-rebuild/assets/index-CdAvmfNw.css   18.13 kB │ gzip:  5.32 kB
+node_modules/.atlas-m36-rebuild/assets/index-Cxsh7xkg.js   307.37 kB │ gzip: 97.43 kB
+✓ built in 973ms

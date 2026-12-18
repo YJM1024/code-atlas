@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "change": "CA-SDK-01",
+  "revision": "r1",
+  "mode": "high",
+  "author": "leader",
+  "baseline": "CA-RAA-01 sol-01",
+  "criteria": [
+    {
+      "id": "AC-M22",
+      "rule": "CA-ANALYZE",
+      "domain": "D11",
+      "expect": "单仓调用走 SDK，提交和权限固定",
+      "reject": "撤权、超时、假回执均不能采纳"
+    },
+    {
+      "id": "AC-M23",
+      "rule": "CA-SCOPE",
+      "domain": "D14",
+      "expect": "结构导航可回到授权原文，额度可量化",
+      "reject": "拒绝越界及导航直引，不执行目标代码"
+    },
+    {
+      "id": "AC-M24",
+      "rule": "CA-DISPATCH",
+      "domain": "D11",
+      "expect": "自动发现对端并传递入口及待核事项",
+      "reject": "不合并不同前提，不自行拓权"
+    },
+    {
+      "id": "AC-M25",
+      "rule": "CA-EVIDENCE",
+      "domain": "D11",
+      "expect": "结论、证据、来源和引用逐级核对",
+      "reject": "缺口与未审批内容不生效"
+    },
+    {
+      "id": "AC-M26",
+      "rule": "CA-BROWSE",
+      "domain": "D11",
+      "expect": "在工作台查看运行、用量和介入动作",
+      "reject": "失败不显示为发布成功"
+    },
+    {
+      "id": "AC-M27",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "比对 M21、文本组、结构组和留出集",
+      "reject": "证据不完整、未过目标不放行"
+    }
+  ]
+}

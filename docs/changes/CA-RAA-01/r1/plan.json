@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "change": "CA-RAA-01",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "T-DATA",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-DATA"
+      ],
+      "depends": [],
+      "outputs": [
+        "scripts/raa"
+      ]
+    },
+    {
+      "id": "T-SCOPE",
+      "owner": "leader",
+      "domain": "D14",
+      "criteria": [
+        "AC-SCOPE"
+      ],
+      "depends": [
+        "T-DATA"
+      ],
+      "outputs": [
+        "internal/raa"
+      ]
+    },
+    {
+      "id": "T-RUN",
+      "owner": "leader",
+      "domain": "D11",
+      "criteria": [
+        "AC-RUN"
+      ],
+      "depends": [
+        "T-SCOPE"
+      ],
+      "outputs": [
+        "cmd/raa"
+      ]
+    },
+    {
+      "id": "T-SCORE",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-SCORE"
+      ],
+      "depends": [
+        "T-RUN"
+      ],
+      "outputs": [
+        "docs/changes/CA-RAA-01/README.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "DATA-P",
+      "criterion": "AC-DATA",
+      "kind": "positive",
+      "procedure": "40题拆80任务，固定提交和题面"
+    },
+    {
+      "id": "DATA-N",
+      "criterion": "AC-DATA",
+      "kind": "negative",
+      "procedure": "不传参考答案、位置和判分"
+    },
+    {
+      "id": "SCOPE-P",
+      "criterion": "AC-SCOPE",
+      "kind": "positive",
+      "procedure": "工具按仓库和路径授权"
+    },
+    {
+      "id": "SCOPE-N",
+      "criterion": "AC-SCOPE",
+      "kind": "negative",
+      "procedure": "拒绝越界、失权、非普通文件和超预算"
+    },
+    {
+      "id": "RUN-P",
+      "criterion": "AC-RUN",
+      "kind": "positive",
+      "procedure": "CLI、SDK、Go 实际调查输出带证据候选"
+    },
+    {
+      "id": "RUN-N",
+      "criterion": "AC-RUN",
+      "kind": "negative",
+      "procedure": "无读取、虚假凭据、模型故障不能报完整"
+    },
+    {
+      "id": "SCORE-P",
+      "criterion": "AC-SCORE",
+      "kind": "positive",
+      "procedure": "同题核对覆盖、正确性、时延和成本"
+    },
+    {
+      "id": "SCORE-N",
+      "criterion": "AC-SCORE",
+      "kind": "negative",
+      "procedure": "漏答和执行失败不得移除，未知费用不填零"
+    }
+  ]
+}

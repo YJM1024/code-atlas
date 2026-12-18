@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "package_sha256": "f4c28881e4841ed15c53c973f8eb10b495675ee4a6c501bf155099f562c60e75",
+  "artifact": "raw/manifest.json sha256 a4ccd82d14151abc4217c3e09bf0bc1b4c614e69ef553fb4aa5e337a76a283cb，含宿主、工作台、离线回放器、报告和证据摘要。",
+  "environment": "2026-12-18 macOS arm64，Go 1.27.4，Node 26.13.1，Python 3.12.16，Chrome 159，本地镜像，离线回放。",
+  "inputs": "M27 固定公开题集与历史结构报告，8 系统、40 题、每题 3 次派工上限。独立的子智能体模拟与合成探针见 raw/。无在线试验。",
+  "contributors": [
+    "leader",
+    "engine_pro",
+    "repo_pro",
+    "ui_pro",
+    "judge_pro"
+  ]
+}

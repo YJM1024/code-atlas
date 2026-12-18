@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "run": "local-1",
+  "candidate_sha256": "42dc10d983bc226ac784205d4b2bdaef5e84b40960396b516c6128ce250bee94",
+  "runner": "leader",
+  "results": [
+    {
+      "id": "OVERVIEW-P",
+      "status": "pass",
+      "observed": "同场景显示工作版本、正式基线和监控，可筛选废弃版本。browser.mjs TestDoubleRollback",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "OVERVIEW-N",
+      "status": "pass",
+      "observed": "两次退回后仍为单个场景，废弃筛选不含执行中条目。browser.mjs TestDoubleRollback",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "HISTORY-P",
+      "status": "pass",
+      "observed": "依次经过 1234→2345→1，九节点、两次回滚、无发布。TestDoubleRollback TestSingleLine browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "HISTORY-N",
+      "status": "pass",
+      "observed": "回看 N03 无退回按钮，旧节点快照不变。TestDoubleRollback TestSingleLine browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "VERSION-P",
+      "status": "pass",
+      "observed": "需求变更与退回单线追加，恢复沿用运行号，增加尝试。TestPublishReplayAndComments TestPauseMonitoredAnalysis verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "VERSION-N",
+      "status": "pass",
+      "observed": "待审期间不替换原基线，旧评论仍定位首次事实。TestPublishReplayAndComments TestPauseMonitoredAnalysis verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "PILOT-P",
+      "status": "pass",
+      "observed": "分别预览 50 和 60，采纳 50。TestPermissionAndPreview browser.mjs verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "PILOT-N",
+      "status": "pass",
+      "observed": "试点标记未进入快照、状态或事件，默认静态执行无外部模型。TestPermissionAndPreview browser.mjs verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "BROWSE-P",
+      "status": "pass",
+      "observed": "两种视口递归打开需求、结论、证据、来源，刷新仍定位 80 配送格。browser.mjs model.test.mjs TestHistoricalRevocationAndFreshPlan",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "BROWSE-N",
+      "status": "pass",
+      "observed": "损坏深链安全返回，撤权后无法重取历史来源。browser.mjs model.test.mjs TestHistoricalRevocationAndFreshPlan",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "TREE-P",
+      "status": "pass",
+      "observed": "结论详情可见引用方、E2、v1.0，评论绑定版本与选区。browser.mjs model.test.mjs TestPublishReplayAndComments",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "TREE-N",
+      "status": "pass",
+      "observed": "相同版本重复出现只计一次，版本错配不反向关联。browser.mjs model.test.mjs TestPublishReplayAndComments",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "ENTRY-P",
+      "status": "pass",
+      "observed": "CLI 创建后网页读到，重启后原请求只重放一次。TestHTTPEntry TestConcurrencyAndLock TestPublishReplayAndComments verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "ENTRY-N",
+      "status": "pass",
+      "observed": "同 ID 异参、错误令牌和并发旧修订均拒绝。TestHTTPEntry TestConcurrencyAndLock TestPublishReplayAndComments verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "APPROVAL-P",
+      "status": "pass",
+      "observed": "隔离工作区经模拟负责人凭据与候选摘要原子切换。TestMovingRefRequiresNewAnalysis TestPublishReplayAndComments verify_local.py browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "APPROVAL-N",
+      "status": "pass",
+      "observed": "拒绝错密钥、旧摘要、退回后旧票及目标分支已移动的候选。TestMovingRefRequiresNewAnalysis TestPublishReplayAndComments verify_local.py browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "CHILDREN-P",
+      "status": "pass",
+      "observed": "多级需求按同类子项逐级到叶子结论。TestTreeAndCitationRejections browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "CHILDREN-N",
+      "status": "pass",
+      "observed": "混挂、空路径和循环需求被拒绝。TestTreeAndCitationRejections browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "REFERENCE-P",
+      "status": "pass",
+      "observed": "同一来源复用旧版本，变化的证据和引用方同步升级。TestTreeAndCitationRejections TestMinorAndUnsupportedClaim",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "REFERENCE-N",
+      "status": "pass",
+      "observed": "2.10→2.9 以及引用间断后降版均被拦截。TestTreeAndCitationRejections TestMinorAndUnsupportedClaim",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "CITATION-P",
+      "status": "pass",
+      "observed": "按稳定行列合并依据，列换序后仍有效。TestRealEvidenceFailures TestTreeAndCitationRejections model.test.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "CITATION-N",
+      "status": "pass",
+      "observed": "悬空版本、直接引用来源、缺少选区依据都失败。TestRealEvidenceFailures TestTreeAndCitationRejections model.test.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "EVIDENCE-P",
+      "status": "pass",
+      "observed": "配送 E2 可追溯到订单、支付和配送仓与返回步骤。TestRealEvidenceFailures verify_local.py browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "EVIDENCE-N",
+      "status": "pass",
+      "observed": "E1 冒充 E2、删除关键返回、篡改 80 配送格被拦截。TestRealEvidenceFailures verify_local.py browser.mjs",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "SOURCE-P",
+      "status": "pass",
+      "observed": "三仓均有提交与时间，Thrift 可见入口绑定、分支、抛错与返回。TestPublic TestPublicThrift TestRealEvidenceFailures",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "SOURCE-N",
+      "status": "pass",
+      "observed": "伪造提交时间或悬空步骤被拦截。TestPublic TestPublicThrift TestRealEvidenceFailures",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "IMPACT-P",
+      "status": "pass",
+      "observed": "6 次各核 6 个金额的授权、配送、两类保存，覆盖 50.5。TestPublicRepetition TestRealEvidenceFailures TestPublicMutations verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "IMPACT-N",
+      "status": "pass",
+      "observed": "记录保存被写成确定落库、金额变换和反转拒绝分支均不能沿用原结论。TestPublicRepetition TestRealEvidenceFailures TestPublicMutations verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "ENV-P",
+      "status": "pass",
+      "observed": "环境与仓库固定到提交和目录修订，重读复核。TestCatalogRevisionAndScope TestLockReadRelease TestMovingRefRequiresNewAnalysis TestHistoricalRevocationAndFreshPlan",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "ENV-N",
+      "status": "pass",
+      "observed": "同名改绑、计划过时和移动分支不能静默生效。TestCatalogRevisionAndScope TestLockReadRelease TestMovingRefRequiresNewAnalysis TestHistoricalRevocationAndFreshPlan",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "SCOPE-P",
+      "status": "pass",
+      "observed": "支付仓独立分析并保留缺失调用方的未知项。TestPublicPaymentOnly TestHistoricalRevocationAndFreshPlan TestPublicConstraints",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "SCOPE-N",
+      "status": "pass",
+      "observed": "同地址别名撤权也隐藏历史，只有支付时不返回配送结论。TestPublicPaymentOnly TestHistoricalRevocationAndFreshPlan TestPublicConstraints",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "REPOSITORY-P",
+      "status": "pass",
+      "observed": "三仓按提交检索，真实 Thrift 工作区记录跳过的软链接。TestPublic TestSearchScope TestLockReadRelease TestThriftWorkspace TestRejectUntrusted",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "REPOSITORY-N",
+      "status": "pass",
+      "observed": "释放后读取、越界、错误版本与不可信仓库受阻。TestPublic TestSearchScope TestLockReadRelease TestThriftWorkspace TestRejectUntrusted",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "LOOKUP-P",
+      "status": "pass",
+      "observed": "目录辅助、无目录反查与正向结果相同。TestCatalogRevisionAndScope TestCatalogAmbiguityAndPagination verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "LOOKUP-N",
+      "status": "pass",
+      "observed": "同名歧义保留多个候选，分页、失权与缺失状态分离。TestCatalogRevisionAndScope TestCatalogAmbiguityAndPagination verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "ANALYZE-P",
+      "status": "pass",
+      "observed": "静态工具记录单仓任务与来源，模型接口用替身测试。TestPublic TestPublicConstraints TestRanker",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "ANALYZE-N",
+      "status": "pass",
+      "observed": "越界文件名、错误提交与文件预算耗尽均被拒绝。TestPublic TestPublicConstraints TestRanker",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "DISPATCH-P",
+      "status": "pass",
+      "observed": "三个入口各检索三仓，去重后产生四对 REST 候选。TestPublicREST TestPublicConstraints TestPauseMonitoredAnalysis",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "DISPATCH-N",
+      "status": "pass",
+      "observed": "限制一个任务后保留缺口，暂停恢复不另开业务分支。TestPublicREST TestPublicConstraints TestPauseMonitoredAnalysis",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "MONITOR-P",
+      "status": "pass",
+      "observed": "本地输入 50→90 触发新分析，金额 80 变为通过，原基线保留。TestActualConfigChange TestCheckBeforeAnalyzeAndRecovery TestExternalInputAndTimer",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "MONITOR-N",
+      "status": "pass",
+      "observed": "检查不全或无变化不发起新分析，输入再变时旧摘要失效。TestActualConfigChange TestCheckBeforeAnalyzeAndRecovery TestExternalInputAndTimer",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "RECOVERY-P",
+      "status": "pass",
+      "observed": "服务中断后暂停，恢复沿用运行标识，分析重试保留差异。TestPauseMonitoredAnalysis TestRestart TestCheckBeforeAnalyzeAndRecovery",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "RECOVERY-N",
+      "status": "pass",
+      "observed": "分析失败不覆盖基线，监控中断不会留在正在分析。TestPauseMonitoredAnalysis TestRestart TestCheckBeforeAnalyzeAndRecovery",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "EVAL-P",
+      "status": "pass",
+      "observed": "重复组、正式选区、工具与耗时、合成并发分别记录。TestPublicRepetition TestSyntheticConcurrentScale verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "EVAL-N",
+      "status": "pass",
+      "observed": "留出和人工认可单列未取得，不把公开结果计为独立泛化率。TestPublicRepetition TestSyntheticConcurrentScale verify_local.py",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "M0-P",
+      "status": "pass",
+      "observed": "两份标注与固定提交、时间及手册关键边界交叉复核。TestPublic TestPublicRepetition m0.md m0-resources.md",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "M0-N",
+      "status": "pass",
+      "observed": "授权保存位置纠正到 P1 第 59 行，共同部署与存储结果保留未知。TestPublic TestPublicRepetition m0.md m0-resources.md",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "M2-P",
+      "status": "pass",
+      "observed": "仅 payment 的 50 和 90 两个限额分别核实 80 的授权与保存。TestPublicPaymentOnly TestPublicMutations",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "M2-N",
+      "status": "pass",
+      "observed": "修改比较边界、去掉保存或增加金额乘法，输出相应改变或阻断。TestPublicPaymentOnly TestPublicMutations",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "M8-P",
+      "status": "pass",
+      "observed": "另三仓 REST 经完整工作流，独立 Thrift 样本核实 Calculator.calculate 出口。TestRESTThroughWorkflow TestPublicREST TestPublicThrift TestMessage TestAlternateLanguages TestSyntheticConcurrentScale",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    },
+    {
+      "id": "M8-N",
+      "status": "pass",
+      "observed": "真实多仓、单仓、合成消息与并发分层记录，未把静态匹配当运行时送达。TestRESTThroughWorkflow TestPublicREST TestPublicThrift TestMessage TestAlternateLanguages TestSyntheticConcurrentScale",
+      "log": "raw/receipts.json",
+      "sha256": "8f5b06f14666c877b990bd46ce0dc4827cb0d860b7a75d73beccaab4f1b81a89"
+    }
+  ]
+}

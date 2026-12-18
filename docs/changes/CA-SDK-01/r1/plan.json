@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "change": "CA-SDK-01",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "M22",
+      "owner": "leader",
+      "domain": "D11",
+      "criteria": [
+        "AC-M22"
+      ],
+      "depends": [],
+      "outputs": [
+        "internal/sdk"
+      ]
+    },
+    {
+      "id": "M23",
+      "owner": "leader",
+      "domain": "D14",
+      "criteria": [
+        "AC-M23"
+      ],
+      "depends": [
+        "M22"
+      ],
+      "outputs": [
+        "scripts/sdk"
+      ]
+    },
+    {
+      "id": "M24",
+      "owner": "leader",
+      "domain": "D11",
+      "criteria": [
+        "AC-M24"
+      ],
+      "depends": [
+        "M23"
+      ],
+      "outputs": [
+        "internal/analysis"
+      ]
+    },
+    {
+      "id": "M25",
+      "owner": "leader",
+      "domain": "D11",
+      "criteria": [
+        "AC-M25"
+      ],
+      "depends": [
+        "M24"
+      ],
+      "outputs": [
+        "internal/app"
+      ]
+    },
+    {
+      "id": "M26",
+      "owner": "leader",
+      "domain": "D11",
+      "criteria": [
+        "AC-M26"
+      ],
+      "depends": [
+        "M25"
+      ],
+      "outputs": [
+        "web/src"
+      ]
+    },
+    {
+      "id": "M27",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-M27"
+      ],
+      "depends": [
+        "M26"
+      ],
+      "outputs": [
+        "docs/changes/CA-SDK-01/README.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "M22-p",
+      "criterion": "AC-M22",
+      "kind": "positive",
+      "procedure": "单仓调用走 SDK，提交和权限固定"
+    },
+    {
+      "id": "M22-n",
+      "criterion": "AC-M22",
+      "kind": "negative",
+      "procedure": "撤权、超时、假回执均不能采纳"
+    },
+    {
+      "id": "M23-p",
+      "criterion": "AC-M23",
+      "kind": "positive",
+      "procedure": "结构导航可回到授权原文，额度可量化"
+    },
+    {
+      "id": "M23-n",
+      "criterion": "AC-M23",
+      "kind": "negative",
+      "procedure": "拒绝越界及导航直引，不执行目标代码"
+    },
+    {
+      "id": "M24-p",
+      "criterion": "AC-M24",
+      "kind": "positive",
+      "procedure": "自动发现对端并传递入口及待核事项"
+    },
+    {
+      "id": "M24-n",
+      "criterion": "AC-M24",
+      "kind": "negative",
+      "procedure": "不合并不同前提，不自行拓权"
+    },
+    {
+      "id": "M25-p",
+      "criterion": "AC-M25",
+      "kind": "positive",
+      "procedure": "结论、证据、来源和引用逐级核对"
+    },
+    {
+      "id": "M25-n",
+      "criterion": "AC-M25",
+      "kind": "negative",
+      "procedure": "缺口与未审批内容不生效"
+    },
+    {
+      "id": "M26-p",
+      "criterion": "AC-M26",
+      "kind": "positive",
+      "procedure": "在工作台查看运行、用量和介入动作"
+    },
+    {
+      "id": "M26-n",
+      "criterion": "AC-M26",
+      "kind": "negative",
+      "procedure": "失败不显示为发布成功"
+    },
+    {
+      "id": "M27-p",
+      "criterion": "AC-M27",
+      "kind": "positive",
+      "procedure": "比对 M21、文本组、结构组和留出集"
+    },
+    {
+      "id": "M27-n",
+      "criterion": "AC-M27",
+      "kind": "negative",
+      "procedure": "证据不完整、未过目标不放行"
+    }
+  ]
+}

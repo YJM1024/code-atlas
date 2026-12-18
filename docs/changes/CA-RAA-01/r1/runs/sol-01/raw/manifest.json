@@ -1,0 +1,55 @@
+{
+  "source": {
+    "cmd/raa/main.go": "5a15492372ea96d40074819dfb9e6ffe784551dcea7993f0f04ae5b01325dc88",
+    "cmd/raa/main_test.go": "7b2e082ef8c776b576a97c79141527d221f9e9884fefcb8a9ea8f547c4b55725",
+    "internal/raa/workspace.go": "64d4a987ea8d6fe3f376dbd307832fb2b72d1a743b804f78d18909eae944872e",
+    "internal/raa/workspace_test.go": "983bfd5f2a02c7f0d7f36a0abb8317d1db3d0ac77dd13f5a52e785a5df3a9363",
+    "scripts/raa/agent.py": "9df1179e28ee44dfdb12cb49ce9c36d3279cd9854e372378b75d7ecb4fab578f",
+    "scripts/raa/bench.py": "46c118b804ed3aca88b383ccb848da860aa94ba0364e8798b2303dac92847af4",
+    "scripts/raa/prepare.py": "0a8317a4fb8a4901e6e57cc3665ff75a0d6806c3b651c4079315ea3dd466a661",
+    "scripts/raa/report.py": "ad92acb49a178a0a8335a24d3535f617b9ddf9248ac1bbac02dab27732abe570",
+    "scripts/raa/requirements.txt": "ba86234dc6385c82a675bce8c48dc45bf969dc42954cdc527132a3f3446b9165",
+    "scripts/raa/review.py": "27bc7b8054c28464010f9e901f1a131f15d1b730ec8c22c9513968d3ecca7a59",
+    "scripts/raa/sdk_worker.py": "ad9d095737fd87366b4b6ea98020b7c7cb9a7bead56776c86f0adb974dcb062f",
+    "scripts/raa/test_raa.py": "dc95cdc412f987b36b9adfdc169dd25d236a1e27ef6c2163d3cfcff2e6da8673",
+    "scripts/raa/verify_export.py": "724478c639264aeb7185433034abedbf744215f92cb84bf96bccdf7a26aa3971"
+  },
+  "binary": "f500e69f1ab95c769cf17088754cf61eb95b1b83364917ce0c507ed2faa7312b",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "tools_method_output": "c64b2e786e82d8eac2bfd01b0dfd244a30f649d099fc088cfaa1ddc7fd3777ce",
+  "review": "2e6cdd5e6bf74854c7ae8cf370c9ffa8902b0a6c75800331443cd3b55b630548",
+  "corpus": {
+    "dataset": "47ea0308959c3dee36f0858c430937a487f2113427ab490fefeaabd2a72e4281",
+    "facts_n": 131,
+    "oracle": "4c35010cc2146f5a6c64e5ee7f19c22443106abe7d3c6badc56e1770f70ef4c5",
+    "schema": 1,
+    "tasks": "24a1a147f75b7575c02c72b30228881c947f45900f8a1d9dc0c6577b0ed62cfb",
+    "tasks_n": 80
+  },
+  "roles": {
+    "a": "entry with hints",
+    "b": "second repository without hints"
+  },
+  "task_fields": [
+    "allow",
+    "commit",
+    "deny",
+    "effort",
+    "hints",
+    "maxBytes",
+    "maxTools",
+    "model",
+    "question",
+    "repo",
+    "seconds"
+  ],
+  "systems": 8,
+  "repos": 21,
+  "exposures": {
+    "codex": "CLI 0.169.0 / ChatGPT / MCP",
+    "sdk": "openai-agents 0.27.0 / Responses API",
+    "native": "Go 1.27.4 / Responses API"
+  },
+  "pricing": "USD per million short context, ordinary 2, cache read 0.1, cache write 2.50, output including reasoning 10"
+}

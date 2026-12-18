@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "change": "CA-INTEL-01",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "E01",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-E01"
+      ],
+      "depends": [],
+      "outputs": [
+        "docs/metrics/README.md"
+      ]
+    },
+    {
+      "id": "E02",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-E02"
+      ],
+      "depends": [
+        "E01"
+      ],
+      "outputs": [
+        "docs/metrics/README.md#E02"
+      ]
+    },
+    {
+      "id": "E03",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-E03"
+      ],
+      "depends": [
+        "E02"
+      ],
+      "outputs": [
+        "docs/metrics/README.md#E03"
+      ]
+    },
+    {
+      "id": "E04",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-E04"
+      ],
+      "depends": [
+        "E03"
+      ],
+      "outputs": [
+        "docs/metrics/atlas_metrics.py"
+      ]
+    },
+    {
+      "id": "E05",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-E05"
+      ],
+      "depends": [
+        "E04"
+      ],
+      "outputs": [
+        "docs/sdd/verify.py"
+      ]
+    },
+    {
+      "id": "M28",
+      "owner": "leader",
+      "domain": "D11",
+      "criteria": [
+        "AC-M28"
+      ],
+      "depends": [
+        "E05"
+      ],
+      "outputs": [
+        "internal/intel"
+      ]
+    },
+    {
+      "id": "M29",
+      "owner": "leader",
+      "domain": "D12",
+      "criteria": [
+        "AC-M29"
+      ],
+      "depends": [
+        "M28"
+      ],
+      "outputs": [
+        "internal/semantic"
+      ]
+    },
+    {
+      "id": "M30",
+      "owner": "leader",
+      "domain": "D11",
+      "criteria": [
+        "AC-M30"
+      ],
+      "depends": [
+        "M29"
+      ],
+      "outputs": [
+        "internal/semantic#binding"
+      ]
+    },
+    {
+      "id": "M31",
+      "owner": "leader",
+      "domain": "D12",
+      "criteria": [
+        "AC-M31"
+      ],
+      "depends": [
+        "M30"
+      ],
+      "outputs": [
+        "internal/semantic#flow"
+      ]
+    },
+    {
+      "id": "M32",
+      "owner": "leader",
+      "domain": "D07",
+      "criteria": [
+        "AC-M32"
+      ],
+      "depends": [
+        "M28"
+      ],
+      "outputs": [
+        "internal/analysis/contracts"
+      ]
+    },
+    {
+      "id": "M33",
+      "owner": "leader",
+      "domain": "D09",
+      "criteria": [
+        "AC-M33"
+      ],
+      "depends": [
+        "M31",
+        "M32"
+      ],
+      "outputs": [
+        "internal/analysis/sdk_dispatch.go"
+      ]
+    },
+    {
+      "id": "M34",
+      "owner": "leader",
+      "domain": "D12",
+      "criteria": [
+        "AC-M34"
+      ],
+      "depends": [
+        "M33"
+      ],
+      "outputs": [
+        "internal/analysis/verification.go"
+      ]
+    },
+    {
+      "id": "M35",
+      "owner": "leader",
+      "domain": "D09",
+      "criteria": [
+        "AC-M35"
+      ],
+      "depends": [
+        "M28"
+      ],
+      "outputs": [
+        "web/src"
+      ]
+    },
+    {
+      "id": "M36",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-M36"
+      ],
+      "depends": [
+        "M34",
+        "M35"
+      ],
+      "outputs": [
+        "docs/changes/CA-INTEL-01/README.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "E01-p",
+      "criterion": "AC-E01",
+      "kind": "positive",
+      "procedure": "指标层级与观察边界"
+    },
+    {
+      "id": "E01-n",
+      "criterion": "AC-E01",
+      "kind": "negative",
+      "procedure": "不得把位置相交计成可信解答"
+    },
+    {
+      "id": "E02-p",
+      "criterion": "AC-E02",
+      "kind": "positive",
+      "procedure": "质量维度交叉映射"
+    },
+    {
+      "id": "E02-n",
+      "criterion": "AC-E02",
+      "kind": "negative",
+      "procedure": "不得漏掉安全和费用"
+    },
+    {
+      "id": "E03-p",
+      "criterion": "AC-E03",
+      "kind": "positive",
+      "procedure": "领域指标可唯一查找"
+    },
+    {
+      "id": "E03-n",
+      "criterion": "AC-E03",
+      "kind": "negative",
+      "procedure": "重复或无来源拒绝"
+    },
+    {
+      "id": "E04-p",
+      "criterion": "AC-E04",
+      "kind": "positive",
+      "procedure": "指标计算和缺测契约"
+    },
+    {
+      "id": "E04-n",
+      "criterion": "AC-E04",
+      "kind": "negative",
+      "procedure": "不得将未知费用填零"
+    },
+    {
+      "id": "E05-p",
+      "criterion": "AC-E05",
+      "kind": "positive",
+      "procedure": "基线复算与任务绑定"
+    },
+    {
+      "id": "E05-n",
+      "criterion": "AC-E05",
+      "kind": "negative",
+      "procedure": "不认识的指标拒绝"
+    },
+    {
+      "id": "M28-p",
+      "criterion": "AC-M28",
+      "kind": "positive",
+      "procedure": "快照接入受控分析，冻结离线比较"
+    },
+    {
+      "id": "M28-n",
+      "criterion": "AC-M28",
+      "kind": "negative",
+      "procedure": "跨权限、跨范围不可复用"
+    },
+    {
+      "id": "M29-p",
+      "criterion": "AC-M29",
+      "kind": "positive",
+      "procedure": "语法位置、作用域、符号身份可查询"
+    },
+    {
+      "id": "M29-n",
+      "criterion": "AC-M29",
+      "kind": "negative",
+      "procedure": "同名声明和注释不可误连"
+    },
+    {
+      "id": "M30-p",
+      "criterion": "AC-M30",
+      "kind": "positive",
+      "procedure": "解析调用方、接收者和类型"
+    },
+    {
+      "id": "M30-n",
+      "criterion": "AC-M30",
+      "kind": "negative",
+      "procedure": "多候选不可强行唯一"
+    },
+    {
+      "id": "M31-p",
+      "criterion": "AC-M31",
+      "kind": "positive",
+      "procedure": "从出口追踪条件、实参和赋值"
+    },
+    {
+      "id": "M31-n",
+      "criterion": "AC-M31",
+      "kind": "negative",
+      "procedure": "不得合并互斥路径"
+    },
+    {
+      "id": "M32-p",
+      "criterion": "AC-M32",
+      "kind": "positive",
+      "procedure": "按跨仓契约筛选补查入口"
+    },
+    {
+      "id": "M32-n",
+      "criterion": "AC-M32",
+      "kind": "negative",
+      "procedure": "方法、版本、方向不符不连"
+    },
+    {
+      "id": "M33-p",
+      "criterion": "AC-M33",
+      "kind": "positive",
+      "procedure": "问题驱动补查，限制无关展开"
+    },
+    {
+      "id": "M33-n",
+      "criterion": "AC-M33",
+      "kind": "negative",
+      "procedure": "保留未知和原有预算"
+    },
+    {
+      "id": "M34-p",
+      "criterion": "AC-M34",
+      "kind": "positive",
+      "procedure": "逐项检查声明、引证、冲突"
+    },
+    {
+      "id": "M34-n",
+      "criterion": "AC-M34",
+      "kind": "negative",
+      "procedure": "错误引用、条件、结果不得自动确认"
+    },
+    {
+      "id": "M35-p",
+      "criterion": "AC-M35",
+      "kind": "positive",
+      "procedure": "增量维护、关系与风险可查"
+    },
+    {
+      "id": "M35-n",
+      "criterion": "AC-M35",
+      "kind": "negative",
+      "procedure": "新增入口和撤权不能漏失效"
+    },
+    {
+      "id": "M36-p",
+      "criterion": "AC-M36",
+      "kind": "positive",
+      "procedure": "同条件回放、模拟和报告"
+    },
+    {
+      "id": "M36-n",
+      "criterion": "AC-M36",
+      "kind": "negative",
+      "procedure": "不把缺测记成通过"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "change": "CA-LOOP-01",
+  "revision": "r1",
+  "author": "leader",
+  "mode": "high",
+  "baseline": "CA-INTEL-01 r1 rc1",
+  "criteria": [
+    {
+      "id": "AC-P0",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "保留原始基线、职责、验收条件和版本",
+      "reject": "基线变动或检查缺项"
+    },
+    {
+      "id": "AC-P1",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "按类型判定 38 项指标并保存双标和未决",
+      "reject": "空分母误过、无关任务绑定、无终判却报可信"
+    },
+    {
+      "id": "AC-P2",
+      "rule": "CA-ANALYZE",
+      "domain": "D11",
+      "expect": "保留构建条件、分支身份、调用位置和降级",
+      "reject": "跨权限复用、互斥混合或错误唯一绑定"
+    },
+    {
+      "id": "AC-P3",
+      "rule": "CA-DISPATCH",
+      "domain": "D09",
+      "expect": "展示双端依据和每处缺口，遵守预算",
+      "reject": "残缺契约确证、错证通过或等价正例误拦"
+    },
+    {
+      "id": "AC-P4",
+      "rule": "CA-MONITOR",
+      "domain": "D09",
+      "expect": "变更可比性与阻断原因可追溯",
+      "reject": "误报零移除或空证据通过"
+    },
+    {
+      "id": "AC-P5",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "清单保留失败、缺失、冲突与分层差异",
+      "reject": "污染、失踪、错版、超时被当成成功"
+    },
+    {
+      "id": "AC-P6",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "去重、恢复、隔离、追证、打回和下游失效可验证",
+      "reject": "撤权可见、重复计费、缺失填零、旧结果准出"
+    },
+    {
+      "id": "AC-P7",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "留存逐项证据、差异、失败和独立裁决",
+      "reject": "借历史分数或模拟结果替代生产审批"
+    }
+  ]
+}

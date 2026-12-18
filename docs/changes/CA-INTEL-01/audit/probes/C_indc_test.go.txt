@@ -1,0 +1,239 @@
+package analysis
+
+import (
+	"codeatlas/internal/resource"
+	"codeatlas/internal/sdk"
+	"context"
+	"fmt"
+	"strings"
+	"testing"
+)
+
+func TestCContractCounterexamples(t *testing.T) {
+	cases := []struct {
+		tag  string
+		a, b file
+		end  int
+		pass bool
+	}{
+		{"positive", file{"a.ts", `fetch("/v2/items",{method:"POST"})`}, file{"r.ts", `router.post("/v2/items",put)`}, 0, true},
+		{"opposite", file{"a.ts", `fetch("/v2/items",{method:"POST"})`}, file{"r.ts", `router.get("/v2/items",put)`}, 0, false},
+		{"override", file{"a.js", `fetch("/v2/items",{method:"POST", ...{method:"GET"}})`}, file{"r.ts", `router.post("/v2/items",put)`}, 0, false},
+		{"registeredOtherVersion", file{"a.go", `package client
+func call(){ cc.Invoke(ctx,"/inventory.v2.Stock/Adjust",in,out) }`}, file{"r.go", `package main
+import stockv1 "example.org/inventory/v1"
+func setup(){ stockv1.RegisterStockServer(s,service) }
+var Stock_ServiceDesc = grpc.ServiceDesc{ServiceName:"inventory.v2.Stock", Methods: []grpc.MethodDesc{{MethodName:"Adjust",Handler:handleAdjust}}}`}, 0, false},
+		{"dynamicVersion", file{"a.go", `package client
+func call(){ cc.Invoke(ctx,"/inventory.v2.Stock/Adjust",in,out) }`}, file{"r.go", `package main
+func setup(){ v1.RegisterStockServer(s,service) }
+var Stock_ServiceDesc = grpc.ServiceDesc{ServiceName:"inventory.v2.Stock"+".Other", Methods: []grpc.MethodDesc{{MethodName:"Adjust",Handler:handleAdjust}}}`}, 0, false},
+		{"wantStreaming", file{"a.go", `package client
+func call(){ cc.NewStream(ctx, desc,"/inventory.v2.Stock/Watch") }`}, file{"r.go", `package main
+func setup(){ pb.RegisterStockServer(s,service) }
+var Stock_ServiceDesc = grpc.ServiceDesc{ServiceName:"inventory.v2.Stock",Streams: []grpc.StreamDesc{{StreamName:"Watch", Handler:watchStream}}}`}, 0, true},
+		{"yamlBlockScalar", file{"a.py", `os.getenv("TRANSFER_LIMIT")`}, file{"r.yaml", "description: |\n  TRANSFER_LIMIT: example"}, 0, false},
+		{"unreadMethod", file{"a.ts", "fetch('/v2/items',\n{method:'POST'})"}, file{"r.ts", `router.post("/v2/items",put)`}, 1, false},
+		{"textualWrongRead", file{"a.ts", `fetch("/v2/items",{method:"POST"})`}, file{"r.py", "@app.post(\n   '/v2/items'\n)\ndef submit(): pass"}, 0, true},
+	}
+	for _, tc := range cases {
+		t.Run(tc.tag, func(t *testing.T) {
+			r, s := contractSimulation(t, tc.a, tc.b)
+			r.seen = map[string]bool{}
+			r.req.MaxDepth = 2
+			if tc.end != 0 {
+				s.Steps[0].End = tc.end
+			}
+			err := r.discover(context.Background(), sdkJob{repo: s.Repo, chain: []string{s.Repo}}, sdk.Report{}, s)
+			if err != nil {
+				t.Fatal(err)
+			}
+			strong := 0
+			for _, q := range r.queue {
+				for _, rp := range q.routes {
+					if !rp.weak {
+						strong++
+					}
+					t.Logf("job=%s %s to=%s:%d-%d weak=%v", q.repo, q.entry, rp.dest.File, rp.dest.Line, rp.dest.End, rp.weak)
+				}
+			}
+			t.Logf("unknowns=%v", r.out.Unknowns)
+			if (strong > 0) != tc.pass {
+				t.Errorf("expected route=%t, strong routes=%d", tc.pass, strong)
+			}
+		})
+	}
+}
+func TestCDispatch(t *testing.T) {
+	for _, tc := range []struct {
+		tag, question, hint, unresolved string
+		depth                           int
+		missing                         bool
+	}{
+		{"englishExact", "Follow reserveFunds", "reserveFunds", "", 1, false},
+		{"chinese", "支付后如何预留资金，忽略提醒？", "checkout", "", 1, false},
+		{"genericPOST", "POST 的预留资金怎么处理？", "checkout", "", 1, false},
+		{"unresolved", "支付后如何预留资金？", "checkout", "reserveFunds", 2, false},
+		{"missingExternal", "先追 reserveFunds 再追 dispatchOrder", "reserveFunds", "", 1, true},
+	} {
+		t.Run(tc.tag, func(t *testing.T) {
+			r, s := contractSimulation(t, file{"a.ts", "fetch('/reminder',{method:'POST'})\nfetch('/reserveFunds',{method:'POST'})\nfetch('/dispatchOrder',{method:'POST'})"}, file{"r.ts", `router.post("/reminder",notify)`}, file{"p.ts", `router.post("/reserveFunds",debit)`})
+			r.req.Hints = []string{tc.hint}
+			r.req.Question = tc.question
+			r.req.MaxDepth = 3
+			r.seen = map[string]bool{}
+			j := sdkJob{repo: s.Repo, chain: []string{s.Repo}}
+			if tc.depth > 1 {
+				j.chain = []string{"upstream", s.Repo}
+			}
+			rep := sdk.Report{}
+			if tc.unresolved != "" {
+				rep.UnresolvedItems = []string{tc.unresolved}
+			}
+			if tc.missing {
+				rep.ExternalCalls = []sdk.Finding{{Text: "dispatchOrder", Refs: []string{"r1"}}}
+			}
+			if err := r.discover(context.Background(), j, rep, s); err != nil {
+				t.Fatal(err)
+			}
+			var jobs []string
+			for _, q := range r.queue {
+				jobs = append(jobs, q.repo+" "+q.entry)
+			}
+			t.Logf("jobs=%v unknowns=%v", jobs, r.out.Unknowns)
+			if len(jobs) != 1 || !strings.Contains(jobs[0], "reserveFunds") {
+				t.Errorf("expected only reserveFunds")
+			}
+			if tc.missing && !strings.Contains(fmt.Sprint(r.out.Unknowns), "dispatchOrder") {
+				t.Errorf("missing external disappeared")
+			}
+		})
+	}
+}
+func TestCPartialPeer(t *testing.T) {
+	r, s := contractSimulation(t, file{"a.ts", `fetch("/v2/items",{method:"POST"})`}, file{"r.ts", "router.post(\n'/v2/items',\nsubmit)"})
+	r.req.MaxDepth = 2
+	r.seen = map[string]bool{}
+	if err := r.discover(context.Background(), sdkJob{repo: s.Repo, chain: []string{s.Repo}}, sdk.Report{}, s); err != nil {
+		t.Fatal(err)
+	}
+	if len(r.queue) != 1 {
+		t.Skipf("route unavailable %v", r.queue)
+	}
+	q := r.queue[0]
+	t.Logf("dest=%+v", q.routes[0].dest)
+	peer := Source{ID: "peer", Repo: q.repo, Commit: r.indexes[q.repo].repo.Commit, Steps: []Step{{File: "r.ts", Kind: "read", ID: "q", ReadID: "again", Line: 1, End: 1}}}
+	if err := r.connect(q, peer); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("evidence=%v unknowns=%v", r.out.Evidence, r.out.Unknowns)
+	if len(r.out.Evidence) > 0 {
+		t.Errorf("partial read does not include path")
+	}
+}
+func TestCReread(t *testing.T) {
+	for _, n := range []int{1, 3} {
+		t.Run(fmt.Sprintf("lines%d", n), func(t *testing.T) {
+			a := file{"a.ts", `fetch("/v2/items",{method:"POST"})`}
+			b := file{"r.ts", "router.post(\n'/v2/items',\nsubmit)"}
+			r, _ := contractSimulation(t, a, b)
+			r.out.Insight = &Insight{}
+			r.req.SDK = &SDKOptions{}
+			r.req.MaxDepth = 2
+			r.seen = map[string]bool{}
+			convert := func(j sdkJob, f file, end int) Source {
+				x := r.indexes[j.repo]
+				x.original = map[string]string{f.name: f.body}
+				hash := readDigest("r1", f.name, 1, strings.Split(f.body, "\n")[:end])
+				rep := sdk.Report{Sources: map[string]sdk.Receipt{"r1": {File: f.name, Start: 1, End: end, Hash: hash}}, Findings: []sdk.Finding{{Text: "已读取函数调用", Refs: []string{"r1"}}}}
+				s, e := r.convert(context.Background(), j, TaskReport{ID: j.repo, Repo: j.repo, Commit: x.repo.Commit}, rep)
+				if e != nil {
+					t.Fatal(e)
+				}
+				return s
+			}
+			j := sdkJob{repo: "sim/a", chain: []string{"sim/a"}}
+			s := convert(j, a, 1)
+			if err := r.discover(context.Background(), j, sdk.Report{}, s); err != nil || len(r.queue) != 1 {
+				t.Fatal(err, len(r.queue))
+			}
+			q := r.queue[0]
+			peer := convert(q, b, n)
+			if e := r.connect(q, peer); e != nil {
+				t.Fatal(e)
+			}
+			e := r.out.Evidence[len(r.out.Evidence)-1]
+			t.Logf("dest=%d-%d, verified=%d-%d, links=%d, unknowns=%v, detail=%s", q.routes[0].dest.Line, q.routes[0].dest.End, peer.Steps[0].Line, peer.Steps[0].End, len(e.Links), r.out.Unknowns, e.Detail)
+			if (n == 3) != (len(e.Links) > 0) {
+				t.Errorf("incomplete peer accepted")
+			}
+		})
+	}
+}
+func TestCDepth(t *testing.T) {
+	r, s := contractSimulation(t, file{"a.ts", "fetch('/reminder')\nfetch('/reserveFunds')"}, file{"r.ts", `router.get("/reminder",notify)`}, file{"p.ts", `router.get("/reserveFunds",debit)`})
+	r.req.Question = "reminder reserveFunds"
+	r.req.MaxDepth = 1
+	r.seen = map[string]bool{}
+	j := sdkJob{repo: s.Repo, chain: []string{"upstream", s.Repo}}
+	if err := r.discover(context.Background(), j, sdk.Report{}, s); err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("jobs=%d unknowns=%v", len(r.queue), r.out.Unknowns)
+	if len(r.queue) != 0 {
+		t.Fatalf("depth ceiling bypassed")
+	}
+	if !strings.Contains(fmt.Sprint(r.out.Unknowns), "sim/c") || !strings.Contains(fmt.Sprint(r.out.Unknowns), "sim/b") {
+		t.Errorf("incomplete deferred list")
+	}
+}
+func TestCMixed(t *testing.T) {
+	const a = "fetch('/reserveFunds',{method:'POST'})\nfetch('/dispatchOrder',{method:'POST'})"
+	const b = "router.post(\n'/reserveFunds',\nsubmit)"
+	app, api := checkout(t, "app", "a.ts", a), checkout(t, "api", "b.ts", b)
+	for _, tc := range []struct {
+		tag      string
+		end, max int
+	}{{"partial", 1, 3}, {"matchedPlusMissing", 3, 3}, {"maxOne", 3, 1}} {
+		t.Run(tc.tag, func(t *testing.T) {
+			req := Request{Repos: []resource.Repo{app, api}, Entry: "app", Question: "先查 reserveFunds 再查 dispatchOrder", Hints: []string{"reserveFunds"}, MaxTasks: tc.max, SDK: &SDKOptions{MaxCost: 1, MaxTaskCost: 0.25, MaxTools: 8}}
+			var calls []string
+			req.SDK.Analyzer = sdkFunc(func(ctx context.Context, r resource.Repo, task sdk.Task, emit func(sdk.Event)) (sdk.Report, error) {
+				calls = append(calls, r.ID)
+				cost := 0.01
+				rep := sdk.Report{Cost: &cost, Calls: 2, Sources: map[string]sdk.Receipt{}, Findings: []sdk.Finding{{Text: "已核对调用位置", Refs: []string{"r1"}}}}
+				if r.ID == "app" {
+					for i, txt := range strings.Split(a, "\n") {
+						id := fmt.Sprint("r", i+1)
+						rep.Sources[id] = sdk.Receipt{File: "a.ts", Start: i + 1, End: i + 1, Hash: readDigest(id, "a.ts", i+1, []string{txt})}
+					}
+					rep.ExternalCalls = []sdk.Finding{{Text: "reserveFunds", Refs: []string{"r1"}}, {Text: "dispatchOrder", Refs: []string{"r2"}}}
+				} else {
+					rep.Sources["r1"] = sdk.Receipt{File: "b.ts", Start: 1, End: tc.end, Hash: readDigest("r1", "b.ts", 1, strings.Split(b, "\n")[:tc.end])}
+				}
+				return rep, nil
+			})
+			out, err := Analyze(context.Background(), req)
+			links := 0
+			for _, e := range out.Evidence {
+				links += len(e.Links)
+			}
+			t.Logf("calls=%v err=%v links=%d gaps=%v rows=%d review=%t", calls, err, links, out.Unknowns, len(out.Rows), out.ReviewRequired)
+			if tc.max == 1 {
+				if err == nil || len(calls) != 1 || len(out.Rows) != 0 {
+					t.Fatal("budget failed")
+				}
+				return
+			}
+			if err != nil || len(calls) != 2 {
+				t.Fatal(err, calls)
+			}
+			if (tc.end == 3) != (links > 0) {
+				t.Error("partial read passed")
+			}
+			if !strings.Contains(fmt.Sprint(out.Unknowns), "dispatchOrder") {
+				t.Error("no gap for missing external")
+			}
+		})
+	}
+}

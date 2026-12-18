@@ -1,0 +1,64 @@
+package resource
+
+import (
+	"context"
+	"errors"
+	"strings"
+	"testing"
+)
+
+func TestPeerCReceiptTransitions(t *testing.T) {
+	f, a := newFixture(t)
+	locked := f.revision("data", "hello", "100644")
+	b, c := a, a
+	b.ID = "gh/two"
+	c.ID = "gh/three"
+	for _, stop := range []string{"deny", "cancel", "none"} {
+		t.Run(stop, func(t *testing.T) {
+			var got []string
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			revoked := false
+			ctx = WithAccess(ctx, func(a Access) {
+				got = append(got, a.Repo+":"+a.State)
+				if (a.State == "verified" && (a.Locked != locked || a.Actual != locked)) || (a.State == "skipped" && (a.Actual != "" || a.Locked != "")) {
+					t.Errorf("untruthful receipt %+v", a)
+				}
+			})
+			ctx = WithPermission(ctx, func(repo string) bool { return !revoked })
+			ctx = WithResolved(ctx, func(r Repo) error {
+				if r.ID == b.ID {
+					switch stop {
+					case "deny":
+						revoked = true
+					case "cancel":
+						cancel()
+					}
+				}
+				return nil
+			})
+			repos, err := Acquire(ctx, t.TempDir(), []Repo{a, b, c})
+			defer Release(repos)
+			want := "gh/sample:requested gh/two:requested gh/three:requested gh/sample:resolved gh/sample:verified gh/two:resolved "
+			if stop == "none" {
+				want += "gh/two:verified gh/three:resolved gh/three:verified"
+				if err != nil || len(repos) != 3 {
+					t.Error(err)
+				}
+			} else {
+				state, expected := "denied", ErrDenied
+				if stop == "cancel" {
+					state, expected = "interrupted", context.Canceled
+				}
+				want += "gh/two:" + state + " gh/three:skipped"
+				if !errors.Is(err, expected) || len(repos) != 0 {
+					t.Error(err)
+				}
+			}
+			t.Logf("%v", got)
+			if strings.Join(got, " ") != want {
+				t.Errorf("want %s", want)
+			}
+		})
+	}
+}

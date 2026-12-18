@@ -1,0 +1,452 @@
+=== RUN   TestPeerCStaticGlobal
+=== RUN   TestPeerCStaticGlobal/single
+    peer_c_local_test.go:48: input → Run results 1/1
+=== RUN   TestPeerCStaticGlobal/twice
+    peer_c_local_test.go:48: input → Run results 2/2
+--- PASS: TestPeerCStaticGlobal (0.00s)
+    --- PASS: TestPeerCStaticGlobal/single (0.00s)
+    --- PASS: TestPeerCStaticGlobal/twice (0.00s)
+=== RUN   TestPeerCAliasWrapper
+=== RUN   TestPeerCAliasWrapper/direct
+    peer_c_local_test.go:77: L8 -> L4 resolved
+    peer_c_local_test.go:77: L9 -> L4 resolved
+=== RUN   TestPeerCAliasWrapper/platform
+    peer_c_local_test.go:77: L8 -> L4 candidate
+    peer_c_local_test.go:77: L8 -> L5 candidate
+    peer_c_local_test.go:77: L9 -> L4 resolved
+=== RUN   TestPeerCAliasWrapper/malformed
+    peer_c_local_test.go:77: L8 -> L4 candidate
+    peer_c_local_test.go:77: L9 -> L4 candidate
+--- PASS: TestPeerCAliasWrapper (0.00s)
+    --- PASS: TestPeerCAliasWrapper/direct (0.00s)
+    --- PASS: TestPeerCAliasWrapper/platform (0.00s)
+    --- PASS: TestPeerCAliasWrapper/malformed (0.00s)
+PASS
+ok  	codeatlas/internal/semantic	0.308s
+=== RUN   TestPeerCConflictAndRevocation
+    peer_c_local_test.go:58: retained {Repo:r Commit:b Files:1 Parsed:0 Reused:1 Removed:2 Comparable:true Previous:a Partial:0 Symbols:1 Edges:2} other {Repo:r Commit:b Files:3 Parsed:3 Reused:0 Removed:0 Comparable:false Previous: Partial:1 Symbols:2 Edges:4} postclear {Repo:r Commit:c Files:1 Parsed:1 Reused:0 Removed:0 Comparable:false Previous: Partial:0 Symbols:1 Edges:2}
+--- PASS: TestPeerCConflictAndRevocation (0.00s)
+PASS
+ok  	codeatlas/internal/intel	0.352s
+=== RUN   TestPeerCReceiptTransitions
+=== RUN   TestPeerCReceiptTransitions/deny
+    peer_c_local_test.go:58: [gh/sample:requested gh/two:requested gh/three:requested gh/sample:resolved gh/sample:verified gh/two:resolved gh/two:denied gh/three:skipped]
+=== RUN   TestPeerCReceiptTransitions/cancel
+    peer_c_local_test.go:58: [gh/sample:requested gh/two:requested gh/three:requested gh/sample:resolved gh/sample:verified gh/two:resolved gh/two:interrupted gh/three:skipped]
+=== RUN   TestPeerCReceiptTransitions/none
+    peer_c_local_test.go:58: [gh/sample:requested gh/two:requested gh/three:requested gh/sample:resolved gh/sample:verified gh/two:resolved gh/two:verified gh/three:resolved gh/three:verified]
+--- PASS: TestPeerCReceiptTransitions (3.18s)
+    --- PASS: TestPeerCReceiptTransitions/deny (0.60s)
+    --- PASS: TestPeerCReceiptTransitions/cancel (0.71s)
+    --- PASS: TestPeerCReceiptTransitions/none (1.55s)
+PASS
+ok  	codeatlas/internal/resource	3.509s
+=== RUN   TestDIndependentExecution
+=== RUN   TestDIndependentExecution/cycle
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25) beta(0.25)] stages=[desk-done- alpha-done- beta-done-] err=<nil> gaps=[alpha · HTTP GET /issueMarker · HTTP GET /moveBeacon 为已查仓库的新线索，需核实本轮读取是否覆盖]
+=== RUN   TestDIndependentExecution/unavailable
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25) beta(0.25)] stages=[desk-done- alpha-failed-unavailable beta-done-] err=<nil> gaps=[alpha · HTTP GET /issueMarker 补查不可用，未能核实该候选 alpha · HTTP GET /issueMarker · HTTP GET /moveBeacon 为已查仓库的新线索，需核实本轮读取是否覆盖]
+=== RUN   TestDIndependentExecution/unavailableLast
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25) beta(0.25)] stages=[desk-done- alpha-done- beta-failed-unavailable] err=SDK unavailable · beta · SDK 补查不可用，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/denied
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-denied] err=SDK denied · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/quota
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-budget] err=SDK budget · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/resourceLimit
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-budget] err=SDK budget · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/provider
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-provider] err=SDK provider · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/invalid
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-invalid_output] err=SDK invalid_output · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/timeout
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-timeout] err=SDK timeout · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/toolCap
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-budget] err=SDK budget · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/costCap
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-budget] err=SDK budget · alpha · SDK 单仓任务未通过，未生成可发布结论 gaps=[]
+=== RUN   TestDIndependentExecution/totalCap
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-failed-unavailable beta-blocked-budget] err=SDK budget · 任务数或可用费用不足，未完成补查 gaps=[alpha · HTTP GET /issueMarker 补查不可用，未能核实该候选]
+=== RUN   TestDIndependentExecution/decreasingCost
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.24)] stages=[desk-done- alpha-failed-unavailable beta-blocked-budget] err=SDK budget · 任务数或可用费用不足，未完成补查 gaps=[alpha · HTTP GET /issueMarker 补查不可用，未能核实该候选]
+=== RUN   TestDIndependentExecution/taskCap
+    independent_exec_test.go:96: calls=[desk(0.25) alpha(0.25)] stages=[desk-done- alpha-done- beta-blocked-budget] err=SDK budget · 任务数或可用费用不足，未完成补查 gaps=[]
+--- PASS: TestDIndependentExecution (0.02s)
+    --- PASS: TestDIndependentExecution/cycle (0.00s)
+    --- PASS: TestDIndependentExecution/unavailable (0.00s)
+    --- PASS: TestDIndependentExecution/unavailableLast (0.00s)
+    --- PASS: TestDIndependentExecution/denied (0.00s)
+    --- PASS: TestDIndependentExecution/quota (0.00s)
+    --- PASS: TestDIndependentExecution/resourceLimit (0.00s)
+    --- PASS: TestDIndependentExecution/provider (0.00s)
+    --- PASS: TestDIndependentExecution/invalid (0.00s)
+    --- PASS: TestDIndependentExecution/timeout (0.00s)
+    --- PASS: TestDIndependentExecution/toolCap (0.00s)
+    --- PASS: TestDIndependentExecution/costCap (0.00s)
+    --- PASS: TestDIndependentExecution/totalCap (0.00s)
+    --- PASS: TestDIndependentExecution/decreasingCost (0.00s)
+    --- PASS: TestDIndependentExecution/taskCap (0.00s)
+=== RUN   TestDIndependentNoWeakRoom
+    independent_exec_test.go:134: calls=[lamp] stages=[lamp-done-] err=<nil> gaps=[shelf · 单一共享字段未能定位问题中的操作]
+--- PASS: TestDIndependentNoWeakRoom (0.01s)
+=== RUN   TestDIndependentProtocol
+=== RUN   TestDIndependentProtocol/httpPositive
+    independent_p3_test.go:93: jobs=[正查 HTTP GET /grid] strong=[正查 HTTP GET /grid 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[]
+=== RUN   TestDIndependentProtocol/httpOverridden
+    independent_p3_test.go:93: jobs=[] strong=[] gaps=[已读调用含动态或不完整契约，未确定对端]
+=== RUN   TestDIndependentProtocol/httpShadow
+    independent_p3_test.go:93: jobs=[] strong=[] gaps=[已读调用含动态或不完整契约，未确定对端]
+=== RUN   TestDIndependentProtocol/gqlPositive
+    independent_p3_test.go:93: jobs=[正查 GraphQL query.nextMarker] strong=[正查 GraphQL query.nextMarker 静态契约候选，字段与实际生效版本待核，未证明解析器注册 两端均有读取依据，实际运行绑定待核] gaps=[]
+=== RUN   TestDIndependentProtocol/gqlWrongRoot
+    independent_p3_test.go:93: jobs=[符号补查 nextMarker] strong=[] gaps=[sim/b 仅有共享标识符线索，跨仓调用绑定未核实]
+=== RUN   TestDIndependentProtocol/gqlFieldsOnly
+    independent_p3_test.go:93: jobs=[符号补查 nextMarker] strong=[] gaps=[GraphQL query.nextMarker 未读到完整的根声明或注册信息 sim/b 仅有共享标识符线索，跨仓调用绑定未核实]
+=== RUN   TestDIndependentProtocol/configPositive
+    independent_p3_test.go:93: jobs=[正查 配置 render.color] strong=[正查 配置 render.color 静态契约候选，字段与实际生效版本待核，加载顺序与覆盖关系未知 两端均有读取依据，实际运行绑定待核] gaps=[]
+=== RUN   TestDIndependentProtocol/configLeafOnly
+    independent_p3_test.go:93: jobs=[正查 配置 render.color] strong=[] gaps=[sim/b · 正查 配置 render.color 静态契约候选，字段与实际生效版本待核，加载顺序与覆盖关系未知 未读取补查入口对应行段，跨仓关系无法核实]
+=== RUN   TestDIndependentProtocol/rpcPositive
+    independent_p3_test.go:93: jobs=[正查 grpc frame.v4.Board.Place] strong=[正查 grpc frame.v4.Board.Place 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[]
+=== RUN   TestDIndependentProtocol/rpcMismatch
+    independent_p3_test.go:93: jobs=[] strong=[] gaps=[]
+=== RUN   TestDIndependentProtocol/rpcNoHandlerRead
+    independent_p3_test.go:93: jobs=[正查 grpc frame.v4.Board.Place] strong=[] gaps=[sim/b · 正查 grpc frame.v4.Board.Place 静态契约候选，字段与实际生效版本待核 未读取补查入口对应行段，跨仓关系无法核实]
+=== RUN   TestDIndependentProtocol/rpcWrongRegistration
+    independent_p3_test.go:93: jobs=[] strong=[] gaps=[]
+=== RUN   TestDIndependentProtocol/messagePositive
+    independent_p3_test.go:93: jobs=[正查 消息主题 stamps.v7] strong=[正查 消息主题 stamps.v7 两端均有读取依据，实际运行绑定待核] gaps=[]
+=== RUN   TestDIndependentProtocol/messageMismatch
+    independent_p3_test.go:93: jobs=[] strong=[] gaps=[]
+--- PASS: TestDIndependentProtocol (0.01s)
+    --- PASS: TestDIndependentProtocol/httpPositive (0.00s)
+    --- PASS: TestDIndependentProtocol/httpOverridden (0.00s)
+    --- PASS: TestDIndependentProtocol/httpShadow (0.00s)
+    --- PASS: TestDIndependentProtocol/gqlPositive (0.00s)
+    --- PASS: TestDIndependentProtocol/gqlWrongRoot (0.00s)
+    --- PASS: TestDIndependentProtocol/gqlFieldsOnly (0.00s)
+    --- PASS: TestDIndependentProtocol/configPositive (0.00s)
+    --- PASS: TestDIndependentProtocol/configLeafOnly (0.00s)
+    --- PASS: TestDIndependentProtocol/rpcPositive (0.00s)
+    --- PASS: TestDIndependentProtocol/rpcMismatch (0.00s)
+    --- PASS: TestDIndependentProtocol/rpcNoHandlerRead (0.00s)
+    --- PASS: TestDIndependentProtocol/rpcWrongRegistration (0.00s)
+    --- PASS: TestDIndependentProtocol/messagePositive (0.00s)
+    --- PASS: TestDIndependentProtocol/messageMismatch (0.00s)
+=== RUN   TestDIndependentDispatch
+=== RUN   TestDIndependentDispatch/sameReceipt
+    independent_p3_test.go:115: jobs=[正查 HTTP GET /windowScale] strong=[正查 HTTP GET /windowScale 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[sim/a · x.ts L2 外部调用 HTTP GET /archiveNib 缺少可核对的授权对端]
+=== RUN   TestDIndependentDispatch/onePeerPartial
+    independent_p3_test.go:115: jobs=[正查 HTTP GET /windowScale · HTTP GET /archiveNib] strong=[正查 HTTP GET /windowScale 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[sim/b · 正查 HTTP GET /archiveNib 静态契约候选，字段与实际生效版本待核 未读取补查入口对应行段，跨仓关系无法核实]
+=== RUN   TestDIndependentDispatch/onePeerFull
+    independent_p3_test.go:115: jobs=[正查 HTTP GET /windowScale · HTTP GET /archiveNib] strong=[正查 HTTP GET /windowScale 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核 正查 HTTP GET /archiveNib 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[]
+=== RUN   TestDIndependentDispatch/weakIrrelevant
+    independent_p3_test.go:125: jobs=[] strong=[] gaps=[sim/b · 单一共享字段未能定位问题中的操作]
+=== RUN   TestDIndependentDispatch/weakNamed
+    independent_p3_test.go:134: jobs=[符号补查 order_warehouse] strong=[] gaps=[sim/b 仅有共享标识符线索，跨仓调用绑定未核实]
+--- PASS: TestDIndependentDispatch (0.00s)
+    --- PASS: TestDIndependentDispatch/sameReceipt (0.00s)
+    --- PASS: TestDIndependentDispatch/onePeerPartial (0.00s)
+    --- PASS: TestDIndependentDispatch/onePeerFull (0.00s)
+    --- PASS: TestDIndependentDispatch/weakIrrelevant (0.00s)
+    --- PASS: TestDIndependentDispatch/weakNamed (0.00s)
+=== RUN   TestDIndependentBudgetAccounting
+    independent_p3_test.go:146: progress cost=0.24; final=0.01; retained=0.24 calls=2 tokens=50
+--- PASS: TestDIndependentBudgetAccounting (0.00s)
+=== RUN   TestDIndependentVariants
+=== RUN   TestDIndependentVariants/globalFetch
+    independent_variants_test.go:22: jobs=[正查 HTTP GET /ticker] strong=[正查 HTTP GET /ticker 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[]
+=== RUN   TestDIndependentVariants/lexicalShadow
+    independent_variants_test.go:22: jobs=[] strong=[] gaps=[已读调用含动态或不完整契约，未确定对端]
+=== RUN   TestDIndependentVariants/bindingParam
+    independent_variants_test.go:22: jobs=[] strong=[] gaps=[已读调用含动态或不完整契约，未确定对端]
+=== RUN   TestDIndependentVariants/dynamicMethod
+    independent_variants_test.go:22: jobs=[] strong=[] gaps=[已读调用含动态或不完整契约，未确定对端]
+=== RUN   TestDIndependentVariants/secondPath
+    independent_variants_test.go:44: jobs=[正查 HTTP GET /ticker] strong=[正查 HTTP GET /ticker 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[sim/a · scan.ts L2 外部调用 HTTP GET /nextPage 缺少可核对的授权对端]
+=== RUN   TestDIndependentVariants/paraphrased
+    independent_variants_test.go:44: jobs=[正查 HTTP GET /ticker] strong=[正查 HTTP GET /ticker 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[sim/a · scan.ts L2 外部调用 HTTP GET /nextPage 缺少可核对的授权对端]
+=== RUN   TestDIndependentVariants/bothResolved
+    independent_variants_test.go:44: jobs=[正查 HTTP GET /nextPage · HTTP GET /ticker] strong=[正查 HTTP GET /nextPage 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核 正查 HTTP GET /ticker 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核] gaps=[]
+--- PASS: TestDIndependentVariants (0.00s)
+    --- PASS: TestDIndependentVariants/globalFetch (0.00s)
+    --- PASS: TestDIndependentVariants/lexicalShadow (0.00s)
+    --- PASS: TestDIndependentVariants/bindingParam (0.00s)
+    --- PASS: TestDIndependentVariants/dynamicMethod (0.00s)
+    --- PASS: TestDIndependentVariants/secondPath (0.00s)
+    --- PASS: TestDIndependentVariants/paraphrased (0.00s)
+    --- PASS: TestDIndependentVariants/bothResolved (0.00s)
+PASS
+ok  	codeatlas/internal/analysis	0.406s
+=== RUN   TestIndAScopeControls
+    audit_a_probe_test.go:37: first={Repo:demo Commit:one Files:2 Parsed:2 Reused:0 Removed:0 Comparable:false Previous: Partial:0 Symbols:2 Edges:4} second={Repo:demo Commit:two Files:2 Parsed:0 Reused:2 Removed:0 Comparable:true Previous:one Partial:0 Symbols:2 Edges:4}
+    audit_a_probe_test.go:85: no reuse across six scope changes; denied target omitted; late denial, clear in refresh, and cold recovery passed
+--- PASS: TestIndAScopeControls (0.00s)
+=== RUN   TestIndAPartial
+    audit_a_probe_test.go:114: index=[{Repo:demo Commit:one Files:1 Parsed:1 Reused:0 Removed:0 Comparable:false Previous: Partial:1 Symbols:0 Edges:0}] checks=[{Repo:demo State:review Code:partial Detail:索引存在解析降级、未展开路径或遗漏，须回读原文，不能据此排除其他入口。 Evidence:}]
+--- PASS: TestIndAPartial (0.00s)
+=== RUN   TestIndASemanticCases
+=== RUN   TestIndASemanticCases/type-switch
+    audit_a_probe_test.go:148: unmodified Go AST implicit variables: map[var v int:true var v string:true]
+    audit_a_probe_test.go:156: {Kind:declare From:02f4a9b5eabc/p.v@main.go:4:2 To:02f4a9b5eabc/p.v@main.go:4:2 File:main.go TargetFile:main.go Status:resolved Line:4 TargetLine:4}
+    audit_a_probe_test.go:156: {Kind:declare From:02f4a9b5eabc/p.v@main.go:5:2 To:02f4a9b5eabc/p.v@main.go:5:2 File:main.go TargetFile:main.go Status:resolved Line:5 TargetLine:5}
+    audit_a_probe_test.go:156: {Kind:use From:02f4a9b5eabc/p.Type@main.go:2:6#reference@main.go:4:19 To:02f4a9b5eabc/p.v@main.go:4:2 File:main.go TargetFile:main.go Status:resolved Line:4 TargetLine:4}
+    audit_a_probe_test.go:156: {Kind:use From:02f4a9b5eabc/p.Type@main.go:2:6#reference@main.go:5:26 To:02f4a9b5eabc/p.v@main.go:5:2 File:main.go TargetFile:main.go Status:resolved Line:5 TargetLine:5}
+=== RUN   TestIndASemanticCases/global-initializer
+    audit_a_probe_test.go:172: {Kind:call From:02f4a9b5eabc/p.OnStart@main.go:3:5 To:02f4a9b5eabc/p.Load@main.go:2:6 File:main.go TargetFile:main.go Status:resolved Line:3 TargetLine:2}
+    audit_a_probe_test.go:172: {Kind:call From:02f4a9b5eabc/p.OnDemand@main.go:4:6 To:02f4a9b5eabc/p.Load@main.go:2:6 File:main.go TargetFile:main.go Status:resolved Line:4 TargetLine:2}
+=== RUN   TestIndASemanticCases/array-lengths
+    audit_a_probe_test.go:185: unmodified Go check: main.go:3:19: cannot use [3]int{} (value of type [3]int) as [2]int value in argument to Accept
+    audit_a_probe_test.go:189: {Kind:call From:02f4a9b5eabc/p.Use@main.go:3:6 To:02f4a9b5eabc/p.Accept@main.go:2:6 File:main.go TargetFile:main.go Status:candidate Line:3 TargetLine:2}
+=== RUN   TestIndASemanticCases/control-shadow-and-comment
+--- PASS: TestIndASemanticCases (0.00s)
+    --- PASS: TestIndASemanticCases/type-switch (0.00s)
+    --- PASS: TestIndASemanticCases/global-initializer (0.00s)
+    --- PASS: TestIndASemanticCases/array-lengths (0.00s)
+    --- PASS: TestIndASemanticCases/control-shadow-and-comment (0.00s)
+PASS
+ok  	codeatlas/internal/analysis	0.412s
+=== RUN   TestIndependentBPlatformAlias
+    audit_b_binding_flow_test.go:67: truncated=false; query=12
+    audit_b_binding_flow_test.go:67: candidate call 6->4 044de376bdcf/p.Start@common.go:6:6 -> 044de376bdcf/p.First.Rate@common.go:4:16
+    audit_b_binding_flow_test.go:67: candidate receiver 6->4 044de376bdcf/p.v@common.go:6:12 -> 044de376bdcf/p.r@common.go:4:7
+    audit_b_binding_flow_test.go:67: candidate result 4->6 044de376bdcf/p.First.Rate@common.go:4:16#result0 -> 044de376bdcf/p.Start@common.go:6:6#call@common.go:6:39#value0
+    audit_b_binding_flow_test.go:67: resolved return 6->6 044de376bdcf/p.Start@common.go:6:6#call@common.go:6:39#value0 -> 044de376bdcf/p.Start@common.go:6:6#return@common.go:6:26#value0
+    audit_b_binding_flow_test.go:67: candidate call 6->5 044de376bdcf/p.Start@common.go:6:6 -> 044de376bdcf/p.Second.Rate@common.go:5:17
+    audit_b_binding_flow_test.go:67: candidate receiver 6->5 044de376bdcf/p.v@common.go:6:12 -> 044de376bdcf/p.r@common.go:5:7
+    audit_b_binding_flow_test.go:67: candidate result 5->6 044de376bdcf/p.Second.Rate@common.go:5:17#result0 -> 044de376bdcf/p.Start@common.go:6:6#call@common.go:6:39#value0
+    audit_b_binding_flow_test.go:67: resolved exit 6->6 044de376bdcf/p.Start@common.go:6:6#return@common.go:6:26#value0 -> 044de376bdcf/p.Start@common.go:6:6#result0
+--- PASS: TestIndependentBPlatformAlias (0.00s)
+=== RUN   TestIndependentBEmbeddedInterface
+    audit_b_binding_flow_test.go:73: truncated=false; query=12
+    audit_b_binding_flow_test.go:73: candidate call 12->8 044de376bdcf/p.Start@p.go:12:6 -> 044de376bdcf/p.Other.Rate@p.go:8:14
+    audit_b_binding_flow_test.go:73: candidate receiver 12->8 044de376bdcf/p.p@p.go:12:12 -> 044de376bdcf/p.@p.go:8:7
+    audit_b_binding_flow_test.go:73: candidate result 8->12 044de376bdcf/p.Other.Rate@p.go:8:14#result0 -> 044de376bdcf/p.Start@p.go:12:6#call@p.go:12:39#value0
+    audit_b_binding_flow_test.go:73: resolved return 12->12 044de376bdcf/p.Start@p.go:12:6#call@p.go:12:39#value0 -> 044de376bdcf/p.Start@p.go:12:6#return@p.go:12:26#value0
+    audit_b_binding_flow_test.go:73: candidate call 12->4 044de376bdcf/p.Start@p.go:12:6 -> 044de376bdcf/p.Base.Rate@p.go:4:13
+    audit_b_binding_flow_test.go:73: candidate receiver 12->4 044de376bdcf/p.p@p.go:12:12 -> 044de376bdcf/p.@p.go:4:7
+    audit_b_binding_flow_test.go:73: candidate result 4->12 044de376bdcf/p.Base.Rate@p.go:4:13#result0 -> 044de376bdcf/p.Start@p.go:12:6#call@p.go:12:39#value0
+    audit_b_binding_flow_test.go:73: resolved exit 12->12 044de376bdcf/p.Start@p.go:12:6#return@p.go:12:26#value0 -> 044de376bdcf/p.Start@p.go:12:6#result0
+--- PASS: TestIndependentBEmbeddedInterface (0.00s)
+=== RUN   TestIndependentBParenthesizedResult
+    audit_b_binding_flow_test.go:90: truncated=false; query=9
+    audit_b_binding_flow_test.go:90: resolved call 3->2 044de376bdcf/p.Start@p.go:3:6 -> 044de376bdcf/p.Pair@p.go:2:6
+    audit_b_binding_flow_test.go:90: resolved result 2->3 044de376bdcf/p.Pair@p.go:2:6#result0 -> 044de376bdcf/p.Start@p.go:3:6#call@p.go:3:37#value0
+    audit_b_binding_flow_test.go:90: resolved return 3->3 044de376bdcf/p.Start@p.go:3:6#call@p.go:3:37#value0 -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:3:25#value0
+    audit_b_binding_flow_test.go:90: resolved result 2->3 044de376bdcf/p.Pair@p.go:2:6#result1 -> 044de376bdcf/p.Start@p.go:3:6#call@p.go:3:37#value1
+    audit_b_binding_flow_test.go:90: resolved return 3->3 044de376bdcf/p.Start@p.go:3:6#call@p.go:3:37#value1 -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:3:25#value1
+    audit_b_binding_flow_test.go:90: resolved exit 3->3 044de376bdcf/p.Start@p.go:3:6#return@p.go:3:25#value0 -> 044de376bdcf/p.Start@p.go:3:6#result0
+    audit_b_binding_flow_test.go:90: resolved exit 3->3 044de376bdcf/p.Start@p.go:3:6#return@p.go:3:25#value1 -> 044de376bdcf/p.Start@p.go:3:6#result1
+--- PASS: TestIndependentBParenthesizedResult (0.00s)
+=== RUN   TestIndependentBParenthesizedArgument
+    audit_b_binding_flow_test.go:98: truncated=false; query=9
+    audit_b_binding_flow_test.go:98: resolved call 4->2 044de376bdcf/p.Start@p.go:4:6 -> 044de376bdcf/p.Pair@p.go:2:6
+    audit_b_binding_flow_test.go:98: resolved argument 4->3 044de376bdcf/p.Start@p.go:4:6#call@p.go:4:24#value0 -> 044de376bdcf/p.n@p.go:3:11
+    audit_b_binding_flow_test.go:98: resolved result 2->4 044de376bdcf/p.Pair@p.go:2:6#result0 -> 044de376bdcf/p.Start@p.go:4:6#call@p.go:4:24#value0
+    audit_b_binding_flow_test.go:98: resolved call 4->3 044de376bdcf/p.Start@p.go:4:6 -> 044de376bdcf/p.Save@p.go:3:6
+    audit_b_binding_flow_test.go:98: resolved argument 4->3 044de376bdcf/p.Start@p.go:4:6#call@p.go:4:24#value1 -> 044de376bdcf/p.b@p.go:3:17
+    audit_b_binding_flow_test.go:98: resolved result 2->4 044de376bdcf/p.Pair@p.go:2:6#result1 -> 044de376bdcf/p.Start@p.go:4:6#call@p.go:4:24#value1
+--- PASS: TestIndependentBParenthesizedArgument (0.00s)
+=== RUN   TestIndependentBSwitchGuard
+    audit_b_binding_flow_test.go:107: truncated=false; query=16
+    audit_b_binding_flow_test.go:107: resolved condition 2->3 044de376bdcf/p.b@p.go:2:12 -> 044de376bdcf/p.Start@p.go:2:6#switch@p.go:3:2
+    audit_b_binding_flow_test.go:107: resolved return 4->4 044de376bdcf/p.x@p.go:2:19 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:13#value0
+    audit_b_binding_flow_test.go:107: resolved return 7->7 044de376bdcf/p.y@p.go:2:21 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:7:2#value0
+    audit_b_binding_flow_test.go:107: resolved control 4->4 044de376bdcf/p.Start@p.go:2:6#case@p.go:4:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:13
+    audit_b_binding_flow_test.go:107: resolved exit 4->2 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:13#value0 -> 044de376bdcf/p.Start@p.go:2:6#result0
+    audit_b_binding_flow_test.go:107: resolved control 4->4 044de376bdcf/p.Start@p.go:2:6#case@p.go:4:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:13#value0
+    audit_b_binding_flow_test.go:107: resolved control 5->7 044de376bdcf/p.Start@p.go:2:6#case@p.go:5:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:7:2
+    audit_b_binding_flow_test.go:107: resolved exit 7->2 044de376bdcf/p.Start@p.go:2:6#return@p.go:7:2#value0 -> 044de376bdcf/p.Start@p.go:2:6#result0
+    audit_b_binding_flow_test.go:107: resolved control 5->7 044de376bdcf/p.Start@p.go:2:6#case@p.go:5:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:7:2#value0
+--- PASS: TestIndependentBSwitchGuard (0.00s)
+=== RUN   TestIndependentBSelect
+    audit_b_binding_flow_test.go:120: truncated=false; query=15
+    audit_b_binding_flow_test.go:120: resolved return 4->4 044de376bdcf/p.Start@p.go:2:6#literal@p.go:4:19 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:12#value0
+    audit_b_binding_flow_test.go:120: resolved return 5->5 044de376bdcf/p.Start@p.go:2:6#literal@p.go:5:19 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:5:12#value0
+    audit_b_binding_flow_test.go:120: resolved control 4->4 044de376bdcf/p.Start@p.go:2:6#case@p.go:4:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:12
+    audit_b_binding_flow_test.go:120: resolved exit 4->2 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:12#value0 -> 044de376bdcf/p.Start@p.go:2:6#result0
+    audit_b_binding_flow_test.go:120: resolved control 4->4 044de376bdcf/p.Start@p.go:2:6#case@p.go:4:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:4:12#value0
+    audit_b_binding_flow_test.go:120: resolved control 5->5 044de376bdcf/p.Start@p.go:2:6#case@p.go:5:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:5:12
+    audit_b_binding_flow_test.go:120: resolved exit 5->2 044de376bdcf/p.Start@p.go:2:6#return@p.go:5:12#value0 -> 044de376bdcf/p.Start@p.go:2:6#result0
+    audit_b_binding_flow_test.go:120: resolved control 5->5 044de376bdcf/p.Start@p.go:2:6#case@p.go:5:2 -> 044de376bdcf/p.Start@p.go:2:6#return@p.go:5:12#value0
+--- PASS: TestIndependentBSelect (0.00s)
+=== RUN   TestIndependentBCallContexts
+    audit_b_binding_flow_test.go:140: truncated=false; query=38
+    audit_b_binding_flow_test.go:140: resolved call 4->2 044de376bdcf/p.Start@p.go:3:6 -> 044de376bdcf/p.Echo@p.go:2:6
+    audit_b_binding_flow_test.go:140: resolved argument 4->2 044de376bdcf/p.x@p.go:3:20 -> 044de376bdcf/p.v@p.go:2:11#ctx18
+    audit_b_binding_flow_test.go:140: resolved result 2->4 044de376bdcf/p.Echo@p.go:2:6#result0#ctx18 -> 044de376bdcf/p.Start@p.go:3:6#call@p.go:4:21#value0
+    audit_b_binding_flow_test.go:140: resolved condition 4->4 044de376bdcf/p.ok@p.go:3:12 -> 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2
+    audit_b_binding_flow_test.go:140: resolved return 2->2 044de376bdcf/p.v@p.go:2:11 -> 044de376bdcf/p.Echo@p.go:2:6#return@p.go:2:23#value0
+    audit_b_binding_flow_test.go:140: resolved skip 4->4 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2 -> 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2#false
+    audit_b_binding_flow_test.go:140: resolved call 5->2 044de376bdcf/p.Start@p.go:3:6 -> 044de376bdcf/p.Echo@p.go:2:6
+    audit_b_binding_flow_test.go:140: resolved argument 5->2 044de376bdcf/p.y@p.go:3:22 -> 044de376bdcf/p.v@p.go:2:11#ctx29
+    audit_b_binding_flow_test.go:140: resolved result 2->5 044de376bdcf/p.Echo@p.go:2:6#result0#ctx29 -> 044de376bdcf/p.Start@p.go:3:6#call@p.go:5:13#value0
+    audit_b_binding_flow_test.go:140: resolved return 4->4 044de376bdcf/p.Start@p.go:3:6#call@p.go:4:21#value0 -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:4:10#value0
+    audit_b_binding_flow_test.go:140: resolved exit 2->2 044de376bdcf/p.Echo@p.go:2:6#return@p.go:2:23#value0 -> 044de376bdcf/p.Echo@p.go:2:6#result0
+    audit_b_binding_flow_test.go:140: resolved return 5->5 044de376bdcf/p.Start@p.go:3:6#call@p.go:5:13#value0 -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:5:2#value0
+    audit_b_binding_flow_test.go:140: resolved return 2->2 044de376bdcf/p.v@p.go:2:11#ctx18 -> 044de376bdcf/p.Echo@p.go:2:6#return@p.go:2:23#value0#ctx18
+    audit_b_binding_flow_test.go:140: resolved return 2->2 044de376bdcf/p.v@p.go:2:11#ctx29 -> 044de376bdcf/p.Echo@p.go:2:6#return@p.go:2:23#value0#ctx29
+    audit_b_binding_flow_test.go:140: resolved control 4->4 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2#true -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:4:10
+    audit_b_binding_flow_test.go:140: resolved control 4->4 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2#true -> 044de376bdcf/p.Start@p.go:3:6#call@p.go:4:21
+    audit_b_binding_flow_test.go:140: resolved exit 4->3 044de376bdcf/p.Start@p.go:3:6#return@p.go:4:10#value0 -> 044de376bdcf/p.Start@p.go:3:6#result0
+    audit_b_binding_flow_test.go:140: resolved control 4->4 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2#true -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:4:10#value0
+    audit_b_binding_flow_test.go:140: resolved control 4->5 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2#false -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:5:2
+    audit_b_binding_flow_test.go:140: resolved control 4->5 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2#false -> 044de376bdcf/p.Start@p.go:3:6#call@p.go:5:13
+    audit_b_binding_flow_test.go:140: resolved exit 5->3 044de376bdcf/p.Start@p.go:3:6#return@p.go:5:2#value0 -> 044de376bdcf/p.Start@p.go:3:6#result0
+    audit_b_binding_flow_test.go:140: resolved control 4->5 044de376bdcf/p.Start@p.go:3:6#if@p.go:4:2#false -> 044de376bdcf/p.Start@p.go:3:6#return@p.go:5:2#value0
+    audit_b_binding_flow_test.go:140: resolved exit 2->2 044de376bdcf/p.Echo@p.go:2:6#return@p.go:2:23#value0#ctx18 -> 044de376bdcf/p.Echo@p.go:2:6#result0#ctx18
+    audit_b_binding_flow_test.go:140: resolved exit 2->2 044de376bdcf/p.Echo@p.go:2:6#return@p.go:2:23#value0#ctx29 -> 044de376bdcf/p.Echo@p.go:2:6#result0#ctx29
+--- PASS: TestIndependentBCallContexts (0.00s)
+=== RUN   TestIndependentBMethodControl
+    audit_b_binding_flow_test.go:165: truncated=false; query=23
+    audit_b_binding_flow_test.go:165: resolved call 8->4 044de376bdcf/p.Start@p.go:7:6 -> 044de376bdcf/p.Local.Rate@p.go:4:14
+    audit_b_binding_flow_test.go:165: resolved receiver 8->4 044de376bdcf/p.x@p.go:7:12 -> 044de376bdcf/p.@p.go:4:7#ctx16
+    audit_b_binding_flow_test.go:165: resolved result 4->8 044de376bdcf/p.Local.Rate@p.go:4:14#result0#ctx16 -> 044de376bdcf/p.Start@p.go:7:6#call@p.go:8:15#value0
+    audit_b_binding_flow_test.go:165: resolved return 8->8 044de376bdcf/p.Start@p.go:7:6#expression@p.go:8:9 -> 044de376bdcf/p.Start@p.go:7:6#return@p.go:8:2#value0
+    audit_b_binding_flow_test.go:165: candidate call 8->4 044de376bdcf/p.Start@p.go:7:6 -> 044de376bdcf/p.Local.Rate@p.go:4:14
+    audit_b_binding_flow_test.go:165: candidate receiver 8->4 044de376bdcf/p.p@p.go:7:20 -> 044de376bdcf/p.@p.go:4:7#ctx22
+    audit_b_binding_flow_test.go:165: candidate result 4->8 044de376bdcf/p.Local.Rate@p.go:4:14#result0#ctx22 -> 044de376bdcf/p.Start@p.go:7:6#call@p.go:8:24#value0
+    audit_b_binding_flow_test.go:165: resolved return 4->4 044de376bdcf/p.Local.Rate@p.go:4:14#literal@p.go:4:33#ctx16 -> 044de376bdcf/p.Local.Rate@p.go:4:14#return@p.go:4:26#value0#ctx16
+    audit_b_binding_flow_test.go:165: candidate call 8->6 044de376bdcf/p.Start@p.go:7:6 -> 044de376bdcf/p.Other.Rate@p.go:6:14
+    audit_b_binding_flow_test.go:165: candidate receiver 8->6 044de376bdcf/p.p@p.go:7:20 -> 044de376bdcf/p.@p.go:6:7
+    audit_b_binding_flow_test.go:165: candidate result 6->8 044de376bdcf/p.Other.Rate@p.go:6:14#result0 -> 044de376bdcf/p.Start@p.go:7:6#call@p.go:8:24#value0
+    audit_b_binding_flow_test.go:165: resolved return 4->4 044de376bdcf/p.Local.Rate@p.go:4:14#literal@p.go:4:33#ctx22 -> 044de376bdcf/p.Local.Rate@p.go:4:14#return@p.go:4:26#value0#ctx22
+    audit_b_binding_flow_test.go:165: resolved exit 8->7 044de376bdcf/p.Start@p.go:7:6#return@p.go:8:2#value0 -> 044de376bdcf/p.Start@p.go:7:6#result0
+    audit_b_binding_flow_test.go:165: resolved exit 4->4 044de376bdcf/p.Local.Rate@p.go:4:14#return@p.go:4:26#value0#ctx16 -> 044de376bdcf/p.Local.Rate@p.go:4:14#result0#ctx16
+    audit_b_binding_flow_test.go:165: resolved exit 4->4 044de376bdcf/p.Local.Rate@p.go:4:14#return@p.go:4:26#value0#ctx22 -> 044de376bdcf/p.Local.Rate@p.go:4:14#result0#ctx22
+--- PASS: TestIndependentBMethodControl (0.00s)
+PASS
+ok  	codeatlas/internal/semantic	0.312s
+=== RUN   TestIndASDKProjection
+    audit_a_sdk_projection_test.go:31: same-line scoped declarations, graph identities=2 structured identities=2
+--- PASS: TestIndASDKProjection (0.00s)
+=== RUN   TestIndependentBProjection
+    audit_b_structured_test.go:23: static candidate call src/common.go:6 044de376bdcf/p.Start@src/common.go:6:6 → src/common.go:4 044de376bdcf/p.First.Rate@src/common.go:4:16
+        static candidate call src/common.go:6 044de376bdcf/p.Start@src/common.go:6:6 → src/common.go:5 044de376bdcf/p.Second.Rate@src/common.go:5:17
+--- PASS: TestIndependentBProjection (0.00s)
+PASS
+ok  	codeatlas/internal/raa	0.325s
+
+P2 13 passed
+=== RUN   TestCContractCounterexamples
+=== RUN   TestCContractCounterexamples/positive
+    audit_c_indc_test.go:57: job=sim/b HTTP POST /v2/items to=r.ts:1-1 weak=false
+    audit_c_indc_test.go:60: unknowns=[]
+=== RUN   TestCContractCounterexamples/opposite
+    audit_c_indc_test.go:60: unknowns=[]
+=== RUN   TestCContractCounterexamples/override
+    audit_c_indc_test.go:60: unknowns=[已读调用含动态或不完整契约，未确定对端]
+=== RUN   TestCContractCounterexamples/registeredOtherVersion
+    audit_c_indc_test.go:60: unknowns=[]
+=== RUN   TestCContractCounterexamples/dynamicVersion
+    audit_c_indc_test.go:60: unknowns=[]
+=== RUN   TestCContractCounterexamples/wantStreaming
+    audit_c_indc_test.go:57: job=sim/b grpc inventory.v2.Stock.Watch to=r.go:2-3 weak=false
+    audit_c_indc_test.go:60: unknowns=[]
+=== RUN   TestCContractCounterexamples/yamlBlockScalar
+    audit_c_indc_test.go:60: unknowns=[]
+=== RUN   TestCContractCounterexamples/unreadMethod
+    audit_c_indc_test.go:60: unknowns=[]
+=== RUN   TestCContractCounterexamples/textualWrongRead
+    audit_c_indc_test.go:57: job=sim/b HTTP POST /v2/items to=r.py:1-4 weak=false
+    audit_c_indc_test.go:60: unknowns=[]
+--- PASS: TestCContractCounterexamples (0.00s)
+    --- PASS: TestCContractCounterexamples/positive (0.00s)
+    --- PASS: TestCContractCounterexamples/opposite (0.00s)
+    --- PASS: TestCContractCounterexamples/override (0.00s)
+    --- PASS: TestCContractCounterexamples/registeredOtherVersion (0.00s)
+    --- PASS: TestCContractCounterexamples/dynamicVersion (0.00s)
+    --- PASS: TestCContractCounterexamples/wantStreaming (0.00s)
+    --- PASS: TestCContractCounterexamples/yamlBlockScalar (0.00s)
+    --- PASS: TestCContractCounterexamples/unreadMethod (0.00s)
+    --- PASS: TestCContractCounterexamples/textualWrongRead (0.00s)
+=== RUN   TestCDispatch
+=== RUN   TestCDispatch/englishExact
+    audit_c_indc_test.go:103: jobs=[sim/c HTTP POST /reserveFunds] unknowns=[sim/b · HTTP POST /reminder 待补查，现有线索不足以证明属于主路径]
+=== RUN   TestCDispatch/chinese
+    audit_c_indc_test.go:103: jobs=[sim/c HTTP POST /reserveFunds] unknowns=[多个候选与已读代码有关，尚无法确定问题对应的主路径 sim/b · HTTP POST /reminder 待补查，现有线索不足以证明属于主路径]
+=== RUN   TestCDispatch/genericPOST
+    audit_c_indc_test.go:103: jobs=[sim/c HTTP POST /reserveFunds] unknowns=[多个候选与已读代码有关，尚无法确定问题对应的主路径 sim/b · HTTP POST /reminder 待补查，现有线索不足以证明属于主路径]
+=== RUN   TestCDispatch/unresolved
+    audit_c_indc_test.go:103: jobs=[sim/c HTTP POST /reserveFunds] unknowns=[sim/b · HTTP POST /reminder 待补查，现有线索不足以证明属于主路径]
+=== RUN   TestCDispatch/missingExternal
+    audit_c_indc_test.go:103: jobs=[sim/c HTTP POST /reserveFunds] unknowns=[sim/a · a.ts L3 外部调用 HTTP POST /dispatchOrder 缺少可核对的授权对端 sim/b · HTTP POST /reminder 待补查，现有线索不足以证明属于主路径]
+--- PASS: TestCDispatch (0.00s)
+    --- PASS: TestCDispatch/englishExact (0.00s)
+    --- PASS: TestCDispatch/chinese (0.00s)
+    --- PASS: TestCDispatch/genericPOST (0.00s)
+    --- PASS: TestCDispatch/unresolved (0.00s)
+    --- PASS: TestCDispatch/missingExternal (0.00s)
+=== RUN   TestCPartialPeer
+    audit_c_indc_test.go:124: dest={ReadID: Digest: Function:submit Note:按静态声明核对，运行版本和实际调用结果需另证 Parent: ID:step1 File:r.ts Line:1 End:3 Kind:entry Detail:路由绑定处理方法 submit}
+    audit_c_indc_test.go:129: evidence=[] unknowns=[sim/b · 正查 HTTP POST /v2/items 静态契约候选，字段与实际生效版本待核 未读取补查入口对应行段，跨仓关系无法核实]
+--- PASS: TestCPartialPeer (0.00s)
+=== RUN   TestCReread
+=== RUN   TestCReread/lines1
+    audit_c_indc_test.go:166: dest=1-3, verified=1-1, links=0, unknowns=[sim/b · 正查 HTTP POST /v2/items 静态契约候选，字段与实际生效版本待核 未读取补查入口对应行段，跨仓关系无法核实], detail=固定提交读取依据 S-35b5c4fa2d152bb6b9b0/step1 · r.ts L1–1
+=== RUN   TestCReread/lines3
+    audit_c_indc_test.go:166: dest=1-3, verified=1-3, links=1, unknowns=[], detail=已核对 1 对读取位置。正查 HTTP POST /v2/items 静态契约候选，字段与实际生效版本待核 两端均有读取依据，实际运行绑定待核
+--- PASS: TestCReread (0.00s)
+    --- PASS: TestCReread/lines1 (0.00s)
+    --- PASS: TestCReread/lines3 (0.00s)
+=== RUN   TestCDepth
+    audit_c_indc_test.go:182: jobs=0 unknowns=[跨仓深度已达上限，尚未核实 sim/c · HTTP GET /reserveFunds 跨仓深度已达上限，尚未核实 sim/b · HTTP GET /reminder]
+--- PASS: TestCDepth (0.00s)
+=== RUN   TestCMixed
+=== RUN   TestCMixed/partial
+    audit_c_indc_test.go:221: calls=[app api] err=<nil> links=0 gaps=[app · a.ts L2 外部调用 HTTP POST /dispatchOrder 缺少可核对的授权对端 app · 外部调用 dispatchOrder 缺少可核对的授权对端 api · 正查 HTTP POST /reserveFunds 静态契约候选，字段与实际生效版本待核 未读取补查入口对应行段，跨仓关系无法核实] rows=4 review=true
+=== RUN   TestCMixed/matchedPlusMissing
+    audit_c_indc_test.go:221: calls=[app api] err=<nil> links=1 gaps=[app · a.ts L2 外部调用 HTTP POST /dispatchOrder 缺少可核对的授权对端 app · 外部调用 dispatchOrder 缺少可核对的授权对端] rows=5 review=true
+=== RUN   TestCMixed/maxOne
+    audit_c_indc_test.go:221: calls=[app] err=SDK budget · 任务数或可用费用不足，未完成补查 links=0 gaps=[] rows=0 review=false
+--- PASS: TestCMixed (4.35s)
+    --- PASS: TestCMixed/partial (1.35s)
+    --- PASS: TestCMixed/matchedPlusMissing (1.30s)
+    --- PASS: TestCMixed/maxOne (0.90s)
+=== RUN   TestIndependentD34
+    audit_d_probe_test.go:36: number-match correct=true state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: number-inverted correct=false state=blocked code=branch unknowns=1
+    audit_d_probe_test.go:36: different-receiver correct=false state=blocked code=receiver unknowns=1
+    audit_d_probe_test.go:36: field-meaning correct=false state=blocked code=branch unknowns=1
+    audit_d_probe_test.go:36: wrong-string correct=false state=blocked code=branch unknowns=1
+    audit_d_probe_test.go:36: return-wording correct=false state=blocked code=branch unknowns=1
+    audit_d_probe_test.go:36: wrong-argument correct=false state=blocked code=receiver unknowns=1
+    audit_d_probe_test.go:36: positive-variable correct=true state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: reverse-correct correct=true state=review code=scope-review unknowns=0
+    audit_d_probe_test.go:36: negative-number correct=true state=review code=scope-review unknowns=0
+--- PASS: TestIndependentD34 (0.00s)
+=== RUN   TestIndependentD34Conflict
+    audit_d_probe_test.go:51: contradictory pair checks=[{Repo:r State:review Code:scope-review Detail:请核对条件、对象、跳过路径和调用者对结果的使用。 Evidence:E-S-899e1753ab0be4cfcc89-1} {Repo:r State:blocked Code:branch Detail:条件和返回值未在同一已读分支中配对 Evidence:E-S-899e1753ab0be4cfcc89-2}] unknowns=1
+--- PASS: TestIndependentD34Conflict (0.00s)
+PASS
+ok  	codeatlas/internal/analysis	4.742s
+testing: warning: no tests to run
+PASS
+ok  	codeatlas/internal/semantic	0.364s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	codeatlas/internal/raa	0.391s [no tests to run]
+
+P3 8 passed
+=== RUN   TestIndARemovalBaseline
+    audit_a_probe_test.go:100: {Repo:repo Commit:0 Files:13 Parsed:13 Reused:0 Removed:0 Comparable:false Previous: Partial:13 Symbols:0 Edges:0}
+    audit_a_probe_test.go:100: {Repo:repo Commit:1 Files:1 Parsed:1 Reused:0 Removed:12 Comparable:true Previous:0 Partial:1 Symbols:0 Edges:0}
+--- PASS: TestIndARemovalBaseline (0.02s)
+=== RUN   TestIndependentD35
+    audit_d_probe_test.go:66: warm 0 {Repo:r Commit:a Files:1 Parsed:1 Reused:0 Removed:0 Comparable:false Previous: Partial:0 Symbols:1 Edges:2} edges=[{Kind:call From:14648a291285/p.Caller@a.go:2:6 To:?.target File:a.go TargetFile: Status:unresolved Line:2 TargetLine:0} {Kind:declare From:14648a291285/p.Caller@a.go:2:6 To:14648a291285/p.Caller@a.go:2:6 File:a.go TargetFile:a.go Status:resolved Line:2 TargetLine:2}]
+    audit_d_probe_test.go:66: warm 1 {Repo:r Commit:b Files:2 Parsed:1 Reused:1 Removed:0 Comparable:true Previous:a Partial:0 Symbols:2 Edges:4} edges=[{Kind:call From:c752879aab61/p.Caller@a.go:2:6 To:c752879aab61/p.target@b.go:2:6 File:a.go TargetFile:b.go Status:resolved Line:2 TargetLine:2} {Kind:declare From:c752879aab61/p.Caller@a.go:2:6 To:c752879aab61/p.Caller@a.go:2:6 File:a.go TargetFile:a.go Status:resolved Line:2 TargetLine:2} {Kind:invoke From:c752879aab61/p.Caller@a.go:2:6#call@a.go:2:22 To:c752879aab61/p.target@b.go:2:6 File:a.go TargetFile:b.go Status:resolved Line:2 TargetLine:2} {Kind:declare From:c752879aab61/p.target@b.go:2:6 To:c752879aab61/p.target@b.go:2:6 File:b.go TargetFile:b.go Status:resolved Line:2 TargetLine:2}]
+    audit_d_probe_test.go:66: warm 2 {Repo:r Commit:c Files:1 Parsed:0 Reused:1 Removed:1 Comparable:true Previous:b Partial:0 Symbols:1 Edges:2} edges=[{Kind:call From:fda08c25178d/p.Caller@a.go:2:6 To:?.target File:a.go TargetFile: Status:unresolved Line:2 TargetLine:0} {Kind:declare From:fda08c25178d/p.Caller@a.go:2:6 To:fda08c25178d/p.Caller@a.go:2:6 File:a.go TargetFile:a.go Status:resolved Line:2 TargetLine:2}]
+    audit_d_probe_test.go:83: mid-refresh revoke rejected, baseline retained, checks=4
+    audit_d_probe_test.go:90: python run=0 stats={Repo:r Commit:python Files:1 Parsed:1 Reused:0 Removed:1 Comparable:true Previous:next Partial:1 Symbols:0 Edges:0}
+    audit_d_probe_test.go:90: python run=1 stats={Repo:r Commit:python Files:1 Parsed:0 Reused:1 Removed:0 Comparable:true Previous:python Partial:1 Symbols:0 Edges:0}
+    audit_d_probe_test.go:104: after 26 paths removed, removed=26
+--- PASS: TestIndependentD35 (0.03s)
+PASS
+ok  	codeatlas/internal/analysis	0.415s
+testing: warning: no tests to run
+PASS
+ok  	codeatlas/internal/semantic	0.342s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	codeatlas/internal/raa	0.829s [no tests to run]
+
+P4 2 passed

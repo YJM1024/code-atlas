@@ -1,0 +1,618 @@
+{
+  "schema": 1,
+  "candidate_sha256": "9a2b3781698a3f518f4b0776f9925836d9149c82971ac87542249a7e87d5dec2",
+  "input": "raw/manifest.json",
+  "environment": "运行手册完整回归设置。无工作区真实凭据或外置模型。network 单独使用空缓存。",
+  "commands": {
+    "go": {
+      "command": "go test -race -count=1 -v -cover ./...",
+      "stdout_sha256": "4c34071e01ce9ccbba0652e474d93be62ce0083fabbceafe5db59a316ad93747",
+      "start_utc": "Tue Dec 15 23:08:13 UTC 2026",
+      "finished_utc": "2026-12-15T23:09:08.427782+00:00",
+      "exit": 0,
+      "tests": [
+        "--- PASS: TestRanker (0.00s)",
+        "ok  \tcodeatlas/cmd/atlas\t1.625s\tcoverage: 13.3% of statements",
+        "--- PASS: TestPublic (4.61s)",
+        "--- PASS: TestPublicREST (8.92s)",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 45 entry",
+        "engine_test.go:105: tutorial/tutorial.thrift 160 binding",
+        "engine_test.go:105: tutorial/java/src/JavaServer.java 43 binding",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 46 call",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 48 switch",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 49 case",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 51 break",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 52 case",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 54 break",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 55 case",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 57 break",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 58 case",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 59 if",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 61 call",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 63 throw",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 66 break",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 69 call",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 71 throw",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 76 call",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 77 call",
+        "engine_test.go:105: tutorial/java/src/CalculatorHandler.java 79 return",
+        "--- PASS: TestPublicThrift (24.74s)",
+        "protocol_test.go:42: synthetic message 2 call sites, 2 topic matches",
+        "--- PASS: TestMessage (0.00s)",
+        "--- PASS: TestAlternateLanguages (0.00s)",
+        "--- PASS: TestBounds (0.00s)",
+        "--- PASS: TestPublicConstraints (4.43s)",
+        "--- PASS: TestPublicMutations (1.41s)",
+        "ok  \tcodeatlas/internal/analysis\t45.632s\tcoverage: 84.8% of statements",
+        "--- PASS: TestHistoricalRevocationAndFreshPlan (0.65s)",
+        "--- PASS: TestMinorAndUnsupportedClaim (0.22s)",
+        "--- PASS: TestExternalInputAndTimer (2.29s)",
+        "--- PASS: TestPublicPaymentOnly (1.55s)",
+        "gates_test.go:84: 首次 orders 已固定，payment 不可用。重启后 HEAD、配置与目录变化，尝试 2 仍锁定旧输入，过时审批被拒绝。",
+        "--- PASS: TestPartialAcquisitionAcrossRestart (6.44s)",
+        "--- PASS: TestPauseMonitoredAnalysis (1.09s)",
+        "gates_test.go:160: 输入 50→90，金额 80 经新分析允许配送，未获批准，原基线保留",
+        "--- PASS: TestActualConfigChange (12.34s)",
+        "--- PASS: TestMovingRefRequiresNewAnalysis (0.41s)",
+        "--- PASS: TestRealEvidenceFailures (3.77s)",
+        "--- PASS: TestRealEvidenceFailures/支付冒充配送 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/删除关键返回 (0.03s)",
+        "--- PASS: TestRealEvidenceFailures/假定落库 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/伪造时间 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/篡改配送 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/保存格过度推断 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/改写摘要及依据 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/直接引用来源 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/悬空步骤 (0.02s)",
+        "--- PASS: TestRealEvidenceFailures/同样列名换序 (0.02s)",
+        "gates_test.go:277: 发现 34 处接口声明或调用位置，按协议标识匹配到 4 对候选。范围仅限静态接口，未验证部署路由、消息到达、业务结果或运行时返回。 {103 100 206181 1745 <nil> <nil>}",
+        "--- PASS: TestRESTThroughWorkflow (4.91s)",
+        "scale_test.go:58: 真实固定输入 · 6/6 一致 · 36/36 关键行吻合 · 不含获取仓库的分析耗时 µs [877719 1080332 1124923 1200114 1219179 1366077] · 静态模式无模型请求",
+        "--- PASS: TestPublicRepetition (9.41s)",
+        "scale_test.go:91: 合成并发 · 32 场景 · 64 次动作 · 32 次生效 · 墙钟 1.713062708s · 快照 29039 B · 完整响应 25294 B",
+        "--- PASS: TestSyntheticConcurrentScale (1.78s)",
+        "--- PASS: TestSingleLine (0.23s)",
+        "--- PASS: TestDoubleRollback (0.24s)",
+        "--- PASS: TestPublishReplayAndComments (0.77s)",
+        "--- PASS: TestPermissionAndPreview (0.24s)",
+        "--- PASS: TestTreeAndCitationRejections (0.25s)",
+        "--- PASS: TestCheckBeforeAnalyzeAndRecovery (1.36s)",
+        "--- PASS: TestConcurrencyAndLock (0.09s)",
+        "--- PASS: TestRestart (0.25s)",
+        "--- PASS: TestHTTPEntry (0.04s)",
+        "ok  \tcodeatlas/internal/app\t49.906s\tcoverage: 82.4% of statements",
+        "--- PASS: TestCatalogRevisionAndScope (0.01s)",
+        "--- PASS: TestCatalogAmbiguityAndPagination (0.01s)",
+        "--- PASS: TestPublic (3.66s)",
+        "--- PASS: TestLockReadRelease (3.60s)",
+        "--- PASS: TestSearchScope (1.57s)",
+        "--- PASS: TestRejectUntrusted (0.95s)",
+        "--- PASS: TestThriftWorkspace (7.57s)",
+        "--- PASS: TestDiffRequiresCompleteAuthorizedInputs (1.44s)",
+        "ok  \tcodeatlas/internal/resource\t20.318s\tcoverage: 75.8% of statements"
+      ]
+    },
+    "build": {
+      "command": "go vet ./... && git diff --check && python3 -B sdd/test_check.py && python3 -B docs/sdd/verify.py && python3 -B sdd/check.py docs/changes/CA-DEV-01/r1 --hashes && npm --prefix web test && go build -trimpath -o $EVALUATION_ROOT/atlas ./cmd/atlas && cmp bin/atlas $EVALUATION_ROOT/atlas && npm --prefix web run build",
+      "stdout_sha256": "889f57d0a4aecb4dd2636f34196e1e2c8935fbf7eac5d607095e7870c0a5c42a",
+      "start_utc": "Tue Dec 15 23:08:12 UTC 2026",
+      "finished_utc": "2026-12-15T23:08:25.835493+00:00",
+      "exit": 0,
+      "summary": [
+        "Ran 37 tests in 0.509s",
+        "OK",
+        "通过。57 个条目，5 条验收条件，16 个离线规则示例。",
+        "✔ 分享链接保留版本、路径与中文选区，损坏编码安全回退 (2.071ms)",
+        "✔ 共享状态兼容空数组，增量事件续读去重，旧响应不覆盖当前数据 (0.458458ms)",
+        "✔ 金额选区合并行列与单元格，排序不改变匹配 (0.504ms)",
+        "✔ 实体按场景、类型、ID、版本去重，双向引用必须匹配版本 (0.413791ms)",
+        "✔ 版本比较区分单元格改动和引用升级 (8.422167ms)",
+        "✔ 源码定位仅对受支持的固定 GitHub 提交生成链接 (0.829667ms)",
+        "ℹ tests 6",
+        "ℹ suites 0",
+        "ℹ pass 6",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 317.805166",
+        "✓ built in 3.96s"
+      ]
+    },
+    "network": {
+      "command": "unset ATLAS_MIRRORS; ATLAS_NETWORK_TEST=1 go test -timeout 90s -count=1 -v -run '^TestPublic$' ./internal/resource",
+      "stdout_sha256": "75173629f04ae90f440d526b24dfd68444815496c736932aa67bb41130732ab2",
+      "start_utc": "Tue Dec 15 23:08:29 UTC 2026",
+      "finished_utc": "2026-12-15T23:08:38.916092+00:00",
+      "exit": 0,
+      "summary": [
+        "git_test.go:44: gh/orders {000a6c13458dc299b591c4a132b5414e11c4143b 2021-07-02T13:20:59-07:00 [fa64bbeae71d67906aa23ce634a88cb508dd154c]}",
+        "git_test.go:44: gh/payment {20c886ce611f937bdb608885eb238f8e76a14143 2021-07-02T13:20:59-07:00 [2defc821b9e236123eeb264f1541313d12e7105b]}",
+        "git_test.go:44: gh/shipping {7a2e1b8330c374f9b59b9cceb020f9e018c33342 2021-07-02T13:20:59-07:00 [d809aa709d6b5db8572955d0480b682c18328067]}",
+        "--- PASS: TestPublic (7.64s)"
+      ]
+    },
+    "ui": {
+      "command": "npm --prefix web run e2e",
+      "stdout_sha256": "cd651a9b3c983843c6dba9a064960280c0835f799b5a3aca47e12c1c2a54895a",
+      "start_utc": "Tue Dec 15 23:08:36 UTC 2026",
+      "finished_utc": "2026-12-15T23:09:42.935896+00:00",
+      "exit": 0,
+      "summary": [
+        "Chrome 159.0.8154.59",
+        "desktop 新建、试点比较、自动评测、无权限拒绝和临时工作区审批通过",
+        "desktop 嵌套需求、E5、50/80 配送格、E2、源码、深链与选区评论通过",
+        "desktop 监控、需求变更、退回、只读回看与废弃版本筛选通过",
+        "mobile 新建、试点比较、自动评测、无权限拒绝和临时工作区审批通过",
+        "mobile 嵌套需求、E5、50/80 配送格、E2、源码、深链与选区评论通过",
+        "mobile 监控、需求变更、退回、只读回看与废弃版本筛选通过"
+      ]
+    },
+    "cli": {
+      "command": "python3 -B scripts/verify_local.py bin/atlas --evaluation $EVALUATION_ROOT/evaluation",
+      "stdout_sha256": "2fb2af1827a734e2a19041f7eb2388ccfbfd4483ba5a4dd2ebfbe0c13add0214",
+      "start_utc": "Tue Dec 15 23:08:21 UTC 2026",
+      "finished_utc": "2026-12-15T23:08:38.070740+00:00",
+      "exit": 0,
+      "summary": [
+        "artifact e6b826c3ca2792d7da2d47245501447ac6b45500b64ed9b85a0eb634ee25a5b7",
+        "支付反查 3.117 s AgentCodeAnalyzer · local/static-v1",
+        "来源 3 证据 5",
+        "公开回归 72/72 项，按运行计费，选区不重复计费",
+        "通过 · 正查/反查/无目录、临时试点、幂等、退回、人工密钥模拟、重启、失权、监控"
+      ]
+    }
+  },
+  "checks": {
+    "OVERVIEW-P": {
+      "tests": [
+        "browser.mjs",
+        "TestDoubleRollback"
+      ],
+      "observed": "同场景显示工作版本、正式基线和监控，可筛选废弃版本"
+    },
+    "OVERVIEW-N": {
+      "tests": [
+        "browser.mjs",
+        "TestDoubleRollback"
+      ],
+      "observed": "两次退回后仍为单个场景，废弃筛选不含执行中条目"
+    },
+    "HISTORY-P": {
+      "tests": [
+        "TestDoubleRollback",
+        "TestSingleLine",
+        "browser.mjs"
+      ],
+      "observed": "依次经过 1234→2345→1，九节点、两次回滚、无发布"
+    },
+    "HISTORY-N": {
+      "tests": [
+        "TestDoubleRollback",
+        "TestSingleLine",
+        "browser.mjs"
+      ],
+      "observed": "回看 N03 无退回按钮，旧节点快照不变"
+    },
+    "VERSION-P": {
+      "tests": [
+        "TestPublishReplayAndComments",
+        "TestPauseMonitoredAnalysis",
+        "verify_local.py"
+      ],
+      "observed": "需求变更与退回单线追加，恢复沿用运行号，增加尝试"
+    },
+    "VERSION-N": {
+      "tests": [
+        "TestPublishReplayAndComments",
+        "TestPauseMonitoredAnalysis",
+        "verify_local.py"
+      ],
+      "observed": "待审期间不替换原基线，旧评论仍定位首次事实"
+    },
+    "PILOT-P": {
+      "tests": [
+        "TestPermissionAndPreview",
+        "browser.mjs",
+        "verify_local.py"
+      ],
+      "observed": "分别预览 50 和 60，采纳 50"
+    },
+    "PILOT-N": {
+      "tests": [
+        "TestPermissionAndPreview",
+        "browser.mjs",
+        "verify_local.py"
+      ],
+      "observed": "试点标记未进入快照、状态或事件，默认静态执行无外部模型"
+    },
+    "BROWSE-P": {
+      "tests": [
+        "browser.mjs",
+        "model.test.mjs",
+        "TestHistoricalRevocationAndFreshPlan"
+      ],
+      "observed": "两种视口递归打开需求、结论、证据、来源，刷新仍定位 80 配送格"
+    },
+    "BROWSE-N": {
+      "tests": [
+        "browser.mjs",
+        "model.test.mjs",
+        "TestHistoricalRevocationAndFreshPlan"
+      ],
+      "observed": "损坏深链安全返回，撤权后无法重取历史来源"
+    },
+    "TREE-P": {
+      "tests": [
+        "browser.mjs",
+        "model.test.mjs",
+        "TestPublishReplayAndComments"
+      ],
+      "observed": "结论详情可见引用方、E2、v1.0，评论绑定版本与选区"
+    },
+    "TREE-N": {
+      "tests": [
+        "browser.mjs",
+        "model.test.mjs",
+        "TestPublishReplayAndComments"
+      ],
+      "observed": "相同版本重复出现只计一次，版本错配不反向关联"
+    },
+    "ENTRY-P": {
+      "tests": [
+        "TestHTTPEntry",
+        "TestConcurrencyAndLock",
+        "TestPublishReplayAndComments",
+        "verify_local.py"
+      ],
+      "observed": "CLI 创建后网页读到，重启后原请求只重放一次"
+    },
+    "ENTRY-N": {
+      "tests": [
+        "TestHTTPEntry",
+        "TestConcurrencyAndLock",
+        "TestPublishReplayAndComments",
+        "verify_local.py"
+      ],
+      "observed": "同 ID 异参、错误令牌和并发旧修订均拒绝"
+    },
+    "APPROVAL-P": {
+      "tests": [
+        "TestMovingRefRequiresNewAnalysis",
+        "TestPublishReplayAndComments",
+        "verify_local.py",
+        "browser.mjs"
+      ],
+      "observed": "隔离工作区经模拟负责人凭据与候选摘要原子切换"
+    },
+    "APPROVAL-N": {
+      "tests": [
+        "TestMovingRefRequiresNewAnalysis",
+        "TestPublishReplayAndComments",
+        "verify_local.py",
+        "browser.mjs"
+      ],
+      "observed": "拒绝错密钥、旧摘要、退回后旧票及目标分支已移动的候选"
+    },
+    "CHILDREN-P": {
+      "tests": [
+        "TestTreeAndCitationRejections",
+        "browser.mjs"
+      ],
+      "observed": "多级需求按同类子项逐级到叶子结论"
+    },
+    "CHILDREN-N": {
+      "tests": [
+        "TestTreeAndCitationRejections",
+        "browser.mjs"
+      ],
+      "observed": "混挂、空路径和循环需求被拒绝"
+    },
+    "REFERENCE-P": {
+      "tests": [
+        "TestTreeAndCitationRejections",
+        "TestMinorAndUnsupportedClaim"
+      ],
+      "observed": "同一来源复用旧版本，变化的证据和引用方同步升级"
+    },
+    "REFERENCE-N": {
+      "tests": [
+        "TestTreeAndCitationRejections",
+        "TestMinorAndUnsupportedClaim"
+      ],
+      "observed": "2.10→2.9 以及引用间断后降版均被拦截"
+    },
+    "CITATION-P": {
+      "tests": [
+        "TestRealEvidenceFailures",
+        "TestTreeAndCitationRejections",
+        "model.test.mjs"
+      ],
+      "observed": "按稳定行列合并依据，列换序后仍有效"
+    },
+    "CITATION-N": {
+      "tests": [
+        "TestRealEvidenceFailures",
+        "TestTreeAndCitationRejections",
+        "model.test.mjs"
+      ],
+      "observed": "悬空版本、直接引用来源、缺少选区依据都失败"
+    },
+    "EVIDENCE-P": {
+      "tests": [
+        "TestRealEvidenceFailures",
+        "verify_local.py",
+        "browser.mjs"
+      ],
+      "observed": "配送 E2 可追溯到订单、支付和配送仓与返回步骤"
+    },
+    "EVIDENCE-N": {
+      "tests": [
+        "TestRealEvidenceFailures",
+        "verify_local.py",
+        "browser.mjs"
+      ],
+      "observed": "E1 冒充 E2、删除关键返回、篡改 80 配送格被拦截"
+    },
+    "SOURCE-P": {
+      "tests": [
+        "TestPublic",
+        "TestPublicThrift",
+        "TestRealEvidenceFailures"
+      ],
+      "observed": "三仓均有提交与时间，Thrift 可见入口绑定、分支、抛错与返回"
+    },
+    "SOURCE-N": {
+      "tests": [
+        "TestPublic",
+        "TestPublicThrift",
+        "TestRealEvidenceFailures"
+      ],
+      "observed": "伪造提交时间或悬空步骤被拦截"
+    },
+    "IMPACT-P": {
+      "tests": [
+        "TestPublicRepetition",
+        "TestRealEvidenceFailures",
+        "TestPublicMutations",
+        "verify_local.py"
+      ],
+      "observed": "6 次各核 6 个金额的授权、配送、两类保存，覆盖 50.5"
+    },
+    "IMPACT-N": {
+      "tests": [
+        "TestPublicRepetition",
+        "TestRealEvidenceFailures",
+        "TestPublicMutations",
+        "verify_local.py"
+      ],
+      "observed": "记录保存被写成确定落库、金额变换和反转拒绝分支均不能沿用原结论"
+    },
+    "ENV-P": {
+      "tests": [
+        "TestCatalogRevisionAndScope",
+        "TestLockReadRelease",
+        "TestMovingRefRequiresNewAnalysis",
+        "TestHistoricalRevocationAndFreshPlan",
+        "TestPartialAcquisitionAcrossRestart"
+      ],
+      "observed": "环境与仓库固定到提交和目录修订，重读复核"
+    },
+    "ENV-N": {
+      "tests": [
+        "TestCatalogRevisionAndScope",
+        "TestLockReadRelease",
+        "TestMovingRefRequiresNewAnalysis",
+        "TestHistoricalRevocationAndFreshPlan",
+        "TestPartialAcquisitionAcrossRestart"
+      ],
+      "observed": "后仓拉取失败且服务重启后，前仓提交、配置与目录保持不变。分支已移动时审批受阻"
+    },
+    "SCOPE-P": {
+      "tests": [
+        "TestPublicPaymentOnly",
+        "TestHistoricalRevocationAndFreshPlan",
+        "TestPublicConstraints"
+      ],
+      "observed": "支付仓独立分析并保留缺失调用方的未知项"
+    },
+    "SCOPE-N": {
+      "tests": [
+        "TestPublicPaymentOnly",
+        "TestHistoricalRevocationAndFreshPlan",
+        "TestPublicConstraints"
+      ],
+      "observed": "同地址别名撤权也隐藏历史，只有支付时不返回配送结论"
+    },
+    "REPOSITORY-P": {
+      "tests": [
+        "TestPublic",
+        "TestSearchScope",
+        "TestLockReadRelease",
+        "TestThriftWorkspace",
+        "TestRejectUntrusted"
+      ],
+      "observed": "三仓按提交检索，真实 Thrift 工作区记录跳过的软链接"
+    },
+    "REPOSITORY-N": {
+      "tests": [
+        "TestPublic",
+        "TestSearchScope",
+        "TestLockReadRelease",
+        "TestThriftWorkspace",
+        "TestRejectUntrusted"
+      ],
+      "observed": "释放后读取、越界、错误版本与不可信仓库受阻"
+    },
+    "LOOKUP-P": {
+      "tests": [
+        "TestCatalogRevisionAndScope",
+        "TestCatalogAmbiguityAndPagination",
+        "verify_local.py"
+      ],
+      "observed": "目录辅助、无目录反查与正向结果相同"
+    },
+    "LOOKUP-N": {
+      "tests": [
+        "TestCatalogRevisionAndScope",
+        "TestCatalogAmbiguityAndPagination",
+        "verify_local.py"
+      ],
+      "observed": "同名歧义保留多个候选，分页、失权与缺失状态分离"
+    },
+    "ANALYZE-P": {
+      "tests": [
+        "TestPublic",
+        "TestPublicConstraints",
+        "TestRanker"
+      ],
+      "observed": "静态工具记录单仓任务与来源，模型接口用替身测试"
+    },
+    "ANALYZE-N": {
+      "tests": [
+        "TestPublic",
+        "TestPublicConstraints",
+        "TestRanker"
+      ],
+      "observed": "越界文件名、错误提交与文件预算耗尽均被拒绝"
+    },
+    "DISPATCH-P": {
+      "tests": [
+        "TestPublicREST",
+        "TestPublicConstraints",
+        "TestPauseMonitoredAnalysis"
+      ],
+      "observed": "三个入口各检索三仓，去重后产生四对 REST 候选"
+    },
+    "DISPATCH-N": {
+      "tests": [
+        "TestPublicREST",
+        "TestPublicConstraints",
+        "TestPauseMonitoredAnalysis"
+      ],
+      "observed": "限制一个任务后保留缺口，暂停恢复不另开业务分支"
+    },
+    "MONITOR-P": {
+      "tests": [
+        "TestActualConfigChange",
+        "TestCheckBeforeAnalyzeAndRecovery",
+        "TestExternalInputAndTimer"
+      ],
+      "observed": "本地输入 50→90 触发新分析，金额 80 变为通过，原基线保留"
+    },
+    "MONITOR-N": {
+      "tests": [
+        "TestActualConfigChange",
+        "TestCheckBeforeAnalyzeAndRecovery",
+        "TestExternalInputAndTimer"
+      ],
+      "observed": "检查不全或无变化不发起新分析，输入再变时旧摘要失效"
+    },
+    "RECOVERY-P": {
+      "tests": [
+        "TestPauseMonitoredAnalysis",
+        "TestRestart",
+        "TestCheckBeforeAnalyzeAndRecovery",
+        "TestPartialAcquisitionAcrossRestart"
+      ],
+      "observed": "服务中断后暂停，恢复沿用运行标识，分析重试保留差异"
+    },
+    "RECOVERY-N": {
+      "tests": [
+        "TestPauseMonitoredAnalysis",
+        "TestRestart",
+        "TestCheckBeforeAnalyzeAndRecovery",
+        "TestPartialAcquisitionAcrossRestart"
+      ],
+      "observed": "分析失败不覆盖基线，监控中断不会留在正在分析"
+    },
+    "EVAL-P": {
+      "tests": [
+        "TestPublicRepetition",
+        "TestSyntheticConcurrentScale",
+        "verify_local.py"
+      ],
+      "observed": "重复组、正式选区、工具与耗时、合成并发分别记录"
+    },
+    "EVAL-N": {
+      "tests": [
+        "TestPublicRepetition",
+        "TestSyntheticConcurrentScale",
+        "verify_local.py"
+      ],
+      "observed": "留出和人工认可单列未取得，不把公开结果计为独立泛化率"
+    },
+    "M0-P": {
+      "tests": [
+        "TestPublic",
+        "TestPublicRepetition",
+        "m0.md",
+        "m0-resources.md"
+      ],
+      "observed": "两份标注与固定提交、时间及手册关键边界交叉复核"
+    },
+    "M0-N": {
+      "tests": [
+        "TestPublic",
+        "TestPublicRepetition",
+        "m0.md",
+        "m0-resources.md"
+      ],
+      "observed": "授权保存位置纠正到 P1 第 59 行，共同部署与存储结果保留未知"
+    },
+    "M2-P": {
+      "tests": [
+        "TestPublicPaymentOnly",
+        "TestPublicMutations"
+      ],
+      "observed": "仅 payment 的 50 和 90 两个限额分别核实 80 的授权与保存"
+    },
+    "M2-N": {
+      "tests": [
+        "TestPublicPaymentOnly",
+        "TestPublicMutations"
+      ],
+      "observed": "修改比较边界、去掉保存或增加金额乘法，输出相应改变或阻断"
+    },
+    "M8-P": {
+      "tests": [
+        "TestRESTThroughWorkflow",
+        "TestPublicREST",
+        "TestPublicThrift",
+        "TestMessage",
+        "TestAlternateLanguages",
+        "TestSyntheticConcurrentScale"
+      ],
+      "observed": "另三仓 REST 经完整工作流，独立 Thrift 样本核实 Calculator.calculate 出口"
+    },
+    "M8-N": {
+      "tests": [
+        "TestRESTThroughWorkflow",
+        "TestPublicREST",
+        "TestPublicThrift",
+        "TestMessage",
+        "TestAlternateLanguages",
+        "TestSyntheticConcurrentScale"
+      ],
+      "observed": "真实多仓、单仓、合成消息与并发分层记录，未把静态匹配当运行时送达"
+    }
+  },
+  "private_sha256": {
+    "observations.jsonl": "2f7955eeed37cc41accc2aa04309e0df6de374e922e8d443f2f161034a4ffb07",
+    "manifest.json": "383d5fde4930d937700fcec94f54a7214773aa86ba8e91f6a91597a634eb2b94"
+  },
+  "screens_sha256": {
+    "desktop-evidence.png": "e90b0544148ab8e356a54126fe8ff9432ef910e8196944ab5eb6a88b7f4a9038",
+    "desktop-history.png": "185dd41ebaee3e47de2bf3f900d91cd2e69b7d08874b3abc77a4b2854f82cd65",
+    "desktop-monitor.png": "f0bd11c73ca47a2d5cc9c78c3b6e6381f3e689e03d6f7072d4367adac1d17370",
+    "desktop-overview.png": "a8b9e158f3b2683a659a8d81c2623b0025f691cc6edb7daa55b5e7983958eb24",
+    "desktop-review.png": "74627fad7c8167dfbe57e620af01203607d1dcd727b81b8cba1f6b303cb108a2",
+    "desktop-source.png": "c028c3a57cdec49e8f95082f00adbfb2b1b7b2bef2c467edd5c81cf6253ec68c",
+    "mobile-evidence.png": "e3a73eabab35bbbdc11f228dbe5987421246642fa5cbc1d4926200ac2d6b2889",
+    "mobile-history.png": "09994df76659cc00112decd6b9fd4d581991666d936dcc3fe4b769f89dc33fe5",
+    "mobile-monitor.png": "1a507024b793ca88019d4f994bfade97440b8676792d0a62d0743d395ab231a0",
+    "mobile-overview.png": "2b37d890aad3bf8347257b25bbff7db679da5103e4ec2e2464a9e9275d37db12",
+    "mobile-review.png": "150d10c82fb365d75376733b50d7581474f9821f3444f4e9acbe8ada6f1813b8",
+    "mobile-source.png": "3379cbc74a1f9dceed6be35d575cd348ba6120370151793d871518ea5d5125d4"
+  }
+}

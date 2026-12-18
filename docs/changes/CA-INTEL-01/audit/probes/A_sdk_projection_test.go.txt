@@ -1,0 +1,35 @@
+package raa
+
+import (
+	"codeatlas/internal/semantic"
+	"context"
+	"strings"
+	"testing"
+)
+
+func TestIndASDKProjection(t *testing.T) {
+	name := strings.Repeat("LongValue", 10)
+	code := "package p\nfunc Entry(){ {" + name + ":=1;_=" + name + "}; {" + name + ":=2;_=" + name + "} }"
+	w := &Workspace{Req: Request{Allow: []string{"src"}}, ctx: context.Background(), ids: map[string]string{"src/a.go": "a"}}
+	n := w.Navigate("", "", "")
+	n.Graph = semantic.Build("demo", "commit", []*semantic.Unit{semantic.Parse("src/a.go", code)})
+	distinct := map[string]bool{}
+	for _, e := range n.Graph.Query([]string{name}, 96) {
+		if e.Kind == "declare" {
+			distinct[e.To] = true
+		}
+	}
+	if len(distinct) != 2 {
+		t.Fatalf("invalid control: %+v", distinct)
+	}
+	encoded := map[string]bool{}
+	for _, hit := range n.structured(Input{Action: "find_symbol", Query: name, File: "src/a.go"}) {
+		if strings.Contains(hit, " declare ") {
+			encoded[hit] = true
+		}
+	}
+	t.Logf("same-line scoped declarations, graph identities=%d structured identities=%d", len(distinct), len(encoded))
+	if len(encoded) != 2 {
+		t.Error("two in-scope declarations indistinguishable after SDK projection")
+	}
+}

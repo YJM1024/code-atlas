@@ -1,0 +1,24 @@
+{
+  "jobs": 86,
+  "candidate": 32,
+  "peerScheduled": 36,
+  "peerCompleted": 36,
+  "additional": 9,
+  "weak": 25,
+  "protocol": 6,
+  "receiptCount": 1008,
+  "hit": 102,
+  "needed": 131,
+  "unknownCost": 0,
+  "fullHits": 31,
+  "pending": 32,
+  "knownUSD": 6.9684184,
+  "mean": 103.031,
+  "p95": 129.28,
+  "status": {
+    "budget": 4,
+    "provider": 1,
+    "candidate": 32,
+    "invalid_output": 3
+  }
+}

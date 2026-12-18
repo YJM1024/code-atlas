@@ -1,0 +1,3325 @@
+{
+  "M18": {
+    "observations_sha256": "b43998050f033316f7366db2b37d48914fc0cc3ed08b382b964e8c90c0f6cb30",
+    "run": "rc3/public",
+    "semantic": "unmeasured",
+    "status": "recounted",
+    "totals": {
+      "anchors": 282,
+      "completed": 120,
+      "cost_measured": 0,
+      "first_ms": {
+        "n": 40,
+        "p50": 2671,
+        "p95": 12710
+      },
+      "identical": 40,
+      "launched": 120,
+      "measured_tokens": null,
+      "multi_repo": 117,
+      "no_blockers": 111,
+      "repeat_ms": {
+        "n": 80,
+        "p50": 3548,
+        "p95": 12150
+      },
+      "repeated": 40,
+      "required": 393,
+      "tools": {
+        "n": 120,
+        "p50": 548,
+        "p95": 4125
+      },
+      "with_unknowns": 9
+    },
+    "usd": null
+  },
+  "M21": {
+    "initial": {
+      "codex": {
+        "E": 121,
+        "P": 6,
+        "S": 2,
+        "U": 2,
+        "X": 0,
+        "cached": 9525321,
+        "citedHits": 129,
+        "correct": 93.89,
+        "extra": 1,
+        "facts": 131,
+        "full": 71,
+        "input": 11134831,
+        "knownUsd": 5.3325421,
+        "mean": 52.594,
+        "meanUsd": 0.0666568,
+        "median": 50.002,
+        "missing": 0,
+        "output": 116099,
+        "p95": 71.389,
+        "paired": 31,
+        "readHits": 129,
+        "reasoning": 2828,
+        "receipts": 848,
+        "status": {
+          "ok": 80
+        },
+        "supported": 92.37,
+        "tasks": 80,
+        "toolLimit": 77,
+        "usdPerE": 0.0440706,
+        "write": 0
+      },
+      "native": {
+        "E": 115,
+        "P": 9,
+        "S": 1,
+        "U": 6,
+        "X": 0,
+        "cached": 1945885,
+        "citedHits": 125,
+        "correct": 88.55,
+        "extra": 0,
+        "facts": 131,
+        "full": 67,
+        "input": 2883594,
+        "knownUsd": 3.8001705,
+        "mean": 30.254,
+        "meanUsd": 0.0475021,
+        "median": 30.043,
+        "missing": 0,
+        "output": 129613,
+        "p95": 37.831,
+        "paired": 27,
+        "readHits": 129,
+        "reasoning": 1853,
+        "receipts": 878,
+        "status": {
+          "ok": 78,
+          "runtime": 2
+        },
+        "supported": 87.79,
+        "tasks": 80,
+        "toolLimit": 75,
+        "usdPerE": 0.033045,
+        "write": 868068
+      },
+      "sdk": {
+        "E": 120,
+        "P": 6,
+        "S": 1,
+        "U": 4,
+        "X": 0,
+        "cached": 1984972,
+        "citedHits": 127,
+        "correct": 92.37,
+        "extra": 0,
+        "facts": 131,
+        "full": 71,
+        "input": 2944853,
+        "knownUsd": 3.9072102,
+        "mean": 32.897,
+        "meanUsd": 0.0488401,
+        "median": 32.527,
+        "missing": 0,
+        "output": 134386,
+        "p95": 41.459,
+        "paired": 31,
+        "readHits": 127,
+        "reasoning": 2249,
+        "receipts": 871,
+        "status": {
+          "ok": 80
+        },
+        "supported": 91.6,
+        "tasks": 80,
+        "toolLimit": 72,
+        "usdPerE": 0.0325601,
+        "write": 890182
+      }
+    },
+    "paired": {
+      "codex-native": {
+        "cluster95pp": [
+          0.0,
+          11.2
+        ],
+        "delta": 7,
+        "draws": 29,
+        "losses": 3,
+        "wins": 8
+      },
+      "codex-sdk": {
+        "cluster95pp": [
+          -4.51,
+          7.75
+        ],
+        "delta": 2,
+        "draws": 31,
+        "losses": 4,
+        "wins": 5
+      },
+      "sdk-native": {
+        "cluster95pp": [
+          -5.71,
+          12.31
+        ],
+        "delta": 5,
+        "draws": 28,
+        "losses": 4,
+        "wins": 8
+      }
+    },
+    "review_totals": {
+      "cached": 0,
+      "input": 261668,
+      "output": 28749,
+      "reasoning": 7906,
+      "usd": 0.92862,
+      "write": 235588
+    },
+    "review_usage": "aggregate_only",
+    "run": "sol-01",
+    "totals": {
+      "codex": {
+        "E": 123,
+        "P": 6,
+        "S": 0,
+        "U": 2,
+        "X": 0,
+        "cached": 9525321,
+        "citedHits": 129,
+        "correct": 93.89,
+        "extra": 1,
+        "facts": 131,
+        "full": 73,
+        "input": 11134831,
+        "knownUsd": 5.3325421,
+        "mean": 52.594,
+        "meanUsd": 0.0666568,
+        "median": 50.002,
+        "missing": 0,
+        "output": 116099,
+        "p95": 71.389,
+        "paired": 33,
+        "readHits": 129,
+        "reasoning": 2828,
+        "receipts": 848,
+        "status": {
+          "ok": 80
+        },
+        "supported": 93.89,
+        "tasks": 80,
+        "toolLimit": 77,
+        "usdPerE": 0.043354,
+        "write": 0
+      },
+      "native": {
+        "E": 116,
+        "P": 9,
+        "S": 0,
+        "U": 6,
+        "X": 0,
+        "cached": 1945885,
+        "citedHits": 125,
+        "correct": 88.55,
+        "extra": 0,
+        "facts": 131,
+        "full": 68,
+        "input": 2883594,
+        "knownUsd": 3.8001705,
+        "mean": 30.254,
+        "meanUsd": 0.0475021,
+        "median": 30.043,
+        "missing": 0,
+        "output": 129613,
+        "p95": 37.831,
+        "paired": 28,
+        "readHits": 129,
+        "reasoning": 1853,
+        "receipts": 878,
+        "status": {
+          "ok": 78,
+          "runtime": 2
+        },
+        "supported": 88.55,
+        "tasks": 80,
+        "toolLimit": 75,
+        "usdPerE": 0.0327601,
+        "write": 868068
+      },
+      "sdk": {
+        "E": 121,
+        "P": 6,
+        "S": 0,
+        "U": 4,
+        "X": 0,
+        "cached": 1984972,
+        "citedHits": 127,
+        "correct": 92.37,
+        "extra": 0,
+        "facts": 131,
+        "full": 72,
+        "input": 2944853,
+        "knownUsd": 3.9072102,
+        "mean": 32.897,
+        "meanUsd": 0.0488401,
+        "median": 32.527,
+        "missing": 0,
+        "output": 134386,
+        "p95": 41.459,
+        "paired": 32,
+        "readHits": 127,
+        "reasoning": 2249,
+        "receipts": 871,
+        "status": {
+          "ok": 80
+        },
+        "supported": 92.37,
+        "tasks": 80,
+        "toolLimit": 72,
+        "usdPerE": 0.032291,
+        "write": 890182
+      }
+    }
+  },
+  "M27": {
+    "initial": {
+      "m21": {
+        "E": 119,
+        "P": 7,
+        "S": 1,
+        "U": 4,
+        "X": 0,
+        "cached": 1984972,
+        "calls": 1265,
+        "citedHits": 127,
+        "correct": 91.6,
+        "extra": 1,
+        "facts": 131,
+        "full": 70,
+        "input": 2944853,
+        "knownUsd": 3.9072102,
+        "limit": 72,
+        "mean": 32.897,
+        "meanUsd": 0.0488401,
+        "median": 32.527,
+        "missing": 0,
+        "navigationCalls": 0,
+        "navigationTasks": 0,
+        "output": 134386,
+        "p95": 41.459,
+        "paired": 30,
+        "readHits": 127,
+        "reasoning": 2249,
+        "receipts": 871,
+        "status": {
+          "ok": 80
+        },
+        "supported": 90.84,
+        "tasks": 80,
+        "usdPerE": 0.0328337,
+        "write": 890182
+      },
+      "structure": {
+        "E": 123,
+        "P": 7,
+        "S": 1,
+        "U": 0,
+        "X": 0,
+        "cached": 5495223,
+        "calls": 2262,
+        "citedHits": 131,
+        "correct": 94.66,
+        "extra": 1,
+        "facts": 131,
+        "full": 73,
+        "input": 7294168,
+        "knownUsd": 6.5652728,
+        "limit": 22,
+        "mean": 45.471,
+        "meanUsd": 0.0820659,
+        "median": 46.156,
+        "missing": 0,
+        "navigationCalls": 197,
+        "navigationTasks": 69,
+        "output": 171702,
+        "p95": 55.8803,
+        "paired": 33,
+        "readHits": 131,
+        "reasoning": 5851,
+        "receipts": 1553,
+        "status": {
+          "ok": 80
+        },
+        "supported": 93.89,
+        "tasks": 80,
+        "usdPerE": 0.0533762,
+        "write": 1401681
+      },
+      "text": {
+        "E": 119,
+        "P": 9,
+        "S": 2,
+        "U": 1,
+        "X": 0,
+        "cached": 5327958,
+        "calls": 2196,
+        "citedHits": 130,
+        "correct": 92.37,
+        "extra": 1,
+        "facts": 131,
+        "full": 70,
+        "input": 7136222,
+        "knownUsd": 6.6020713,
+        "limit": 12,
+        "mean": 45.185,
+        "meanUsd": 0.0825259,
+        "median": 45.407,
+        "missing": 0,
+        "navigationCalls": 0,
+        "navigationTasks": 0,
+        "output": 173869,
+        "p95": 55.2594,
+        "paired": 30,
+        "readHits": 130,
+        "reasoning": 7805,
+        "receipts": 1579,
+        "status": {
+          "invalid_output": 1,
+          "ok": 79
+        },
+        "supported": 90.84,
+        "tasks": 80,
+        "usdPerE": 0.0554796,
+        "write": 1428115
+      }
+    },
+    "paired": {
+      "m21-structure": {
+        "cluster95pp": [
+          -11.19,
+          3.12
+        ],
+        "delta": -4,
+        "draws": 31,
+        "losses": 6,
+        "wins": 3
+      },
+      "m21-text": {
+        "cluster95pp": [
+          -7.8,
+          4.07
+        ],
+        "delta": -1,
+        "draws": 28,
+        "losses": 6,
+        "wins": 6
+      },
+      "structure-text": {
+        "cluster95pp": [
+          -0.79,
+          5.0
+        ],
+        "delta": 3,
+        "draws": 35,
+        "losses": 1,
+        "wins": 4
+      }
+    },
+    "review_totals": {
+      "cached": 0,
+      "input": 271680,
+      "output": 29093,
+      "reasoning": 8388,
+      "usd": 0.95709,
+      "write": 245600
+    },
+    "review_usage": "aggregate_only",
+    "run": "rc1",
+    "totals": {
+      "m21": {
+        "E": 120,
+        "P": 7,
+        "S": 0,
+        "U": 4,
+        "X": 0,
+        "cached": 1984972,
+        "calls": 1265,
+        "citedHits": 127,
+        "correct": 91.6,
+        "extra": 1,
+        "facts": 131,
+        "full": 71,
+        "input": 2944853,
+        "knownUsd": 3.9072102,
+        "limit": 72,
+        "mean": 32.897,
+        "meanUsd": 0.0488401,
+        "median": 32.527,
+        "missing": 0,
+        "navigationCalls": 0,
+        "navigationTasks": 0,
+        "output": 134386,
+        "p95": 41.459,
+        "paired": 31,
+        "readHits": 127,
+        "reasoning": 2249,
+        "receipts": 871,
+        "status": {
+          "ok": 80
+        },
+        "supported": 91.6,
+        "tasks": 80,
+        "usdPerE": 0.0325601,
+        "write": 890182
+      },
+      "structure": {
+        "E": 124,
+        "P": 7,
+        "S": 0,
+        "U": 0,
+        "X": 0,
+        "cached": 5495223,
+        "calls": 2262,
+        "citedHits": 131,
+        "correct": 94.66,
+        "extra": 1,
+        "facts": 131,
+        "full": 74,
+        "input": 7294168,
+        "knownUsd": 6.5652728,
+        "limit": 22,
+        "mean": 45.471,
+        "meanUsd": 0.0820659,
+        "median": 46.156,
+        "missing": 0,
+        "navigationCalls": 197,
+        "navigationTasks": 69,
+        "output": 171702,
+        "p95": 55.8803,
+        "paired": 34,
+        "readHits": 131,
+        "reasoning": 5851,
+        "receipts": 1553,
+        "status": {
+          "ok": 80
+        },
+        "supported": 94.66,
+        "tasks": 80,
+        "usdPerE": 0.0529457,
+        "write": 1401681
+      },
+      "text": {
+        "E": 121,
+        "P": 9,
+        "S": 0,
+        "U": 1,
+        "X": 0,
+        "cached": 5327958,
+        "calls": 2196,
+        "citedHits": 130,
+        "correct": 92.37,
+        "extra": 1,
+        "facts": 131,
+        "full": 71,
+        "input": 7136222,
+        "knownUsd": 6.6020713,
+        "limit": 12,
+        "mean": 45.185,
+        "meanUsd": 0.0825259,
+        "median": 45.407,
+        "missing": 0,
+        "navigationCalls": 0,
+        "navigationTasks": 0,
+        "output": 173869,
+        "p95": 55.2594,
+        "paired": 31,
+        "readHits": 130,
+        "reasoning": 7805,
+        "receipts": 1579,
+        "status": {
+          "invalid_output": 1,
+          "ok": 79
+        },
+        "supported": 92.37,
+        "tasks": 80,
+        "usdPerE": 0.0545626,
+        "write": 1428115
+      }
+    },
+    "workflow": {
+      "additional": 9,
+      "candidate": 32,
+      "fullHits": 31,
+      "hit": 102,
+      "jobs": 86,
+      "knownUSD": 6.9684184,
+      "mean": 103.031,
+      "needed": 131,
+      "p95": 129.28,
+      "peerCompleted": 36,
+      "peerScheduled": 36,
+      "pending": 32,
+      "protocol": 6,
+      "receiptCount": 1008,
+      "status": {
+        "budget": 4,
+        "candidate": 32,
+        "invalid_output": 3,
+        "provider": 1
+      },
+      "unknownCost": 0,
+      "weak": 25
+    }
+  },
+  "M36": {
+    "before": {
+      "additional": 9,
+      "blocked": 0,
+      "candidate": 30,
+      "flagged": 0,
+      "full": 28,
+      "gaps": 150,
+      "hit": 94,
+      "indexes": 0,
+      "jobs": 85,
+      "mean": 2.705,
+      "missing": 9,
+      "needed": 131,
+      "p95": 7.168,
+      "peerCompleted": 35,
+      "peerScheduled": 35,
+      "protocol": 0,
+      "receiptCount": 876,
+      "status": {
+        "budget": 1,
+        "candidate": 30,
+        "unavailable": 9
+      },
+      "weak": 5
+    },
+    "candidate": {
+      "gain": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P17",
+        "P20"
+      ],
+      "loss": []
+    },
+    "full": {
+      "gain": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P17",
+        "P20"
+      ],
+      "loss": []
+    },
+    "peer": {
+      "gain": [
+        "P04"
+      ],
+      "loss": []
+    },
+    "rc1": {
+      "additional": 3,
+      "blocked": 66,
+      "candidate": 37,
+      "flagged": 28,
+      "full": 35,
+      "gaps": 318,
+      "hit": 119,
+      "indexes": 96,
+      "jobs": 79,
+      "mean": 2.874,
+      "missing": 3,
+      "needed": 131,
+      "p95": 7.241,
+      "peerCompleted": 36,
+      "peerScheduled": 36,
+      "protocol": 7,
+      "receiptCount": 1056,
+      "status": {
+        "candidate": 37,
+        "unavailable": 3
+      },
+      "weak": 8
+    },
+    "replayGate": {
+      "eligible": false,
+      "metrics": {
+        "M01.1": "unmeasured",
+        "M05.2": "unmeasured",
+        "M05.3": "unmeasured",
+        "M05.4": "unmeasured",
+        "M05.5": "unmeasured",
+        "M06.1": "fail",
+        "M06.3": "unmeasured",
+        "M07.1": "unmeasured",
+        "M07.2": "unmeasured",
+        "M07.3": "unmeasured",
+        "M08.1": "unmeasured",
+        "M09.1": "unmeasured",
+        "M12.1": "unmeasured",
+        "M12.3": "unmeasured",
+        "N0": "unmeasured"
+      }
+    },
+    "run": "rc1/replay",
+    "sample": {
+      "bytes": 142134,
+      "calls": 103,
+      "claims": 33,
+      "extra": 0,
+      "previous": {
+        "full": 2,
+        "grades": {
+          "E": 10,
+          "P": 7
+        }
+      },
+      "refs": 107,
+      "simulated": {
+        "full": 7,
+        "grades": {
+          "E": 15,
+          "U": 2
+        }
+      }
+    }
+  },
+  "N0": "unmeasured",
+  "public_sha256": "8ae66aae7481e332636b7176941305c012af06813eeb79134c7d39046fea6d56",
+  "questions": {
+    "P01": {
+      "M18": [
+        4,
+        4,
+        4
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EPE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "PEE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "25cac386",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P02": {
+      "M18": [
+        5,
+        5,
+        5
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "EE"
+        },
+        "native": {
+          "a": "EEE",
+          "b": "EE"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "EE"
+        },
+        "text": {
+          "a": "EEE",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 5,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "simulation": {
+          "a": "EEE",
+          "b": "EE"
+        }
+      },
+      "group": "25cac386",
+      "needed": 5,
+      "widths": [
+        3,
+        2
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P03": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "E"
+        },
+        "native": {
+          "a": "E",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "E"
+        },
+        "structure": {
+          "a": "E",
+          "b": "E"
+        },
+        "text": {
+          "a": "E",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 6,
+          "candidate": 1,
+          "hit": 2,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "25cac386",
+      "needed": 2,
+      "widths": [
+        1,
+        1
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P04": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "EE"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        },
+        "rc1": {
+          "blocked": 6,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "25cac386",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P05": {
+      "M18": [
+        4,
+        4,
+        4
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EEE"
+        },
+        "native": {
+          "a": "E",
+          "b": "EEE"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EEE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EEE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EEE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EEE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 6,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "25cac386",
+      "needed": 4,
+      "widths": [
+        1,
+        3
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P06": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "P",
+          "b": "EE"
+        },
+        "native": {
+          "a": "P",
+          "b": "EE"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "9b3c4e39",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P07": {
+      "M18": [
+        1,
+        1,
+        1
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "EP"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EP"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EP"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "9b3c4e39",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P08": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EP"
+        },
+        "native": {
+          "a": "E",
+          "b": "EP"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EP"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EP"
+        },
+        "structure": {
+          "a": "E",
+          "b": "PP"
+        },
+        "text": {
+          "a": "E",
+          "b": "PP"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "simulation": {
+          "b": "EE"
+        }
+      },
+      "group": "9b3c4e39",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P09": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "UU"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EP"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "simulation": {
+          "b": "EE"
+        }
+      },
+      "group": "9b3c4e39",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P10": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "P"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "9b3c4e39",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P11": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "528fadaa",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P12": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "UU"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "528fadaa",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P13": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "528fadaa",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P14": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "P"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "P"
+        },
+        "text": {
+          "a": "EE",
+          "b": "P"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "simulation": {
+          "b": "E"
+        }
+      },
+      "group": "528fadaa",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 0,
+        "peerScheduled": 0
+      }
+    },
+    "P15": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "EP"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EP"
+        },
+        "text": {
+          "a": "E",
+          "b": "EP"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "simulation": {
+          "b": "EE"
+        }
+      },
+      "group": "528fadaa",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P16": {
+      "M18": [
+        4,
+        4,
+        4
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "PEE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        }
+      },
+      "group": "fd1ce5e7",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P17": {
+      "M18": [
+        4,
+        4,
+        4
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "fd1ce5e7",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P18": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        }
+      },
+      "group": "fd1ce5e7",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P19": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "fd1ce5e7",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P20": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 0,
+          "hit": 0,
+          "missing": 1,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 5,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "fd1ce5e7",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P21": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "P"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "8c051ba8",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 0,
+        "peerScheduled": 0
+      }
+    },
+    "P22": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "P"
+        },
+        "native": {
+          "a": "EEE",
+          "b": "P"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "8c051ba8",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P23": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 3,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "8c051ba8",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P24": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "EE"
+        },
+        "native": {
+          "a": "EE",
+          "b": "EE"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "EE"
+        },
+        "text": {
+          "a": "EE",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "8c051ba8",
+      "needed": 4,
+      "widths": [
+        2,
+        2
+      ],
+      "workflow": {
+        "candidate": 0,
+        "hit": 0,
+        "peerCompleted": 0,
+        "peerScheduled": 0
+      }
+    },
+    "P25": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "native": {
+          "a": "PEE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "8c051ba8",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P26": {
+      "M18": [
+        1,
+        1,
+        1
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EEE",
+          "b": "P"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "P"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "P"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "9d96d9d5",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P27": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "PE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "PE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "PE",
+          "b": "E"
+        },
+        "text": {
+          "a": "PE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "simulation": {
+          "a": "EE"
+        }
+      },
+      "group": "9d96d9d5",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P28": {
+      "M18": [
+        0,
+        0,
+        0
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "P"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "P"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "9d96d9d5",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P29": {
+      "M18": [
+        1,
+        1,
+        1
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "9d96d9d5",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P30": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 2,
+          "missing": 0,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 2,
+          "missing": 0,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        }
+      },
+      "group": "9d96d9d5",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 2,
+        "peerCompleted": 0,
+        "peerScheduled": 0
+      }
+    },
+    "P31": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "EE"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "d460a96a",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P32": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 2,
+          "missing": 0,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 2,
+          "missing": 0,
+          "peerCompleted": 0,
+          "peerScheduled": 0
+        }
+      },
+      "group": "d460a96a",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P33": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "E"
+        },
+        "native": {
+          "a": "E",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "E"
+        },
+        "structure": {
+          "a": "E",
+          "b": "E"
+        },
+        "text": {
+          "a": "E",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 2,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 2,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "d460a96a",
+      "needed": 2,
+      "widths": [
+        1,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 2,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P34": {
+      "M18": [
+        1,
+        1,
+        1
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "EE"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "EE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 5,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "d460a96a",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P35": {
+      "M18": [
+        3,
+        3,
+        3
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 3,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "d460a96a",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P36": {
+      "M18": [
+        1,
+        1,
+        1
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "UUE"
+        },
+        "native": {
+          "a": "E",
+          "b": "UUE"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "UUE"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "UUE"
+        },
+        "structure": {
+          "a": "E",
+          "b": "PEE"
+        },
+        "text": {
+          "a": "E",
+          "b": "PEE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "simulation": {
+          "b": "UUE"
+        }
+      },
+      "group": "c792a98c",
+      "needed": 4,
+      "widths": [
+        1,
+        3
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P37": {
+      "M18": [
+        1,
+        1,
+        1
+      ],
+      "M21": {
+        "codex": {
+          "a": "EE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EE",
+          "b": "P"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EE",
+          "b": "P"
+        },
+        "structure": {
+          "a": "EE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "c792a98c",
+      "needed": 3,
+      "widths": [
+        2,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P38": {
+      "M18": [
+        0,
+        0,
+        0
+      ],
+      "M21": {
+        "codex": {
+          "a": "EPE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EPE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EPE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "c792a98c",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P39": {
+      "M18": [
+        1,
+        1,
+        1
+      ],
+      "M21": {
+        "codex": {
+          "a": "E",
+          "b": "EE"
+        },
+        "native": {
+          "a": "E",
+          "b": "EE"
+        },
+        "sdk": {
+          "a": "E",
+          "b": "UU"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "E",
+          "b": "UU"
+        },
+        "structure": {
+          "a": "E",
+          "b": "EE"
+        },
+        "text": {
+          "a": "E",
+          "b": "EE"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 2,
+          "candidate": 1,
+          "hit": 3,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "c792a98c",
+      "needed": 3,
+      "widths": [
+        1,
+        2
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 3,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    },
+    "P40": {
+      "M18": [
+        2,
+        2,
+        2
+      ],
+      "M21": {
+        "codex": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "native": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "sdk": {
+          "a": "EEE",
+          "b": "E"
+        }
+      },
+      "M27": {
+        "m21": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "structure": {
+          "a": "EEE",
+          "b": "E"
+        },
+        "text": {
+          "a": "EEE",
+          "b": "U"
+        }
+      },
+      "M36": {
+        "before": {
+          "blocked": 0,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        },
+        "rc1": {
+          "blocked": 1,
+          "candidate": 1,
+          "hit": 4,
+          "missing": 0,
+          "peerCompleted": 1,
+          "peerScheduled": 1
+        }
+      },
+      "group": "c792a98c",
+      "needed": 4,
+      "widths": [
+        3,
+        1
+      ],
+      "workflow": {
+        "candidate": 1,
+        "hit": 4,
+        "peerCompleted": 1,
+        "peerScheduled": 1
+      }
+    }
+  },
+  "schema": "atlas.history.v1"
+}

@@ -1,0 +1,122 @@
+{
+  "before": {
+    "additional": 9,
+    "blocked": 0,
+    "candidate": 30,
+    "flagged": 0,
+    "full": 28,
+    "gaps": 150,
+    "hit": 94,
+    "indexes": 0,
+    "jobs": 85,
+    "mean": 2.705,
+    "missing": 9,
+    "needed": 131,
+    "p95": 7.168,
+    "peerCompleted": 35,
+    "peerScheduled": 35,
+    "protocol": 0,
+    "receiptCount": 876,
+    "status": {
+      "budget": 1,
+      "candidate": 30,
+      "unavailable": 9
+    },
+    "weak": 5
+  },
+  "candidate": {
+    "gain": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P17",
+      "P20"
+    ],
+    "loss": []
+  },
+  "full": {
+    "gain": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P17",
+      "P20"
+    ],
+    "loss": []
+  },
+  "peer": {
+    "gain": [
+      "P04"
+    ],
+    "loss": []
+  },
+  "rc1": {
+    "additional": 3,
+    "blocked": 66,
+    "candidate": 37,
+    "flagged": 28,
+    "full": 35,
+    "gaps": 318,
+    "hit": 119,
+    "indexes": 96,
+    "jobs": 79,
+    "mean": 2.874,
+    "missing": 3,
+    "needed": 131,
+    "p95": 7.241,
+    "peerCompleted": 36,
+    "peerScheduled": 36,
+    "protocol": 7,
+    "receiptCount": 1056,
+    "status": {
+      "candidate": 37,
+      "unavailable": 3
+    },
+    "weak": 8
+  },
+  "replayGate": {
+    "eligible": false,
+    "metrics": {
+      "M01.1": "unmeasured",
+      "M05.2": "unmeasured",
+      "M05.3": "unmeasured",
+      "M05.4": "unmeasured",
+      "M05.5": "unmeasured",
+      "M06.1": "fail",
+      "M06.3": "unmeasured",
+      "M07.1": "unmeasured",
+      "M07.2": "unmeasured",
+      "M07.3": "unmeasured",
+      "M08.1": "unmeasured",
+      "M09.1": "unmeasured",
+      "M12.1": "unmeasured",
+      "M12.3": "unmeasured",
+      "N0": "unmeasured"
+    }
+  },
+  "sample": {
+    "bytes": 142134,
+    "calls": 103,
+    "claims": 33,
+    "extra": 0,
+    "previous": {
+      "full": 2,
+      "grades": {
+        "E": 10,
+        "P": 7
+      }
+    },
+    "refs": 107,
+    "simulated": {
+      "full": 7,
+      "grades": {
+        "E": 15,
+        "U": 2
+      }
+    }
+  }
+}

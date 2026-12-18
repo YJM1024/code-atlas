@@ -1,0 +1,568 @@
+{
+  "schema": 1,
+  "change": "CA-DEV-01",
+  "revision": "r1",
+  "tasks": [
+    {
+      "id": "T-D01",
+      "owner": "leader",
+      "domain": "D01",
+      "criteria": [
+        "AC-OVERVIEW"
+      ],
+      "depends": [],
+      "outputs": [
+        "README.md",
+        "HANDOFF.md",
+        "docs/本地运行与验证.md"
+      ]
+    },
+    {
+      "id": "T-D03",
+      "owner": "web",
+      "domain": "D03",
+      "criteria": [
+        "AC-BROWSE"
+      ],
+      "depends": [],
+      "outputs": [
+        "web/index.html",
+        "web/package.json",
+        "web/package-lock.json",
+        "web/.gitignore",
+        "web/tsconfig.json",
+        "web/vite.config.ts",
+        "web/src/Dashboard.tsx",
+        "web/src/Workbench.tsx",
+        "web/src/main.tsx",
+        "web/src/ui.tsx",
+        "web/src/style.css",
+        "web/src/model.ts"
+      ]
+    },
+    {
+      "id": "T-D05",
+      "owner": "leader",
+      "domain": "D05",
+      "criteria": [
+        "AC-HISTORY",
+        "AC-VERSION",
+        "AC-CHILDREN"
+      ],
+      "depends": [],
+      "outputs": [
+        "internal/app/types.go",
+        "internal/app/workflow.go",
+        "internal/app/workflow_test.go"
+      ]
+    },
+    {
+      "id": "T-D14",
+      "owner": "leader",
+      "domain": "D14",
+      "criteria": [
+        "AC-PILOT",
+        "AC-APPROVAL",
+        "AC-SCOPE"
+      ],
+      "depends": [],
+      "outputs": [
+        "internal/app/http.go",
+        "internal/app/inputs.go",
+        "internal/app/acceptance_test.go"
+      ]
+    },
+    {
+      "id": "T-D08",
+      "owner": "web",
+      "domain": "D08",
+      "criteria": [
+        "AC-TREE"
+      ],
+      "depends": [
+        "T-D03"
+      ],
+      "outputs": [
+        "web/src/Facts.tsx",
+        "web/src/Result.tsx",
+        "web/src/entities.ts",
+        "web/tests/browser.mjs",
+        "web/tests/model.test.mjs"
+      ]
+    },
+    {
+      "id": "T-D09",
+      "owner": "leader",
+      "domain": "D09",
+      "criteria": [
+        "AC-ENTRY",
+        "AC-DISPATCH",
+        "AC-MONITOR"
+      ],
+      "depends": [
+        "T-D06"
+      ],
+      "outputs": [
+        "internal/app/worker.go",
+        "cmd/atlas/main.go"
+      ]
+    },
+    {
+      "id": "T-D10",
+      "owner": "leader",
+      "domain": "D10",
+      "criteria": [
+        "AC-REFERENCE"
+      ],
+      "depends": [],
+      "outputs": [
+        "internal/app/facts.go",
+        "internal/app/integrity.go",
+        "internal/app/gates_test.go"
+      ]
+    },
+    {
+      "id": "T-D12",
+      "owner": "analyzer",
+      "domain": "D12",
+      "criteria": [
+        "AC-CITATION",
+        "AC-EVIDENCE",
+        "AC-SOURCE",
+        "AC-IMPACT",
+        "AC-M0"
+      ],
+      "depends": [
+        "T-D11"
+      ],
+      "outputs": [
+        "internal/analysis/impact.go",
+        "internal/analysis/flow.go",
+        "internal/analysis/protocol.go",
+        "internal/analysis/protocol_test.go",
+        "internal/analysis/verify.go"
+      ]
+    },
+    {
+      "id": "T-D06",
+      "owner": "resources",
+      "domain": "D06",
+      "criteria": [
+        "AC-ENV"
+      ],
+      "depends": [],
+      "outputs": [
+        "internal/resource/git.go",
+        "internal/resource/git_test.go",
+        "docs/changes/CA-DEV-01/m0-resources.md"
+      ]
+    },
+    {
+      "id": "T-D07",
+      "owner": "resources",
+      "domain": "D07",
+      "criteria": [
+        "AC-REPOSITORY",
+        "AC-LOOKUP"
+      ],
+      "depends": [
+        "T-D06"
+      ],
+      "outputs": [
+        "internal/resource/catalog.go",
+        "internal/resource/catalog_test.go",
+        "internal/resource/diff.go",
+        "internal/resource/repository.go",
+        "internal/resource/workspace.go"
+      ]
+    },
+    {
+      "id": "T-D11",
+      "owner": "analyzer",
+      "domain": "D11",
+      "criteria": [
+        "AC-ANALYZE",
+        "AC-M2"
+      ],
+      "depends": [
+        "T-D07"
+      ],
+      "outputs": [
+        "internal/analysis/engine.go",
+        "internal/analysis/engine_test.go",
+        "internal/analysis/types.go",
+        "internal/analysis/dispatch.go",
+        "internal/analysis/README.md"
+      ]
+    },
+    {
+      "id": "T-D15",
+      "owner": "leader",
+      "domain": "D15",
+      "criteria": [
+        "AC-RECOVERY"
+      ],
+      "depends": [],
+      "outputs": [
+        "internal/app/store.go"
+      ]
+    },
+    {
+      "id": "T-D13",
+      "owner": "leader",
+      "domain": "D13",
+      "criteria": [
+        "AC-EVAL",
+        "AC-M8"
+      ],
+      "depends": [
+        "T-D12",
+        "T-D08",
+        "T-D15"
+      ],
+      "outputs": [
+        "scripts/verify_local.py",
+        "internal/app/scale_test.go",
+        "docs/changes/CA-DEV-01/m0.md",
+        "docs/订单限额验证手册.md"
+      ]
+    },
+    {
+      "id": "T-CORE",
+      "domain": "D16",
+      "owner": "leader",
+      "criteria": [
+        "AC-ENTRY",
+        "AC-APPROVAL",
+        "AC-EVAL"
+      ],
+      "depends": [],
+      "outputs": [
+        ".gitignore",
+        "go.mod",
+        "cmd/atlas/model.go",
+        "cmd/atlas/model_test.go",
+        "docs/sdd/README.md",
+        "docs/changes/CA-DEV-01/r1/change.md",
+        "docs/changes/CA-DEV-01/r1/scope.json",
+        "docs/changes/CA-DEV-01/r1/design.md",
+        "docs/changes/CA-DEV-01/r1/plan.json",
+        "docs/changes/CA-DEV-01/r1/api.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "OVERVIEW-P",
+      "criterion": "AC-OVERVIEW",
+      "kind": "positive",
+      "procedure": "browser.mjs TestDoubleRollback。按条款正向复验 CA-OVERVIEW，场景是容器。不同版本可以正在执行、已完成或已废弃。基线、监控、待办独立展示"
+    },
+    {
+      "id": "OVERVIEW-N",
+      "criterion": "AC-OVERVIEW",
+      "kind": "negative",
+      "procedure": "browser.mjs TestDoubleRollback。注入错误并核对拦截 CA-OVERVIEW，给场景设置单一执行状态，或把三个版本计成三个场景"
+    },
+    {
+      "id": "HISTORY-P",
+      "criterion": "AC-HISTORY",
+      "kind": "positive",
+      "procedure": "TestDoubleRollback TestSingleLine browser.mjs。按条款正向复验 CA-HISTORY，外层单线追加。每次进入阶段有独立节点、输入、步骤和产物，转出后冻结，按当前权限查精确旧版本"
+    },
+    {
+      "id": "HISTORY-N",
+      "criterion": "AC-HISTORY",
+      "kind": "negative",
+      "procedure": "TestDoubleRollback TestSingleLine browser.mjs。注入错误并核对拦截 CA-HISTORY，①②③④→②③④⑤→① 须有九节点、两次回滚、零次发布。不得改写或从旧节点另开业务分支"
+    },
+    {
+      "id": "VERSION-P",
+      "criterion": "AC-VERSION",
+      "kind": "positive",
+      "procedure": "TestPublishReplayAndComments TestPauseMonitoredAnalysis verify_local.py。按条款正向复验 CA-VERSION，发布、流程回滚升级场景版本。重试只增尝试，阶段、运行、发布、实体、Git 修订各自计数"
+    },
+    {
+      "id": "VERSION-N",
+      "criterion": "AC-VERSION",
+      "kind": "negative",
+      "procedure": "TestPublishReplayAndComments TestPauseMonitoredAnalysis verify_local.py。注入错误并核对拦截 CA-VERSION，已发布后修改走需求变更。新候选未生效不能替换旧基线或停掉原监控"
+    },
+    {
+      "id": "PILOT-P",
+      "criterion": "AC-PILOT",
+      "kind": "positive",
+      "procedure": "TestPermissionAndPreview browser.mjs verify_local.py。按条款正向复验 CA-PILOT，临时比较可并存，结束后仅保留流转信息和明确采纳的正式输入。核查缓存、工具、日志和外部提供方"
+    },
+    {
+      "id": "PILOT-N",
+      "criterion": "AC-PILOT",
+      "kind": "negative",
+      "procedure": "TestPermissionAndPreview browser.mjs verify_local.py。注入错误并核对拦截 CA-PILOT，未采纳草稿、轨迹或原始对话能从历史或日志取回"
+    },
+    {
+      "id": "BROWSE-P",
+      "criterion": "AC-BROWSE",
+      "kind": "positive",
+      "procedure": "browser.mjs model.test.mjs TestHistoricalRevocationAndFreshPlan。按条款正向复验 CA-BROWSE，四类同型列表和字段详情交替展开，支持递归需求、多栏返回、选区保持、窄屏和重新鉴权"
+    },
+    {
+      "id": "BROWSE-N",
+      "criterion": "AC-BROWSE",
+      "kind": "negative",
+      "procedure": "browser.mjs model.test.mjs TestHistoricalRevocationAndFreshPlan。注入错误并核对拦截 CA-BROWSE，仅展示原始 JSON，换左侧对象仍展示旧右栏或深链越权"
+    },
+    {
+      "id": "TREE-P",
+      "criterion": "AC-TREE",
+      "kind": "positive",
+      "procedure": "browser.mjs model.test.mjs TestPublishReplayAndComments。按条款正向复验 CA-TREE，从场景历史、实体类型列表及实体详情查看演变和双向引用，按类型、ID、版本去重。评论定位到原版本和选区"
+    },
+    {
+      "id": "TREE-N",
+      "criterion": "AC-TREE",
+      "kind": "negative",
+      "procedure": "browser.mjs model.test.mjs TestPublishReplayAndComments。注入错误并核对拦截 CA-TREE，共享来源计重、评论漂移、查看版本树造成工作流分叉"
+    },
+    {
+      "id": "ENTRY-P",
+      "criterion": "AC-ENTRY",
+      "kind": "positive",
+      "procedure": "TestHTTPEntry TestConcurrencyAndLock TestPublishReplayAndComments verify_local.py。按条款正向复验 CA-ENTRY，网页和 CLI 共享状态、权限、请求 ID 与修订冲突处理，事件序号续读。相同请求至多一次生效"
+    },
+    {
+      "id": "ENTRY-N",
+      "criterion": "AC-ENTRY",
+      "kind": "negative",
+      "procedure": "TestHTTPEntry TestConcurrencyAndLock TestPublishReplayAndComments verify_local.py。注入错误并核对拦截 CA-ENTRY，同 ID 换参数、旧修订写入、断线重连重复执行、把受理当完成"
+    },
+    {
+      "id": "APPROVAL-P",
+      "criterion": "AC-APPROVAL",
+      "kind": "positive",
+      "procedure": "TestMovingRefRequiresNewAnalysis TestPublishReplayAndComments verify_local.py browser.mjs。按条款正向复验 CA-APPROVAL，人工决定绑定主体、版本、候选摘要和基线。正式切换前重验权限与新鲜度，重复发布只生效一次"
+    },
+    {
+      "id": "APPROVAL-N",
+      "criterion": "AC-APPROVAL",
+      "kind": "negative",
+      "procedure": "TestMovingRefRequiresNewAnalysis TestPublishReplayAndComments verify_local.py browser.mjs。注入错误并核对拦截 CA-APPROVAL，自动化代签、退回后持旧票批准、基线变化后沿用旧决定"
+    },
+    {
+      "id": "CHILDREN-P",
+      "criterion": "AC-CHILDREN",
+      "kind": "positive",
+      "procedure": "TestTreeAndCitationRejections browser.mjs。按条款正向复验 CA-CHILDREN，场景或需求的直接下级只能同类，需求可递归、不得成环。只有叶子需求直连结论"
+    },
+    {
+      "id": "CHILDREN-N",
+      "criterion": "AC-CHILDREN",
+      "kind": "negative",
+      "procedure": "TestTreeAndCitationRejections browser.mjs。注入错误并核对拦截 CA-CHILDREN，混挂必拒。草稿可空，正式必答路径不可空。场景直展结论也要能回溯正式需求"
+    },
+    {
+      "id": "REFERENCE-P",
+      "criterion": "AC-REFERENCE",
+      "kind": "positive",
+      "procedure": "TestTreeAndCitationRejections TestMinorAndUnsupportedClaim。按条款正向复验 CA-REFERENCE，按引用双方各自的类型和稳定 ID 分组，按引用方版本升序比较被引用方的二整数版本。可平可升，不可回退"
+    },
+    {
+      "id": "REFERENCE-N",
+      "criterion": "AC-REFERENCE",
+      "kind": "negative",
+      "procedure": "TestTreeAndCitationRejections TestMinorAndUnsupportedClaim。注入错误并核对拦截 CA-REFERENCE，1、1、2、1 的末项拒绝。中间未引用、换单元格、场景回滚均不重置。旧节点不得补挂新证据"
+    },
+    {
+      "id": "CITATION-P",
+      "criterion": "AC-CITATION",
+      "kind": "positive",
+      "procedure": "TestRealEvidenceFailures TestTreeAndCitationRejections model.test.mjs。按条款正向复验 CA-CITATION，Requirement → Conclusion → Evidence → Source。句或段恰好一条证据，表格用稳定行列与单元格 ID 合并适用依据并报告冲突"
+    },
+    {
+      "id": "CITATION-N",
+      "criterion": "AC-CITATION",
+      "kind": "negative",
+      "procedure": "TestRealEvidenceFailures TestTreeAndCitationRejections model.test.mjs。注入错误并核对拦截 CA-CITATION，直接引用 Source、悬空版本、移动列后依据错位或关键格无依据"
+    },
+    {
+      "id": "EVIDENCE-P",
+      "criterion": "AC-EVIDENCE",
+      "kind": "positive",
+      "procedure": "TestRealEvidenceFailures verify_local.py browser.mjs。按条款正向复验 CA-EVIDENCE，每条跨仓连接的两端和步骤都在同一证据所列来源内。判断条件、调用和返回与选区语义一致"
+    },
+    {
+      "id": "EVIDENCE-N",
+      "criterion": "AC-EVIDENCE",
+      "kind": "negative",
+      "procedure": "TestRealEvidenceFailures verify_local.py browser.mjs。注入错误并核对拦截 CA-EVIDENCE，配送格用只解释支付边界的 E1 冒充 E2，即使链接可打开也不通过"
+    },
+    {
+      "id": "SOURCE-P",
+      "criterion": "AC-SOURCE",
+      "kind": "positive",
+      "procedure": "TestPublic TestPublicThrift TestRealEvidenceFailures。按条款正向复验 CA-SOURCE，Source 固定单仓、单提交、单入口、提交时间和位置。范围内展开函数、分支、循环、返回、异常、未解项和出口"
+    },
+    {
+      "id": "SOURCE-N",
+      "criterion": "AC-SOURCE",
+      "kind": "negative",
+      "procedure": "TestPublic TestPublicThrift TestRealEvidenceFailures。注入错误并核对拦截 CA-SOURCE，将多个仓拼入同一流程，遗漏回到调用者的处理，或存入源码快照"
+    },
+    {
+      "id": "IMPACT-P",
+      "criterion": "AC-IMPACT",
+      "kind": "positive",
+      "procedure": "TestPublicRepetition TestRealEvidenceFailures TestPublicMutations verify_local.py。按条款正向复验 CA-IMPACT，在样本前提下分列授权、配送、订单保存与授权记录保存。区分调用行为、存储结果和实际部署"
+    },
+    {
+      "id": "IMPACT-N",
+      "criterion": "AC-IMPACT",
+      "kind": "negative",
+      "procedure": "TestPublicRepetition TestRealEvidenceFailures TestPublicMutations verify_local.py。注入错误并核对拦截 CA-IMPACT，遗漏授权记录、混淆超时和拒绝、把调用推断为已落库或线上已生效"
+    },
+    {
+      "id": "ENV-P",
+      "criterion": "AC-ENV",
+      "kind": "positive",
+      "procedure": "TestCatalogRevisionAndScope TestLockReadRelease TestMovingRefRequiresNewAnalysis TestHistoricalRevocationAndFreshPlan。按条款正向复验 CA-ENV，环境可复用。锁定环境修订、连接与稳定仓库 ID、提交和时间、目录版本及配置前提，动态目标首次解析后固定"
+    },
+    {
+      "id": "ENV-N",
+      "criterion": "AC-ENV",
+      "kind": "negative",
+      "procedure": "TestCatalogRevisionAndScope TestLockReadRelease TestMovingRefRequiresNewAnalysis TestHistoricalRevocationAndFreshPlan。注入错误并核对拦截 CA-ENV，同名仓混用、重试跟随分支、目录修改静默改变本次输入"
+    },
+    {
+      "id": "SCOPE-P",
+      "criterion": "AC-SCOPE",
+      "kind": "positive",
+      "procedure": "TestPublicPaymentOnly TestHistoricalRevocationAndFreshPlan TestPublicConstraints。按条款正向复验 CA-SCOPE，每次实际读取取环境、场景与当前权限交集，撤权停止对应访问并指出未知范围"
+    },
+    {
+      "id": "SCOPE-N",
+      "criterion": "AC-SCOPE",
+      "kind": "negative",
+      "procedure": "TestPublicPaymentOnly TestHistoricalRevocationAndFreshPlan TestPublicConstraints。注入错误并核对拦截 CA-SCOPE，仅能读支付仓时断言订单一定不配送，或目录记录扩大授权"
+    },
+    {
+      "id": "REPOSITORY-P",
+      "criterion": "AC-REPOSITORY",
+      "kind": "positive",
+      "procedure": "TestPublic TestSearchScope TestLockReadRelease TestThriftWorkspace TestRejectUntrusted。按条款正向复验 CA-REPOSITORY，RepositoryAdapter 提供只读精确提交工作区及能力、分页、差异与检索覆盖。结束释放句柄。首期 GitHubAdapter"
+    },
+    {
+      "id": "REPOSITORY-N",
+      "criterion": "AC-REPOSITORY",
+      "kind": "negative",
+      "procedure": "TestPublic TestSearchScope TestLockReadRelease TestThriftWorkspace TestRejectUntrusted。注入错误并核对拦截 CA-REPOSITORY，默认分支命中冒充固定提交，截断算全量，凭据或本地路径写入结果"
+    },
+    {
+      "id": "LOOKUP-P",
+      "criterion": "AC-LOOKUP",
+      "kind": "positive",
+      "procedure": "TestCatalogRevisionAndScope TestCatalogAmbiguityAndPagination verify_local.py。按条款正向复验 CA-LOOKUP，ServiceCatalogAdapter 只给候选。首期可选 FileServiceCatalogAdapter。无目录时在许可范围检索实现与调用方，核实协议、绑定与配置"
+    },
+    {
+      "id": "LOOKUP-N",
+      "criterion": "AC-LOOKUP",
+      "kind": "negative",
+      "procedure": "TestCatalogRevisionAndScope TestCatalogAmbiguityAndPagination verify_local.py。注入错误并核对拦截 CA-LOOKUP，混淆未配置、无匹配、不支持、不可用和无权。歧义未消除就认定唯一实现"
+    },
+    {
+      "id": "ANALYZE-P",
+      "criterion": "AC-ANALYZE",
+      "kind": "positive",
+      "procedure": "TestPublic TestPublicConstraints TestRanker。按条款正向复验 CA-ANALYZE，工作流经执行器调用 analyze_repository。核实工作区、请求、预算和上下文。分析器返回局部发现、来源候选、未解项、建议和指标"
+    },
+    {
+      "id": "ANALYZE-N",
+      "criterion": "AC-ANALYZE",
+      "kind": "negative",
+      "procedure": "TestPublic TestPublicConstraints TestRanker。注入错误并核对拦截 CA-ANALYZE，适配器判定业务影响，分析 Agent 私自派工、扩大权限或绕过审批"
+    },
+    {
+      "id": "DISPATCH-P",
+      "criterion": "AC-DISPATCH",
+      "kind": "positive",
+      "procedure": "TestPublicREST TestPublicConstraints TestPauseMonitoredAnalysis。按条款正向复验 CA-DISPATCH，统一调度、限深、并发、停止与重试。按仓库、提交、入口、问题、配置上下文去重并保留调用位置"
+    },
+    {
+      "id": "DISPATCH-N",
+      "criterion": "AC-DISPATCH",
+      "kind": "negative",
+      "procedure": "TestPublicREST TestPublicConstraints TestPauseMonitoredAnalysis。注入错误并核对拦截 CA-DISPATCH，相互发现导致无限派发，或合并不同前提的同一函数"
+    },
+    {
+      "id": "MONITOR-P",
+      "criterion": "AC-MONITOR",
+      "kind": "positive",
+      "procedure": "TestActualConfigChange TestCheckBeforeAnalyzeAndRecovery TestExternalInputAndTimer。按条款正向复验 CA-MONITOR，按检查实例展示目标基线、进度、产出、干预动作。声明范围全部检查成功后按需另启关联分析。只有分析后可判定业务变化"
+    },
+    {
+      "id": "MONITOR-N",
+      "criterion": "AC-MONITOR",
+      "kind": "negative",
+      "procedure": "TestActualConfigChange TestCheckBeforeAnalyzeAndRecovery TestExternalInputAndTimer。注入错误并核对拦截 CA-MONITOR，仓库、配置、协议或映射未查齐即启动分析，把提交变化说成限额改变"
+    },
+    {
+      "id": "RECOVERY-P",
+      "criterion": "AC-RECOVERY",
+      "kind": "positive",
+      "procedure": "TestPauseMonitoredAnalysis TestRestart TestCheckBeforeAnalyzeAndRecovery。按条款正向复验 CA-RECOVERY，无差异可结束或按策略周期补查。分析失败保留原输入、待处理差异和上次成功时间，恢复后重验基线"
+    },
+    {
+      "id": "RECOVERY-N",
+      "criterion": "AC-RECOVERY",
+      "kind": "negative",
+      "procedure": "TestPauseMonitoredAnalysis TestRestart TestCheckBeforeAnalyzeAndRecovery。注入错误并核对拦截 CA-RECOVERY，检查点覆盖未处理差异，行号移动直接发布，过期待审结果替换新基线"
+    },
+    {
+      "id": "EVAL-P",
+      "criterion": "AC-EVAL",
+      "kind": "positive",
+      "procedure": "TestPublicRepetition TestSyntheticConcurrentScale verify_local.py。按条款正向复验 CA-EVAL，分开测试、评测、人工验收。按质量、时间、成本、稳定性看分层结果，独立管理留出集"
+    },
+    {
+      "id": "EVAL-N",
+      "criterion": "AC-EVAL",
+      "kind": "negative",
+      "procedure": "TestPublicRepetition TestSyntheticConcurrentScale verify_local.py。注入错误并核对拦截 CA-EVAL，把已发布事实自动加入黄金集、用公开题证明泛化或用高总分抵消关键错误"
+    },
+    {
+      "id": "M0-P",
+      "criterion": "AC-M0",
+      "kind": "positive",
+      "procedure": "TestPublic TestPublicRepetition m0.md m0-resources.md。按条款正向复验 CA-IMPACT，两份独立标注核对固定提交、返回、保存与配置前提"
+    },
+    {
+      "id": "M0-N",
+      "criterion": "AC-M0",
+      "kind": "negative",
+      "procedure": "TestPublic TestPublicRepetition m0.md m0-resources.md。注入错误并核对拦截 CA-IMPACT，缺少实现绑定或把假设当部署"
+    },
+    {
+      "id": "M2-P",
+      "criterion": "AC-M2",
+      "kind": "positive",
+      "procedure": "TestPublicPaymentOnly TestPublicMutations。按条款正向复验 CA-ANALYZE，单仓提取固定提交内条件和返回"
+    },
+    {
+      "id": "M2-N",
+      "criterion": "AC-M2",
+      "kind": "negative",
+      "procedure": "TestPublicPaymentOnly TestPublicMutations。注入错误并核对拦截 CA-ANALYZE，输入改变后仍复述预先答案"
+    },
+    {
+      "id": "M8-P",
+      "criterion": "AC-M8",
+      "kind": "positive",
+      "procedure": "TestRESTThroughWorkflow TestPublicREST TestPublicThrift TestMessage TestAlternateLanguages TestSyntheticConcurrentScale。按条款正向复验 CA-EVAL，在额外真实样本和消息或协议用例上报告覆盖、耗时、费用和稳定性"
+    },
+    {
+      "id": "M8-N",
+      "criterion": "AC-M8",
+      "kind": "negative",
+      "procedure": "TestRESTThroughWorkflow TestPublicREST TestPublicThrift TestMessage TestAlternateLanguages TestSyntheticConcurrentScale。注入错误并核对拦截 CA-EVAL，用同仓协议或模拟负载代替真实多仓运行"
+    }
+  ]
+}

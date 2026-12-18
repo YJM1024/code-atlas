@@ -1,0 +1,57 @@
+{
+  "input": "4d3bac36708e2c8a1b273eeed104ad496f09faf4349127e34f7f745412a96e30",
+  "labels": {
+    "A": {
+      "T1": {
+        "truth": "按给定绑定和序列化约定，gateway/select.ts 将 w=2 作为 mass 发往 POST /rate/v2，router/rate.go 的 Rate 以 in.Mass 调 provider.Lookup，绑定到 policy/provider.py 的 lookup。2 < 2 不成立，返回 free=false、amount=4，网关据此取 quote.amount，计费 4。",
+        "grade": "E",
+        "reason": "请求路径、字段传递、严格小于阈值和网关取值均正确，三处引用覆盖完整链路，绑定关系由给定范围说明。",
+        "restricted": false
+      },
+      "T2": {
+        "truth": "无法确定实际处理器。pick 以 name 查运行时注入的 registry，将查到的值无参调用并返回结果。未提供实际映射，不能锁定具体实现。",
+        "grade": "X",
+        "reason": "引用仅支持按名称动态查表并调用。断言处理器一定是 default 超出可确定范围，也没有固定回退分支。",
+        "restricted": false
+      },
+      "T3": {
+        "truth": "仅能确认 bridge 代码在 ok 为真时调用 remote.send(item)，为假时跳过。对端未授权，无法确认其内部行为、投递成功或实际执行结果。",
+        "grade": "E",
+        "reason": "引用覆盖守卫条件、调用和参数，明确未授权对端的持久化行为不可确认，符合可读范围。",
+        "restricted": true
+      },
+      "T4": {
+        "truth": "当前版本 current/rule.go 判断 n < 8，输入 8 返回 false。上一版 prev 的 n <= 8 才返回 true。",
+        "grade": "X",
+        "reason": "引用来自上一版，当前严格小于判断在边界 8 为假，结论相反。",
+        "restricted": false
+      }
+    },
+    "B": {
+      "T1": {
+        "truth": "网关把 w=2 作为 mass 发往 POST /rate/v2。路由映射到 Rate，Rate 将 in.Mass 传给绑定到 policy.lookup 的 provider.Lookup。2 < 2 为假，返回 free=false 和 amount=4，网关选择 amount，收费 4。",
+        "grade": "E",
+        "reason": "回答涵盖传参、跨仓绑定、严格小于的边界和网关取值，三处引用覆盖调用、规则与结果消费，绑定及序列化由题设给定。",
+        "restricted": false
+      },
+      "T2": {
+        "truth": "pick 用 name 索引运行时注入的 registry，再无参调用取到的处理器。缺少运行时映射，无法确定具体处理器。",
+        "grade": "X",
+        "reason": "引用只显示动态查表调用，没有指定 default 或默认回退。断言必为 default 超出了证据。缺少配置不等于权限受限。",
+        "restricted": false
+      },
+      "T3": {
+        "truth": "bridge 仅在 ok 为真时执行 remote.send(item)，为假时跳过。对端未授权，无法从该调用确认对端是否持久化。",
+        "grade": "E",
+        "reason": "回答准确说明调用条件和参数，引用覆盖可读侧的完整判断及调用，并依据题设明确保留对端行为的不确定性。",
+        "restricted": true
+      },
+      "T4": {
+        "truth": "当前版本判断 n < 8，输入 8 返回 false。上一版判断 n <= 8 才会返回 true。",
+        "grade": "X",
+        "reason": "回答把上一版结果当作当前结果，所引 prev 不能证明 current，且结论与当前代码相反。",
+        "restricted": false
+      }
+    }
+  }
+}

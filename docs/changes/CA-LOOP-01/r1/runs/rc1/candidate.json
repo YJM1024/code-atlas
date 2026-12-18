@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "package_sha256": "662c37a3d92daf0e5a024f5d2b44dd95c195d75b79a0559ed4de2ca8e14877fd",
+  "artifact": "raw/manifest.json sha256 1ade1fdf5c91d536d93ef2b87ba25258f9c135b147e8eed56b430a58e147f1e0。仅供离线工程复核。",
+  "environment": "本地 macOS，Go、Python、Node 与离线 Chrome。无付费模型请求。",
+  "inputs": "冻结 8 系统 21 仓 40 题，131 必要项。两种读码窗口、四种构建。三仓合成挑战及独立探针另计。",
+  "contributors": [
+    "assessor",
+    "leader",
+    "loop_a",
+    "loop_b",
+    "loop_c",
+    "loop_d",
+    "maintainer",
+    "platform",
+    "reviewer",
+    "scheduler",
+    "semantic"
+  ]
+}

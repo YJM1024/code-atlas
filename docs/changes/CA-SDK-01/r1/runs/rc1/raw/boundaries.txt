@@ -1,0 +1,46 @@
+=== RUN   TestBudgetsAndUsage
+--- PASS: TestBudgetsAndUsage (0.00s)
+=== RUN   TestCheckEvidence
+--- PASS: TestCheckEvidence (0.00s)
+=== RUN   TestClosedOrDeniedHandle
+--- PASS: TestClosedOrDeniedHandle (0.00s)
+PASS
+ok  	codeatlas/internal/sdk	1.645s
+=== RUN   TestSDKRunProgressAndRetry
+--- PASS: TestSDKRunProgressAndRetry (0.29s)
+=== RUN   TestSDKWorkerWorkflow
+--- PASS: TestSDKWorkerWorkflow (1.10s)
+=== RUN   TestSDKWorkerTimeout
+--- PASS: TestSDKWorkerTimeout (1.31s)
+=== RUN   TestSDKUnindexedEvidence
+--- PASS: TestSDKUnindexedEvidence (0.56s)
+PASS
+ok  	codeatlas/internal/app	4.741s
+=== RUN   TestSDKDispatch
+--- PASS: TestSDKDispatch (1.26s)
+=== RUN   TestSDKFailureBoundaries
+=== RUN   TestSDKFailureBoundaries/missing_receipt
+=== RUN   TestSDKFailureBoundaries/unsafe_path
+=== RUN   TestSDKFailureBoundaries/unverified_digest
+=== RUN   TestSDKFailureBoundaries/invalid_range
+=== RUN   TestSDKFailureBoundaries/tool_ceiling
+=== RUN   TestSDKFailureBoundaries/cost_ceiling
+--- PASS: TestSDKFailureBoundaries (2.73s)
+    --- PASS: TestSDKFailureBoundaries/missing_receipt (0.35s)
+    --- PASS: TestSDKFailureBoundaries/unsafe_path (0.34s)
+    --- PASS: TestSDKFailureBoundaries/unverified_digest (0.34s)
+    --- PASS: TestSDKFailureBoundaries/invalid_range (0.36s)
+    --- PASS: TestSDKFailureBoundaries/tool_ceiling (0.36s)
+    --- PASS: TestSDKFailureBoundaries/cost_ceiling (0.34s)
+=== RUN   TestSDKCancellationAndRevocation
+--- PASS: TestSDKCancellationAndRevocation (0.86s)
+=== RUN   TestSDKScopeAppliedToEvidenceAndDispatch
+--- PASS: TestSDKScopeAppliedToEvidenceAndDispatch (0.95s)
+PASS
+ok  	codeatlas/internal/analysis	7.434s
+=== RUN   TestStrictNavigationInputs
+--- PASS: TestStrictNavigationInputs (0.00s)
+=== RUN   TestNavigationReceipts
+--- PASS: TestNavigationReceipts (0.21s)
+PASS
+ok  	codeatlas/internal/raa	1.602s

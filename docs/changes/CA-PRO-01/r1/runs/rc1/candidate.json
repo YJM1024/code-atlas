@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "run": "rc1",
+  "package_sha256": "bd9daa4f799fbd3cfce92d5f49cd2b5154256a4244ffbcabbd2fcd48322e6607",
+  "artifact": "build.json SHA256 cd51c316003c8266776ad06a0f1fc6ed5af6d366c2ecb6c9fbef9135ae17c317 · atlas 33282f4ca294fca9563dc29e41118542c3b6a7f1f6f17606094ed4e0086b40a8 · web bb1aa8dacb3e07eb1602d7ca63d03e7c8fa6ae9e5bb36cfa2f3b3f979e17c6d2 · source 1923853e17e38b7419e2b72557304bca128a8cb3c385e9f12d915a0b14e2ab15",
+  "environment": "macOS 27.3 arm64, go1.27.4, Node v26.13.1, Git 2.39.2, Python 3.12.16, Chrome 159, MLX offline",
+  "inputs": "build.json · 8 公开系统 40 题及 2 留出系统 8 题，独立锁定。静态与 Qwen2.5-Coder-3B-Instruct 4bit 运行分开计分。",
+  "contributors": [
+    "leader",
+    "engine_pro",
+    "repo_pro",
+    "ui_pro"
+  ]
+}

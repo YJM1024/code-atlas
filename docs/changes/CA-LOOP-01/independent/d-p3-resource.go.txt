@@ -1,0 +1,20 @@
+package resource
+
+import (
+	"crypto/sha1"
+	"fmt"
+	"os"
+	"path/filepath"
+)
+
+// Synthetic pinned repository. Verify still walks and hashes the actual file.
+func DIndependentWorkspace(r Repo, name, text string) (func(), error) {
+	if err := os.WriteFile(filepath.Join(r.Dir, name), []byte(text), 0600); err != nil {
+		return nil, err
+	}
+	h := sha1.New()
+	fmt.Fprintf(h, "blob %d\x00%s", len(text), text)
+	b := blob{path: name, hash: fmt.Sprintf("%x", h.Sum(nil)), size: int64(len(text))}
+	workspaces.Store(r.Dir, workspace{r: r, files: []blob{b}})
+	return func() { workspaces.Delete(r.Dir) }, nil
+}

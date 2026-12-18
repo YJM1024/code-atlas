@@ -1,0 +1,87 @@
+{
+  "M06_3": null,
+  "N0": null,
+  "hostProbe": {
+    "routes-m27": {
+      "done": 36,
+      "extra": 9,
+      "jobs": 85,
+      "joint": 32,
+      "missing": 4,
+      "noPeer": [
+        "P07",
+        "P12",
+        "P37",
+        "P38"
+      ],
+      "ok": 35,
+      "start": 36
+    },
+    "routes-m36": {
+      "done": 34,
+      "extra": 4,
+      "jobs": 78,
+      "joint": 34,
+      "missing": 1,
+      "noPeer": [
+        "P07",
+        "P12",
+        "P16",
+        "P18",
+        "P37",
+        "P38"
+      ],
+      "ok": 39,
+      "start": 34
+    },
+    "wide-m27": {
+      "done": 38,
+      "extra": 10,
+      "jobs": 88,
+      "joint": 35,
+      "missing": 5,
+      "noPeer": [
+        "P04",
+        "P12"
+      ],
+      "ok": 35,
+      "start": 38
+    },
+    "wide-m36": {
+      "done": 37,
+      "extra": 4,
+      "jobs": 81,
+      "joint": 37,
+      "missing": 1,
+      "noPeer": [
+        "P12",
+        "P16",
+        "P18"
+      ],
+      "ok": 39,
+      "start": 37
+    }
+  },
+  "independent": {
+    "allE": 37,
+    "bytes": 693238,
+    "calls": 624,
+    "citations": 651,
+    "claims": 177,
+    "extra": 0,
+    "grades": {
+      "E": 127,
+      "P": 4
+    },
+    "intersections": 131,
+    "maxBytes": 31997,
+    "maxCalls": 27,
+    "needed": 131,
+    "questions": 40,
+    "reads": 430,
+    "repositories": 21,
+    "systems": 8
+  },
+  "paidRequests": 0,
+  "release": false
+}

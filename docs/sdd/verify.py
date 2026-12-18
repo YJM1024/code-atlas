@@ -2,6 +2,7 @@
 import argparse
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -9,6 +10,8 @@ DOCS = HERE.parent
 CORE = DOCS.parent / "sdd"
 sys.path.insert(0, str(CORE))
 from check import load_plan, require
+sys.path.insert(0, str(DOCS / "metrics"))
+import atlas_metrics
 
 
 def table(path):
@@ -20,6 +23,19 @@ def table(path):
 def register(index, key, file, line, cells):
     require(key not in index, f"重复编号 {key}")
     index[key] = (file, line, cells)
+
+
+def check_constitution(index, body):
+    """Keep this repository's rules aligned without coupling the reusable SDD to them."""
+    expected = {key for key in index if key.startswith("CA-")}
+    declared = re.findall(r"^- \*\*(CA-[A-Z0-9-]+)\*\*.*$", body, re.MULTILINE)
+    require(len(declared) == len(set(declared)), "项目宪法重复声明领域规则")
+    require(set(declared) == expected,
+            f"宪法与领域规则差异 {sorted(set(declared) ^ expected)}")
+    require(not re.search(r"\[[A-Z][A-Z0-9_]*\](?!\()", body), "项目宪法存在未填写模板字段")
+    for target in ("RULES.md", "QUALITY.md"):
+        require(f"](../../docs/sdd/{target})" in body, f"宪法缺少 {target} 入口")
+    return len(declared)
 
 
 def build_index():
@@ -152,7 +168,14 @@ def test_examples():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--id", help="CA-REFERENCE, E2, RepositoryAdapter.checkout, ...")
+    parser.add_argument("--metrics-plan", type=Path, help="校验 V2.0（兼容 V1 历史） 任务指标绑定目录")
+    parser.add_argument("--measurement-run", help="复核 V2 工程候选、源文件摘要与全量观察")
+    parser.add_argument("--require-release", action="store_true", help="缺独立生产裁决时以非零退出")
     args = parser.parse_args()
+    if args.require_release and not args.measurement_run:
+        parser.error("--require-release requires --measurement-run")
+    if args.measurement_run and (args.id or not re.fullmatch(r"[A-Za-z0-9_-]+", args.measurement_run)):
+        parser.error("invalid measurement run")
     try:
         index = build_index()
         if args.id:
@@ -160,12 +183,21 @@ def main():
             file, number, cells = index[args.id]
             print(f"{file.relative_to(DOCS.parent)}:{number}  " + " | ".join(cells))
         else:
+            constitution = DOCS.parent / ".specify" / "memory" / "constitution.md"
+            count = check_constitution(index, constitution.read_text(encoding="utf-8"))
             criteria = validate_example(index)
             examples = test_examples()
-            print(f"通过。{len(index)} 个条目，{criteria} 条验收条件，{examples} 个离线规则示例。")
+            print(f"指标体系 V2.0（兼容 V1 历史） · {atlas_metrics.check(args.metrics_plan)} 项，历史基线一致")
+            print(f"通过。宪法覆盖 {count} 条领域规则，{len(index)} 个条目，{criteria} 条验收条件，{examples} 个离线规则示例。")
     except (OSError, ValueError, KeyError, IndexError) as error:
         print(f"规范校验失败 {error}", file=sys.stderr)
         return 1
+    if args.measurement_run:
+        cmd = [sys.executable, "-B", str(DOCS.parent/"scripts/measurement/verify.py"),
+               "--run", args.measurement_run]
+        if args.require_release:
+            cmd.append("--require-release")
+        return subprocess.run(cmd, cwd=DOCS.parent).returncode
     return 0
 
 

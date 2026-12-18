@@ -1,0 +1,164 @@
+候选 rc2
+atlas SHA-256 efd23ae0e631ab1adfce0b0da7a0eed08ea74cb6beb059648ddf6c3792e68d92
+build.json 内映射及文件清单以 JSON 排序紧凑格式计算摘要。
+静态复核等价摘要 193370b5b9f209b50306637f031c912b021497845717d980bf2f03eedac2b56b
+静态与本机模型诊断分别见 public.json，真实语义判定见 blind.md。
+以下摘录保留命令状态与耗时，去除私有目录、凭据和样本内容。
+
+cli 原件 SHA-256 5f162639ced97b5e65385b8be5dcd04c68cbbc8d4e8b23c38bc13b205379b9be
+artifact efd23ae0e631ab1adfce0b0da7a0eed08ea74cb6beb059648ddf6c3792e68d92
+通过 · 双问题及导出、临时试点、幂等、退回、人工密钥模拟、重启、失权、监控
+
+ui2 原件 SHA-256 6bcd3290fdbb19ffd0d4bbf165cd54892304180abd6881ca9a48b84088255a22
+atlas sha256 efd23ae0e631ab1adfce0b0da7a0eed08ea74cb6beb059648ddf6c3792e68d92
+chrome 159.0.8154.59
+desktop 新建、试点比较、结构检查、无权限拒绝和临时工作区审批通过
+desktop 嵌套需求、追加结论、动态单元格、引用、源码、深链与选区评论通过
+desktop 监控、需求变更、退回、只读回看与废弃版本筛选通过
+desktop 二次生产、版本比较通过
+mobile 新建、试点比较、结构检查、无权限拒绝和临时工作区审批通过
+mobile 嵌套需求、追加结论、动态单元格、引用、源码、深链与选区评论通过
+mobile 监控、需求变更、退回、只读回看与废弃版本筛选通过
+mobile 二次生产、版本比较通过
+
+frontend 原件 SHA-256 7f22673a61069d025be92e179e0531ceb5f83959a1e335bfb41bcec269189fed
+✔ 分享链接保留版本、路径与中文选区，损坏编码安全回退 (2.46375ms)
+✔ 共享状态兼容空数组，增量事件续读去重，旧响应不覆盖当前数据 (0.533417ms)
+✔ 金额选区合并行列与单元格，排序不改变匹配 (0.656375ms)
+✔ 实体按场景、类型、ID、版本去重，双向引用必须匹配版本 (1.659458ms)
+✔ 版本比较区分单元格改动和引用升级 (0.972333ms)
+✔ 源码定位仅对受支持的固定 GitHub 提交生成链接 (1.022041ms)
+✔ 新建场景不依赖样本，配置前提可往返，重复或缺值拒绝 (0.690083ms)
+✔ 多根需求递归浏览，追加问题按结论匹配依据和来源 (1.723459ms)
+✔ 多平台固定提交链接及路径限制 (0.707417ms)
+✔ 静态结论保持原有审批流程 (1.597667ms)
+✔ 按结论解析依据，定位摘要与单元格，默认禁用审批 (1.213458ms)
+✔ 清单缺失、截断、ID 重复、证据缺失、跨结论错引均阻止审批 (0.396875ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.770208
+
+race 原件 SHA-256 ae33d3a85e40663bb0b48bfd0ebcd35833abf5108e53d412cbdc312a4f395315
+--- PASS: TestLANIsolation (0.01s)
+--- PASS: TestRanker (0.00s)
+--- PASS: TestBoundedModelTransport (0.03s)
+ok  	codeatlas/cmd/atlas	1.766s
+--- PASS: TestPublic (3.97s)
+--- PASS: TestPublicREST (4.94s)
+--- PASS: TestPublicThrift (92.47s)
+--- SKIP: TestPilotSmoke (0.00s)
+--- PASS: TestFocused (2.91s)
+--- PASS: TestRouteFocus (3.89s)
+--- SKIP: TestPublicInputCoverage (0.00s)
+--- PASS: TestMessage (0.00s)
+--- PASS: TestAlternateLanguages (0.00s)
+--- PASS: TestPublicConstraints (2.57s)
+--- PASS: TestRoutes (0.54s)
+--- PASS: TestLanguagePaths (0.03s)
+--- PASS: TestCrossLanguageContinuation (4.77s)
+--- PASS: TestLiteralAndCommentIsolation (0.00s)
+--- PASS: TestContractDiscovery (0.01s)
+--- PASS: TestModelReview (4.32s)
+--- PASS: TestExplicitSiteInputs (0.00s)
+--- PASS: TestConfiguration (0.00s)
+--- PASS: TestWeakSymbolIsNotCall (1.75s)
+--- PASS: TestClippedPathsStayUnknown (0.77s)
+--- PASS: TestModelRevocation (0.59s)
+--- PASS: TestModelNumericScope (0.03s)
+ok  	codeatlas/internal/analysis	124.875s
+--- PASS: TestHistoricalRevocationAndFreshPlan (0.29s)
+--- PASS: TestMinorAndUnsupportedClaim (0.11s)
+--- PASS: TestExternalInputAndTimer (2.25s)
+--- PASS: TestPublicPaymentOnly (1.06s)
+--- PASS: TestIsolatedRecovery (0.26s)
+--- PASS: TestPartialAcquisitionAcrossRestart (3.13s)
+--- PASS: TestPauseMonitoredAnalysis (0.38s)
+--- PASS: TestActualConfigChange (22.88s)
+--- PASS: TestMovingRefRequiresNewAnalysis (0.37s)
+--- PASS: TestRealEvidenceFailures (3.52s)
+--- PASS: TestRESTThroughWorkflow (8.20s)
+--- PASS: TestSharedRootsAndSelectiveReuse (0.81s)
+--- PASS: TestQuestionBoundary (0.02s)
+--- PASS: TestModelApprovalReview (0.33s)
+--- PASS: TestPublicRepetition (3.08s)
+    scale_test.go:81: 合成并发 · 32 场景 · 64 次动作 · 32 次生效 · 墙钟 727.312166ms · 快照 29127 B · 完整响应 25260 B
+--- PASS: TestSyntheticConcurrentScale (0.76s)
+--- PASS: TestSingleLine (0.14s)
+--- PASS: TestDoubleRollback (0.14s)
+--- PASS: TestPublishReplayAndComments (0.34s)
+--- PASS: TestPermissionAndPreview (0.12s)
+--- PASS: TestTreeAndCitationRejections (0.13s)
+--- PASS: TestCheckBeforeAnalyzeAndRecovery (0.41s)
+--- PASS: TestConcurrencyAndLock (0.05s)
+--- PASS: TestRestart (0.14s)
+--- PASS: TestHTTPEntry (0.03s)
+ok  	codeatlas/internal/app	50.347s
+--- PASS: TestCatalogRevisionAndScope (0.00s)
+--- PASS: TestCatalogAmbiguityAndPagination (0.00s)
+--- PASS: TestPublic (1.58s)
+--- PASS: TestLockReadRelease (2.43s)
+--- PASS: TestSearchScope (0.74s)
+--- PASS: TestRejectUntrusted (0.44s)
+--- PASS: TestThriftWorkspace (2.75s)
+--- PASS: TestDiffRequiresCompleteAuthorizedInputs (0.54s)
+--- PASS: TestPublicHosts (0.00s)
+--- PASS: TestHostIsolation (1.54s)
+--- PASS: TestPilotManifest (23.08s)
+--- SKIP: TestPublicFetch (0.00s)
+--- PASS: TestInventoryPageAndChanges (0.38s)
+--- PASS: TestSearchRevocation (0.41s)
+ok  	codeatlas/internal/resource	35.381s
+
+fetch 原件 SHA-256 f8e89108439684af37574a71a92cfbbc4c3a44471e488417b5876e6ee93a3873
+--- PASS: TestPublicFetch (36.53s)
+ok  	codeatlas/internal/resource	38.003s
+
+pilots 原件 SHA-256 3a67c612fb1b7f8f3e254cdcbd447de19caa35e39bd2d223572d58cd5d6a6c2b
+--- PASS: TestPilotSmoke (55.44s)
+--- PASS: TestPublicInputCoverage (47.17s)
+ok  	codeatlas/internal/analysis	103.004s
+
+review 原件 SHA-256 2c992ee9d9e79b6cb6724ff3ddebedd1f53abe3ed62aab85da8220989ef1ee82
+1440 模型清单界面样例，默认未勾选，审批禁用，无写请求
+390 模型清单界面样例，默认未勾选，审批禁用，无写请求
+
+Spec Kit 1.5.1 解析 001-universal-atlas，Python 前置检查返回 tasks.md。宪法 1.1.0 与 RULES.md 对应 23/23。通用检查 37 项通过，领域检查 57 条、5 项验收条件和 16 个反例通过。
+未部署到公网。当前为 Mac 本机、局域网端口与模拟窄屏验证，未获得 Windows 实机登录记录。
+LAN TLS 根页面及 JS/CSS 均 200，state 无令牌 401、编辑身份 200、跨站 Origin 403，health 200。
+首次端到端测试的窄屏脚本误将另一场景的历史检查当成当前检查，过期修订被拒绝。原记录 SHA-256 6cb3c55549968fe8ee046eb17e567534ab882f0a63169ae008c256fe66031d8b
+仅更正浏览器测试等待目标，限定当前场景后完整重跑。重新验证的脚本 SHA-256 2758347706ee5b3c5ddf260dd9b98c289b7db3a1b2b01b7b5fc459456566fbb0。服务端、前端与原候选构建未改动。
+LAN-P blocked 已通过 Mac 端局域网 HTTPS、证书和登录测试，缺独立 Windows Edge 实机证据。
+LAN-N pass TestLANIsolation 和 TestHTTPEntry 覆盖跨来源、主机名、网段、明文与访问凭据。
+KIT-P pass 项目模板、宪法及 001-universal-atlas 的 spec、plan、tasks 已接入，前置检查通过。
+KIT-N pass 固定功能目录，逐条比对宪法与现有领域规则，通用 SDD 自测通过。
+PROBES-P pass 8 系统各 5 题、21 仓，131 处公开参考定位。另有 2 系统 6 仓独立保管。
+PROBES-N pass 每题新建工作区，仅发送公开问句、初始入口、提示和预算。参考答案仅用于导出后复核。
+GENERIC-P pass 零产品改动接入公开系统及保管人独立系统，检查已知业务专用标记无命中。
+GENERIC-N pass check_general.py 含反例自检。TestLanguagePaths 和 TestLiteralAndCommentIsolation 覆盖运算符变异、注释干扰。静态查找不证明绝对无泄漏。
+HOSTS-P pass 四类托管分别实际下载一个固定提交，21 仓清单校验通过。
+HOSTS-N pass TestHostIsolation、TestSearchRevocation、TestPartialAcquisitionAcrossRestart 通过。
+AGENT-P fail 真实本地模型已运行。受控工具契约有多轮测试，真实语义与充分举证未达到要求。
+AGENT-N pass TestModelReview、TestModelRevocation、TestBoundedModelTransport 拒绝越界工具、伪造来源与无效响应。语义单独记入 FACT。
+LANG-P pass TestLanguagePaths 的八种语言合成用例通过，覆盖入口、条件与调用，未据此推定完整编译语义。
+LANG-N pass TestLiteralAndCommentIsolation 和八语言运算符变异通过。
+DISPATCH-P pass 双向公开入口、三仓合成返回与协议定位通过。40 题有 10 题协议候选，29 题仅符号补查，1 题单仓。
+DISPATCH-N pass TestWeakSymbolIsNotCall、TestClippedPathsStayUnknown 通过，未把共享符号认定为已部署调用。
+FACT-P fail 多结论、选区和来源区间可校验。40 题首轮静态材料只有 3 题可人工复核全部必要项，摘要独立完整回答 0 题。
+FACT-N blocked 结构拒绝反例均通过。24 次模型答案全部降级，没有业务断言，不能证明语义错位已消除。
+CLIENT-P pass 桌面 1440×960、窄屏 390×844 完成四入口、嵌套需求、版本树、选区与评论。
+CLIENT-N pass 浏览器撤权与恢复、旧版回看及选区反例通过。
+ENTRY-P pass 同一候选二进制 CLI 正式生产与 HTTP 状态、导出逐项一致，网页另做跨入口读取。
+ENTRY-N pass 普通身份拒绝、幂等、撤权导出及 TestModelApprovalReview 的缺项、重复、跨版本均拒绝。未代替用户核准业务事实。
+HISTORY-P pass TestDoubleRollback、TestPublishReplayAndComments 通过，保留单线旧节点及原选区。
+HISTORY-N pass TestPermissionAndPreview、TestMovingRefRequiresNewAnalysis 和临时 CLI 试点保留边界通过。
+MONITOR-P pass 实际外部配置变动、无变化结束、检查先行、基线保留和问题级复用通过。
+MONITOR-N pass 部分获取、中断、重试与输入变化反例通过。代码或环境变化时保守全查。
+OPS-P pass TestIsolatedRecovery、TestRestart、TestSyntheticConcurrentScale、慢下游取消及实测分布见日志。成本未被服务提供。
+OPS-N pass 错误摘要、已有目标及不兼容格式被拒绝。失败、无权和未知分别记录。
+BLIND-P fail 8 题 24 次，独立报告未达验收阈值。本轮为同题回归，不能充当新盲测。
+BLIND-N pass 留出题与评分独立保管，未答和未举证均保留在必要事实分母，关键失败阻断交付。

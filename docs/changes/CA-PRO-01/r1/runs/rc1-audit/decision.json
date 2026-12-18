@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "candidate_sha256": "e6365474d5586d8cf45bd5d1005435eb88491ea37d4dc641e850018bfa2b9e6f",
+  "results_sha256": "b812e452f169387ca44a2b02de4195f30cc4a108615ab3f1ac271d7260e99184",
+  "reviewer": "judge-pro",
+  "probe": "独立复验同一 RC1。按 raw/checks.txt 约定的紧凑排序 JSON 核验构建清单及源码和网页映射摘要，逐文件校验网页产物与可执行文件。核对原始公开观测摘要和封闭题集。30 项检查与计划一一对应，两个目录的检查数组及证据日志内容相同。独立探针使用正式二进制，8 题各 3 次，24 次均校验导出一致。见 rc1/raw/blind.md、rc1/raw/blind.json（SHA-256 b773d7dbfce8035a880b68211cff19b54f3364b433f1c2917e74829528599318）和 rc1/raw/public-audit.md。",
+  "reason": "拒绝专业版准出。AGENT-P、FACT-P、FACT-N、BLIND-P 失败。独立复核正确 9/39，必要召回 0/108，充分引证 0/39，27 个关键错误，3 次错误候选无产品阻断。LAN-P 缺独立 Windows Edge 同网实机证据。公开静态摘要完整回答 0/40，公开模型子集仅 8 题各 1 次，不能推断全量稳定性。其余 25 项为执行方记录通过，未逐项独立重演。rc1-audit 把 engine_pro、repo_pro、ui_pro 对应到计划的连字符 ID，标明原清单摘要及同一构建。此为身份别名勘误，原记录仍保留 ID 不匹配。两份裁决针对同一次执行，未重跑、不重复计数。",
+  "verdict": "reject"
+}

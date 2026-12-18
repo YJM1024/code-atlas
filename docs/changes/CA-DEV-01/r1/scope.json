@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "change": "CA-DEV-01",
+  "revision": "r1",
+  "author": "leader",
+  "mode": "high",
+  "baseline": "cfc7a5a/docs/sdd/RULES.md",
+  "criteria": [
+    {
+      "id": "AC-OVERVIEW",
+      "rule": "CA-OVERVIEW",
+      "domain": "D01",
+      "expect": "场景是容器。不同版本可以正在执行、已完成或已废弃。基线、监控、待办独立展示",
+      "reject": "给场景设置单一执行状态，或把三个版本计成三个场景"
+    },
+    {
+      "id": "AC-HISTORY",
+      "rule": "CA-HISTORY",
+      "domain": "D05",
+      "expect": "外层单线追加。每次进入阶段有独立节点、输入、步骤和产物，转出后冻结，按当前权限查精确旧版本",
+      "reject": "①②③④→②③④⑤→① 须有九节点、两次回滚、零次发布。不得改写或从旧节点另开业务分支"
+    },
+    {
+      "id": "AC-VERSION",
+      "rule": "CA-VERSION",
+      "domain": "D05",
+      "expect": "发布、流程回滚升级场景版本。重试只增尝试，阶段、运行、发布、实体、Git 修订各自计数",
+      "reject": "已发布后修改走需求变更。新候选未生效不能替换旧基线或停掉原监控"
+    },
+    {
+      "id": "AC-PILOT",
+      "rule": "CA-PILOT",
+      "domain": "D14",
+      "expect": "临时比较可并存，结束后仅保留流转信息和明确采纳的正式输入。核查缓存、工具、日志和外部提供方",
+      "reject": "未采纳草稿、轨迹或原始对话能从历史或日志取回"
+    },
+    {
+      "id": "AC-BROWSE",
+      "rule": "CA-BROWSE",
+      "domain": "D03",
+      "expect": "四类同型列表和字段详情交替展开，支持递归需求、多栏返回、选区保持、窄屏和重新鉴权",
+      "reject": "仅展示原始 JSON，换左侧对象仍展示旧右栏或深链越权"
+    },
+    {
+      "id": "AC-TREE",
+      "rule": "CA-TREE",
+      "domain": "D08",
+      "expect": "从场景历史、实体类型列表及实体详情查看演变和双向引用，按类型、ID、版本去重。评论定位到原版本和选区",
+      "reject": "共享来源计重、评论漂移、查看版本树造成工作流分叉"
+    },
+    {
+      "id": "AC-ENTRY",
+      "rule": "CA-ENTRY",
+      "domain": "D09",
+      "expect": "网页和 CLI 共享状态、权限、请求 ID 与修订冲突处理，事件序号续读。相同请求至多一次生效",
+      "reject": "同 ID 换参数、旧修订写入、断线重连重复执行、把受理当完成"
+    },
+    {
+      "id": "AC-APPROVAL",
+      "rule": "CA-APPROVAL",
+      "domain": "D14",
+      "expect": "人工决定绑定主体、版本、候选摘要和基线。正式切换前重验权限与新鲜度，重复发布只生效一次",
+      "reject": "自动化代签、退回后持旧票批准、基线变化后沿用旧决定"
+    },
+    {
+      "id": "AC-CHILDREN",
+      "rule": "CA-CHILDREN",
+      "domain": "D05",
+      "expect": "场景或需求的直接下级只能同类，需求可递归、不得成环。只有叶子需求直连结论",
+      "reject": "混挂必拒。草稿可空，正式必答路径不可空。场景直展结论也要能回溯正式需求"
+    },
+    {
+      "id": "AC-REFERENCE",
+      "rule": "CA-REFERENCE",
+      "domain": "D10",
+      "expect": "按引用双方各自的类型和稳定 ID 分组，按引用方版本升序比较被引用方的二整数版本。可平可升，不可回退",
+      "reject": "1、1、2、1 的末项拒绝。中间未引用、换单元格、场景回滚均不重置。旧节点不得补挂新证据"
+    },
+    {
+      "id": "AC-CITATION",
+      "rule": "CA-CITATION",
+      "domain": "D12",
+      "expect": "Requirement → Conclusion → Evidence → Source。句或段恰好一条证据，表格用稳定行列与单元格 ID 合并适用依据并报告冲突",
+      "reject": "直接引用 Source、悬空版本、移动列后依据错位或关键格无依据"
+    },
+    {
+      "id": "AC-EVIDENCE",
+      "rule": "CA-EVIDENCE",
+      "domain": "D12",
+      "expect": "每条跨仓连接的两端和步骤都在同一证据所列来源内。判断条件、调用和返回与选区语义一致",
+      "reject": "配送格用只解释支付边界的 E1 冒充 E2，即使链接可打开也不通过"
+    },
+    {
+      "id": "AC-SOURCE",
+      "rule": "CA-SOURCE",
+      "domain": "D12",
+      "expect": "Source 固定单仓、单提交、单入口、提交时间和位置。范围内展开函数、分支、循环、返回、异常、未解项和出口",
+      "reject": "将多个仓拼入同一流程，遗漏回到调用者的处理，或存入源码快照"
+    },
+    {
+      "id": "AC-IMPACT",
+      "rule": "CA-IMPACT",
+      "domain": "D12",
+      "expect": "在样本前提下分列授权、配送、订单保存与授权记录保存。区分调用行为、存储结果和实际部署",
+      "reject": "遗漏授权记录、混淆超时和拒绝、把调用推断为已落库或线上已生效"
+    },
+    {
+      "id": "AC-ENV",
+      "rule": "CA-ENV",
+      "domain": "D06",
+      "expect": "环境可复用。锁定环境修订、连接与稳定仓库 ID、提交和时间、目录版本及配置前提，动态目标首次解析后固定",
+      "reject": "同名仓混用、重试跟随分支、目录修改静默改变本次输入"
+    },
+    {
+      "id": "AC-SCOPE",
+      "rule": "CA-SCOPE",
+      "domain": "D14",
+      "expect": "每次实际读取取环境、场景与当前权限交集，撤权停止对应访问并指出未知范围",
+      "reject": "仅能读支付仓时断言订单一定不配送，或目录记录扩大授权"
+    },
+    {
+      "id": "AC-REPOSITORY",
+      "rule": "CA-REPOSITORY",
+      "domain": "D07",
+      "expect": "RepositoryAdapter 提供只读精确提交工作区及能力、分页、差异与检索覆盖。结束释放句柄。首期 GitHubAdapter",
+      "reject": "默认分支命中冒充固定提交，截断算全量，凭据或本地路径写入结果"
+    },
+    {
+      "id": "AC-LOOKUP",
+      "rule": "CA-LOOKUP",
+      "domain": "D07",
+      "expect": "ServiceCatalogAdapter 只给候选。首期可选 FileServiceCatalogAdapter。无目录时在许可范围检索实现与调用方，核实协议、绑定与配置",
+      "reject": "混淆未配置、无匹配、不支持、不可用和无权。歧义未消除就认定唯一实现"
+    },
+    {
+      "id": "AC-ANALYZE",
+      "rule": "CA-ANALYZE",
+      "domain": "D11",
+      "expect": "工作流经执行器调用 analyze_repository。核实工作区、请求、预算和上下文。分析器返回局部发现、来源候选、未解项、建议和指标",
+      "reject": "适配器判定业务影响，分析 Agent 私自派工、扩大权限或绕过审批"
+    },
+    {
+      "id": "AC-DISPATCH",
+      "rule": "CA-DISPATCH",
+      "domain": "D09",
+      "expect": "统一调度、限深、并发、停止与重试。按仓库、提交、入口、问题、配置上下文去重并保留调用位置",
+      "reject": "相互发现导致无限派发，或合并不同前提的同一函数"
+    },
+    {
+      "id": "AC-MONITOR",
+      "rule": "CA-MONITOR",
+      "domain": "D09",
+      "expect": "按检查实例展示目标基线、进度、产出、干预动作。声明范围全部检查成功后按需另启关联分析。只有分析后可判定业务变化",
+      "reject": "仓库、配置、协议或映射未查齐即启动分析，把提交变化说成限额改变"
+    },
+    {
+      "id": "AC-RECOVERY",
+      "rule": "CA-RECOVERY",
+      "domain": "D15",
+      "expect": "无差异可结束或按策略周期补查。分析失败保留原输入、待处理差异和上次成功时间，恢复后重验基线",
+      "reject": "检查点覆盖未处理差异，行号移动直接发布，过期待审结果替换新基线"
+    },
+    {
+      "id": "AC-EVAL",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "分开测试、评测、人工验收。按质量、时间、成本、稳定性看分层结果，独立管理留出集",
+      "reject": "把已发布事实自动加入黄金集、用公开题证明泛化或用高总分抵消关键错误"
+    },
+    {
+      "id": "AC-M0",
+      "rule": "CA-IMPACT",
+      "domain": "D12",
+      "expect": "两份独立标注核对固定提交、返回、保存与配置前提",
+      "reject": "缺少实现绑定或把假设当部署"
+    },
+    {
+      "id": "AC-M2",
+      "rule": "CA-ANALYZE",
+      "domain": "D11",
+      "expect": "单仓提取固定提交内条件和返回",
+      "reject": "输入改变后仍复述预先答案"
+    },
+    {
+      "id": "AC-M8",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "在额外真实样本和消息或协议用例上报告覆盖、耗时、费用和稳定性",
+      "reject": "用同仓协议或模拟负载代替真实多仓运行"
+    }
+  ]
+}

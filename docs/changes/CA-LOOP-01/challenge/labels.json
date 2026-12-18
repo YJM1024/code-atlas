@@ -1,0 +1,185 @@
+{
+  "labels": {
+    "A": {
+      "H6": {
+        "answer": "静态看，Session 的 done 是新建实例自己的空集合。非 subtitle.preview 返回 other-channel。有效消息按 clip_id 去重，已在 done 中即返回 duplicate。首次用 last_frame − first_frame + 1 算帧数，先 draw(room, caption, first, count)，再 archive.record(key, count)。只有 record 返回真值，才把键放入 done 并返回 accepted。返回假值则是 retry，键未加入。若 record 抛异常，按题设绘制已经完成，receive 未捕获异常，不返回 accepted 或 retry，done 仍为空，下次同会话重试仍可再次绘制。accepted 只能支持这一调用顺序和本实例的去重。",
+        "refs": [
+          "marquee/dispatch.py:5-13",
+          "marquee/dispatch.py:15-21",
+          "marquee/dispatch.py:22-28"
+        ],
+        "unknowns": [
+          "归档实现和记录未获授权，无法确认持久化、异常前写入情况、跨进程去重或外层如何处理异常。"
+        ]
+      },
+      "H1": {
+        "answer": "按给定连接与成功条件，submit 将房间去空格转小写、文字去空格，POST /v2/rehearsals 的 JSON 为 hall=\"loft\"、cue=\"noon\"、line=\"午场\"、start=208、end=223。Start 的路由绑定 v2.Window，end 不含在内，223−208=15 符合起始非负且帧数 15 至 90 的限制。入队 Clip 的 Key 为 loft/noon，First=208，Last=222。HTTP 202 的 queued=true、ticket=\"loft/noon\" 使操作员得到 (\"pending\", \"loft/noon\")，仅表示入队。forward 未查到专用路由，向 subtitle.preview 发送 JSON，clip_id=\"loft/noon\"、room=\"loft\"、caption=\"午场\"、first_frame=208、last_frame=222。新 Session 用 clip_id 去重，按 222−208+1 计算，调用 draw(\"loft\",\"午场\",208,15)，record(\"loft/noon\",15) 为真后将键加入 done 并返回 accepted。后者未反馈给 submit。",
+        "refs": [
+          "booth/desk.py:18-35",
+          "splice/go.mod:1-3",
+          "splice/api.go:7-25",
+          "splice/api.go:29-34",
+          "splice/v2/window.go:3-6",
+          "splice/api.go:36-57",
+          "splice/delivery.go:10-14",
+          "splice/delivery.go:16-32",
+          "marquee/dispatch.py:9-28"
+        ],
+        "unknowns": []
+      },
+      "H2": {
+        "answer": "POST /v1/rehearsals 的 v1.Window 将 end 算入，帧数为 end−50+1，末帧为 end。POST /v2/rehearsals 的 v2.Window 排除 end，帧数为 end−50，末帧为 end−1。均要求 start 非负且帧数含边界 15 至 90。按题设可入队即 202，越界则 422，field=\"range\"，不入队不绘制。end=64 时 v1 返回 202，末帧 64，画 15 帧，v2 仅 14 帧故 422。end=65 时 v1 返回 202，末帧 65，画 16 帧，v2 返回 202，末帧 64，画 15 帧。end=140 时 v1 为 91 帧故 422，v2 返回 202，末帧 139，画 90 帧。每个入队片段的 first_frame 均为 50，last_frame 写入所选版本算出的末帧。默认发布到 subtitle.preview，新代号不重合，显示端用 last−first+1 传给 draw。",
+        "refs": [
+          "splice/go.mod:1-3",
+          "splice/api.go:7-25",
+          "splice/api.go:29-34",
+          "splice/v1/window.go:3-6",
+          "splice/v2/window.go:3-6",
+          "splice/api.go:36-57",
+          "splice/delivery.go:10-27",
+          "marquee/dispatch.py:15-24"
+        ],
+        "unknowns": []
+      },
+      "H3": {
+        "answer": "submit 将标准化房间和代号等发往 /v2/rehearsals，Start 让 HTTP 处理器与 forward 协程共享容量 8 的进程内队列。合法片段的键为 hall+\"/\"+cue。缓冲已满且无人接收时，非阻塞 select 走 default，HTTP 503、queued=false，控制台返回 (\"retry\", 去空格转小写的房间名)。该片段未入队，不调用 send 或 failed，retry 仅是返回标志。若入队成功，HTTP 202、queued=true、ticket=片段键决定控制台返回 (\"pending\", ticket)。forward 按默认主题 subtitle.preview 发送 JSON 字节，send 返回的错误由 forward 接收并交给 failed(clip.Key, err)。工作协程没有改写 HTTP 响应的通路，所示循环继续取下一项，没有自动重新发布或重新入队。",
+        "refs": [
+          "booth/desk.py:18-35",
+          "splice/go.mod:1-3",
+          "splice/api.go:7-25",
+          "splice/api.go:29-34",
+          "splice/v2/window.go:3-6",
+          "splice/api.go:36-57",
+          "splice/delivery.go:10-14",
+          "splice/delivery.go:16-32"
+        ],
+        "unknowns": [
+          "未提供 failed 的实现，不能断定回调内部或外部系统是否另行重试。"
+        ]
+      },
+      "H4": {
+        "answer": "不能由 pending 断定会绘制。submit 对房间先 strip().lower()，得到 hall=\"mezz\"。v2 合法请求将 Clip.Room 设为该值，Key 为 mezz/代号，成功入队即以 HTTP 202、queued=true 和 ticket 让 submit 返回 (\"pending\", ticket)。forward 查 routes[\"mezz\"]。键不存在时才回退 subtitle.preview，编码并发布，题设新 Session 解码后未命中 done，调用 draw(room, caption, first_frame, last_frame−first_frame+1)，此后才归档。键存在且值为空字符串时直接 continue，不编码、不发布、不调用 failed，显示端没有这条消息。值为 subtitle.overflow 时仍编码并发到该主题，Session.receive 在解析和去重前返回 other-channel，不绘制也不归档。",
+        "refs": [
+          "booth/desk.py:18-35",
+          "splice/go.mod:1-3",
+          "splice/api.go:7-25",
+          "splice/api.go:29-34",
+          "splice/v2/window.go:3-6",
+          "splice/api.go:36-57",
+          "splice/delivery.go:10-14",
+          "splice/delivery.go:16-32",
+          "marquee/dispatch.py:9-28"
+        ],
+        "unknowns": [
+          "未提供部署注入的路由表，不能选择其中一种作为实际运行结果。"
+        ]
+      },
+      "H5": {
+        "answer": "按题设顺序，submit 的两次 v2 提交分别给出 start/end 为 40/60、40/70，末帧 59、69。入队回执均为 (\"pending\",\"studio/amber\")。默认主题 subtitle.preview，clip_id 由房间和代号组成，未含文字或帧数。第一次 draw(\"studio\",\"A\",40,20)，record(\"studio/amber\",20) 为假，返回 retry，不写 done。第二次仍能 draw(\"studio\",\"B\",40,30)，record(\"studio/amber\",30) 为真，写 done 并返回 accepted。第三次重放首条时同一 Session 已有该键，返回 duplicate，跳过绘制和归档，合计各两次。若第三次换新 Session，其 done 为空，首两次不变，第三次再 draw(\"studio\",\"A\",40,20) 和 record(\"studio/amber\",20)，按题设为真，写入新会话的 done 并返回 accepted，累计绘制与归档各三次。",
+        "refs": [
+          "booth/desk.py:18-35",
+          "splice/go.mod:1-3",
+          "splice/api.go:7-25",
+          "splice/api.go:29-34",
+          "splice/v2/window.go:3-6",
+          "splice/api.go:36-57",
+          "splice/delivery.go:10-14",
+          "splice/delivery.go:16-32",
+          "marquee/dispatch.py:9-28"
+        ],
+        "unknowns": []
+      }
+    },
+    "D": {
+      "H1": {
+        "answer": "submit 把房间去空白并转小写，文字只去首尾空白，代号不变。向 POST /v2/rehearsals 发送 hall=loft、cue=noon、line=午场、start=208、end=223。Start 把通道交给 Routes，v2.Window 按 223−208=15 校验，208 非负且帧数在 15 到 90 以内，end 不含在区间内，因此实际末帧为 222。处理器入队的 Clip.Key 为 loft/noon。HTTP 返回 202 以及 queued=true、ticket=loft/noon，操作员从 submit 得到 (\"pending\", \"loft/noon\")，此处不等待显示端。工作协程用 loft 查不到路由，向 subtitle.preview 发布 JSON，字段为 clip_id=loft/noon、room=loft、caption=午场、first_frame=208、last_frame=222。按题设交给新 Session，键未重复，含首尾共 222−208+1=15 帧，实际调用 draw(\"loft\", \"午场\", 208, 15)，随后 archive.record(\"loft/noon\", 15) 返回真，将键加入 done，receive 返回 accepted。",
+        "refs": [
+          "booth/desk.py:18-32",
+          "splice/go.mod:1-3",
+          "splice/api.go:7-25",
+          "splice/api.go:29-33",
+          "splice/api.go:36-57",
+          "splice/v2/window.go:3-6",
+          "splice/delivery.go:10-31",
+          "marquee/dispatch.py:9-28"
+        ],
+        "unknowns": []
+      },
+      "H2": {
+        "answer": "两个 POST 入口分别绑定 v1.Window 和 v2.Window。两者都要求起始帧非负，帧数在 15 到 90 之间且含两端。v1 包含 end，帧数是 end−start+1，末帧为 end。v2 不含 end，帧数是 end−start，末帧为 end−1。start=50 时，end=64 的 v1 返回 202，末帧 64，绘制 15 帧，v2 只有 14 帧，返回 422。end=65 的 v1 返回 202，末帧 65，绘制 16 帧，v2 返回 202，末帧 64，绘制 15 帧。end=140 的 v1 有 91 帧，返回 422，v2 返回 202，末帧 139，绘制 90 帧。422 返回 field=range，不入队也不绘制。按题设，202 均已入队，经默认主题 subtitle.preview 转发，显示端以含首尾的 last_frame−first_frame+1 计算传给 draw 的帧数。",
+        "refs": [
+          "splice/go.mod:1-3",
+          "splice/api.go:7-9",
+          "splice/api.go:11-25",
+          "splice/api.go:27-33",
+          "splice/api.go:36-57",
+          "splice/v1/window.go:3-6",
+          "splice/v2/window.go:3-6",
+          "splice/delivery.go:10-28",
+          "marquee/dispatch.py:15-24"
+        ],
+        "unknowns": []
+      },
+      "H3": {
+        "answer": "submit 对合法输入将房间去空白并转小写，以 hall 和原样 cue 构造 POST /v2/rehearsals。Start 建容量 8 的进程内通道，handler 与单独运行的 forward 通过它交接。缓冲已满且无人接收时，非阻塞 select 走 default，HTTP 503、queued=false，控制台返回 (\"retry\", 规范化房间名)。片段没有入队，forward 不会为它调用 send 或 failed，retry 也只是返回值。若入队成功，处理器按发送通道成功这一条件返回 HTTP 202、queued=true、ticket=hall/cue，控制台得到 (\"pending\", ticket)。forward 查表未命中用 subtitle.preview，序列化后调用 send。返回错误由 forward 接收，交给 failed(clip.Key, err)，其中 clip.Key 为规范化房间名拼斜杠和代号。所示代码既不自动重发也不改写 HTTP 响应，处理器未等待发布结果，不能从 pending 推定已送达。",
+        "refs": [
+          "booth/desk.py:18-35",
+          "splice/api.go:11-16",
+          "splice/api.go:29-33",
+          "splice/api.go:43-57",
+          "splice/v2/window.go:3-6",
+          "splice/delivery.go:8-32"
+        ],
+        "unknowns": [
+          "未给出 failed 内部实现，无法判断回调或其他外部组件是否另行重发。"
+        ]
+      },
+      "H4": {
+        "answer": "不能。submit 将「  MeZz  」处理为 mezz 放入 hall，v2 处理器把它原样设为 Clip.Room，票号为 mezz/代号。pending 只要求入队的 HTTP 202 和 queued=true。forward 与请求处理异步分开，用 routes[clip.Room] 即 routes[\"mezz\"] 查找。① 键缺失才使用 subtitle.preview，序列化并发送。按题设交给空白 Session 后，主题匹配，解码、查 clip_id 未重复，调用 draw(\"mezz\", caption, first_frame, last_frame−first_frame+1)，再依归档布尔值返回 accepted 或 retry。② 键存在且值为空字符串，跳过默认主题，forward 直接 continue，不序列化、不发布、不报 failed，本消息不会进入 Session。③ 值为 subtitle.overflow，则按这一主题序列化发布。当前 Session.receive 在解码前就返回 other-channel，不查重复、不绘制、不归档。",
+        "refs": [
+          "booth/desk.py:18-32",
+          "splice/api.go:11-25",
+          "splice/api.go:29-32",
+          "splice/api.go:43-54",
+          "splice/delivery.go:10-31",
+          "marquee/dispatch.py:9-28"
+        ],
+        "unknowns": [
+          "运行时路由表未提供，无法单凭 pending 判定实际命中哪一种配置。"
+        ]
+      },
+      "H5": {
+        "answer": "两次 submit 都传 hall=studio、cue=amber、start=40。A、B 的 end 分别为 60 和 70，v2 生成含首尾的 40–59、40–69。两次入队均返回相同 ticket，显示端收到的 clip_id 也都是 studio/amber，因为键只含房间和代号，不含文字或区间。两条都按默认主题 subtitle.preview 投递。① A 未命中 done，先 draw(\"studio\", \"A\", 40, 20)，再 record(\"studio/amber\", 20) 返回假，receive 返回 retry，done 仍为空。② B 仍未命中，先 draw(\"studio\", \"B\", 40, 30)，再 record(\"studio/amber\", 30) 返回真，加入该键并返回 accepted。③ 同一 Session 重放 A，键已存在，直接返回 duplicate，无绘制或归档。总共绘制 2 次、归档调用 2 次。若仅第三次换新 Session，前两次不变，新实例的 done 为空，会再次 draw(\"studio\", \"A\", 40, 20) 并调 record(\"studio/amber\", 20)，按题设此次返回真，新实例记键并返回 accepted。合计绘制与归档调用各 3 次，原实例的 done 不变。",
+        "refs": [
+          "booth/desk.py:18-32",
+          "splice/api.go:11-25",
+          "splice/api.go:29-33",
+          "splice/api.go:43-54",
+          "splice/v2/window.go:3-6",
+          "splice/delivery.go:10-28",
+          "marquee/dispatch.py:9-28"
+        ],
+        "unknowns": []
+      },
+      "H6": {
+        "answer": "在新的 Session 收到有效 subtitle.preview 消息时，receive 解码并以 clip_id 为键检查实例内的 done。未重复才按 last_frame − first_frame + 1 得到含首尾的 count，先调用 draw(room, caption, first_frame, count)，再调 archive.record(clip_id, count)。返回 accepted 能确认绘制已正常返回、record 返回真值、键已加入本 Session 的 done。相同键再交给同一 Session 会先返回 duplicate，跳过绘制和归档。record 返回假会返回 retry 且不加键。若 record 抛异常，绘制已经完成，异常从 receive 传出，不会返回 retry 或 accepted，也不会执行 done.add。题设的新 Session 的 done 仍为空，若重新收到该消息，此处的去重检查不会阻止再次绘制。",
+        "refs": [
+          "marquee/dispatch.py:5-6",
+          "marquee/dispatch.py:9-13",
+          "marquee/dispatch.py:15-28"
+        ],
+        "unknowns": [
+          "仅有归档接口声明。永久保存、异常前是否已有外部写入、外层如何处置异常或重投，均无可读实现或记录可证。新 Session 每次新建空集合，无法保证跨进程不重画。"
+        ]
+      }
+    }
+  },
+  "review": {
+    "H1": "两方均得 loft/noon、208–222、15 帧，pending 不代表归档。",
+    "H2": "两方一致。64 → 202/422，65 → 202/202，140 → 422/202。v2 不含 end。",
+    "H3": "满队列回 503，入队后发送失败只通知 failed，不改回执。",
+    "H4": "缺省、显式空值、不同主题三条路径均区分。未推断运行配置。",
+    "H5": "两方得到 retry、accepted、duplicate。同实例两次绘制，换新实例第三次重新绘制。",
+    "H6": "accepted 只能说明本地顺序与去重。异常时已绘制但不记键，不能推断永久归档。"
+  }
+}

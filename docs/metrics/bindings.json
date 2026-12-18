@@ -1,0 +1,10 @@
+{
+  "CA-INTEL-01/r1": {
+    "metrics.json": "0937c7e4face6140f1b2fccef1110b43ff48927eed0f6252145cd793758bf071",
+    "plan.json": "a51e558771b6a4a1a65181f8413240037669b64a59986f2f3c1fa34c36788e74"
+  },
+  "CA-LOOP-01/r1": {
+    "metrics.json": "d13f9da08d79c0da38438334ef606cc752ea2721ff72010b20fe89bdb23c60d5",
+    "plan.json": "950285732d80167513b3dc220b7abe8343616b10773fa83957cf40d4d79e5a25"
+  }
+}

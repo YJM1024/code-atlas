@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "change": "CA-RAA-01",
+  "revision": "r1",
+  "mode": "high",
+  "author": "leader",
+  "baseline": "CA-PRO-01/r1/rc3 public",
+  "criteria": [
+    {
+      "id": "AC-DATA",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "40题拆80任务，固定提交和题面",
+      "reject": "不传参考答案、位置和判分"
+    },
+    {
+      "id": "AC-SCOPE",
+      "rule": "CA-SCOPE",
+      "domain": "D14",
+      "expect": "工具按仓库和路径授权",
+      "reject": "拒绝越界、失权、非普通文件和超预算"
+    },
+    {
+      "id": "AC-RUN",
+      "rule": "CA-ANALYZE",
+      "domain": "D11",
+      "expect": "CLI、SDK、Go 实际调查输出带证据候选",
+      "reject": "无读取、虚假凭据、模型故障不能报完整"
+    },
+    {
+      "id": "AC-SCORE",
+      "rule": "CA-EVAL",
+      "domain": "D13",
+      "expect": "同题核对覆盖、正确性、时延和成本",
+      "reject": "漏答和执行失败不得移除，未知费用不填零"
+    }
+  ]
+}

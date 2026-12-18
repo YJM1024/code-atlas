@@ -1,0 +1,38 @@
+[
+  {
+    "task": "P13a",
+    "tag": "B",
+    "fact": 2,
+    "before": "S",
+    "after": "E",
+    "basis": "第 2、3 句引用 internal/group/api.go 40–110，覆盖远端错误返回和锁内调用。第 6 句另引 internal/group/incremental_sync.go 285–376，能联合确认增量同步。",
+    "reviewHash": "ba96943cb5c8988d8d47fcd297eb8bf140f30f4ba315e22497019f560cb0187a"
+  },
+  {
+    "task": "P16a",
+    "tag": "A",
+    "fact": 3,
+    "before": "S",
+    "after": "E",
+    "basis": "第 3 项参考从第 39 行开始。该答案实际引用 FlightClient.java 18–49，覆盖第 38 行的 POST 注解、路径和表单参数。",
+    "reviewHash": "27f6c41367f8d14e88eca6cfe01896f4cf871782df16abb671136f15a24075a7"
+  },
+  {
+    "task": "P16a",
+    "tag": "B",
+    "fact": 3,
+    "before": "S",
+    "after": "E",
+    "basis": "第 3 项参考从第 39 行开始。该答案实际引用 FlightClient.java 1–49，覆盖第 38 行的 POST 注解、路径和表单参数。",
+    "reviewHash": "27f6c41367f8d14e88eca6cfe01896f4cf871782df16abb671136f15a24075a7"
+  },
+  {
+    "task": "P16a",
+    "tag": "C",
+    "fact": 3,
+    "before": "S",
+    "after": "E",
+    "basis": "第 3 项参考从第 39 行开始。该答案实际引用 FlightClient.java 20–49，覆盖第 38 行的 POST 注解、路径和表单参数。",
+    "reviewHash": "27f6c41367f8d14e88eca6cfe01896f4cf871782df16abb671136f15a24075a7"
+  }
+]

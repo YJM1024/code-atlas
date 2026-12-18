@@ -1,0 +1,36 @@
+CA-RAA-01 sol-01 · Offline checks
+go version go1.27.4 darwin/arm64
+git version 2.39.2 (Apple Git-143)
+WARNING: proceeding, even though we could not create PATH aliases: Operation not permitted (os error 1)
+codex-cli 0.169.0
+Python 3.12.16
+ok  	codeatlas/cmd/atlas	1.529s
+ok  	codeatlas/cmd/raa	1.387s
+ok  	codeatlas/internal/analysis	6.963s
+ok  	codeatlas/internal/app	8.052s
+ok  	codeatlas/internal/raa	1.795s
+ok  	codeatlas/internal/resource	5.119s
+go vet ./... OK
+test_accounting (test_raa.AgentTests.test_accounting) ... ok
+test_denominators_and_pairing (test_raa.AgentTests.test_denominators_and_pairing) ... ok
+test_forged_missing_or_empty_reads (test_raa.AgentTests.test_forged_missing_or_empty_reads) ... ok
+test_isolation (test_raa.AgentTests.test_isolation) ... ok
+test_no_credit_for_search_or_missing_run (test_raa.AgentTests.test_no_credit_for_search_or_missing_run) ... ok
+test_replay_including_hash_and_budget (test_raa.AgentTests.test_replay_including_hash_and_budget) ... ok
+test_review_edits_need_original_digest_and_mark (test_raa.AgentTests.test_review_edits_need_original_digest_and_mark) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.002s
+
+OK
+分发文件 51，已知样本标记 0
+agent.py no known benchmark markers
+sdk_worker.py no known benchmark markers
+通过。宪法覆盖 23 条领域规则，57 个条目，5 条验收条件，16 个离线规则示例。
+.....................................
+----------------------------------------------------------------------
+Ran 37 tests in 0.145s
+
+OK
+spec-kit ['research.md', 'data-model.md', 'contracts/', 'quickstart.md', 'tasks.md']
+git diff --check OK

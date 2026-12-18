@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "run": "sol-01",
+  "candidate_sha256": "36e962559bf79b0b1ee0db13ee59d0ce58fa53541bb19a36f011559d2d13cb5b",
+  "runner": "leader",
+  "results": [
+    {
+      "id": "DATA-P",
+      "status": "pass",
+      "observed": "公开题面冻结，40 题按入口及协作仓各一，固定版本共 80 任务，131 项参考在 Git 对象中可定位。",
+      "log": "raw/manifest.json",
+      "sha256": "76571799acc2bd3c053abec70b471e9a37d88b70bff79bd8d3c6ea065ea19c74"
+    },
+    {
+      "id": "DATA-N",
+      "status": "pass",
+      "observed": "题面摘要、字段清单与参考分离，协作仓 hints 全空，worker 未得到标注和题号。",
+      "log": "raw/manifest.json",
+      "sha256": "76571799acc2bd3c053abec70b471e9a37d88b70bff79bd8d3c6ea065ea19c74"
+    },
+    {
+      "id": "SCOPE-P",
+      "status": "pass",
+      "observed": "固定提交读取、同名结果、原文哈希与许可目录回归通过。",
+      "log": "raw/checks.txt",
+      "sha256": "7fd9894c40e241f74aeef6576eb8c375db129160bff4d7d86b4ae3bc2a3848cf"
+    },
+    {
+      "id": "SCOPE-N",
+      "status": "pass",
+      "observed": "越界、链接、非文本、撤权、读取数和字节上限负例均通过。",
+      "log": "raw/checks.txt",
+      "sha256": "7fd9894c40e241f74aeef6576eb8c375db129160bff4d7d86b4ae3bc2a3848cf"
+    },
+    {
+      "id": "RUN-P",
+      "status": "pass",
+      "observed": "三套实现各 80 次，逐条记录实际工具数、回执、用量及失败状态。",
+      "log": "raw/runs.csv",
+      "sha256": "90c6d9254a952a06a129fe480a5164ce3cee49a1c1b0ab74e60c87b835f97af3"
+    },
+    {
+      "id": "RUN-N",
+      "status": "pass",
+      "observed": "虚假回执、无原文、过期哈希、越界和提供方异常均拒绝，执行失败不算有效回答。",
+      "log": "raw/checks.txt",
+      "sha256": "7fd9894c40e241f74aeef6576eb8c375db129160bff4d7d86b4ae3bc2a3848cf"
+    },
+    {
+      "id": "SCORE-P",
+      "status": "pass",
+      "observed": "同一 131 项按仓库、系统及原题配对，列出语义、证据、速度和费用。",
+      "log": "raw/scores.json",
+      "sha256": "b24989466c3f7a22a9760a8a42e9af1fc6d785114e44046c07c66c6ccff5514c"
+    },
+    {
+      "id": "SCORE-N",
+      "status": "pass",
+      "observed": "运行失败计入分母和已知成本，未知计量保留空值的回归测试通过。",
+      "log": "raw/runs.csv",
+      "sha256": "90c6d9254a952a06a129fe480a5164ce3cee49a1c1b0ab74e60c87b835f97af3"
+    }
+  ]
+}

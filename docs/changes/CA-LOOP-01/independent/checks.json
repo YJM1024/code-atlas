@@ -1,0 +1,30 @@
+{
+  "internal/analysis/independent_p3_test.go": {
+    "file": "d-p3.go.txt",
+    "hash": "76eb1ec8287f9d756a36a64a6a44e73b0a20805a4a6e7384abbb243f9669ae7b"
+  },
+  "internal/analysis/independent_exec_test.go": {
+    "file": "d-p3-execute.go.txt",
+    "hash": "3be3e55252cc1d0c56ababff985295e5a19e1127bced1d647264bb244b683d81"
+  },
+  "internal/resource/independent_fixture.go": {
+    "file": "d-p3-resource.go.txt",
+    "hash": "a34142eb9e6c23afd8845be8765c5d72826680dec657c6d3edef53d6af11ab54"
+  },
+  "internal/intel/peer_c_local_test.go": {
+    "file": "intel.go.txt",
+    "hash": "ec79070d904442fccb0b46928ef8510d3bd4d6673b9bec03d781130b8eb50503"
+  },
+  "internal/resource/peer_c_local_test.go": {
+    "file": "resource.go.txt",
+    "hash": "5b896e8844bcd84ccf63c2f9cca9955712cdc405213e4801c7e80f6677d861f6"
+  },
+  "internal/semantic/peer_c_local_test.go": {
+    "file": "semantic.go.txt",
+    "hash": "ec774f001d882826b8ab82c6b22cdeb590e6f0fa7dbf077058627c1b9ceadeaf"
+  },
+  "internal/analysis/independent_variants_test.go": {
+    "file": "d-p3-challenge.go.txt",
+    "hash": "3d67405d4ac1d654988f3defaee0ff826bb9d397992dd3566c2ffadddc7d5dbb"
+  }
+}

@@ -1,0 +1,12 @@
+ok  	codeatlas/cmd/atlas	2.336s
+ok  	codeatlas/cmd/raa	3.387s
+ok  	codeatlas/internal/analysis	14.567s
+ok  	codeatlas/internal/app	11.187s
+ok  	codeatlas/internal/intel	1.737s
+ok  	codeatlas/internal/raa	2.314s
+ok  	codeatlas/internal/resource	5.515s
+ok  	codeatlas/internal/sdk	1.688s
+ok  	codeatlas/internal/semantic	1.808s
+?   	codeatlas/scripts/intel/replay	[no test files]
+?   	codeatlas/scripts/sdk/trial	[no test files]
+go vet ./... OK

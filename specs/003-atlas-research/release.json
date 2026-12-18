@@ -1,0 +1,9 @@
+{
+  "report_sha256": "1055dc3d0588fc78ae488a7705327bc1a38801d7c6eafb144ee6957acf4c3aae",
+  "package_sha256": "d3e3303ec881565840513073aafc8b7713a16ab4cdbf1d027422b27f030bd51f",
+  "package_files": 203,
+  "report_markdown": 195,
+  "score": "98.72",
+  "minimum": 96,
+  "scope": "static-only"
+}

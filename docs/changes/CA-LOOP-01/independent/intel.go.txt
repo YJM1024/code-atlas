@@ -1,0 +1,59 @@
+package intel
+
+import (
+	"context"
+	"errors"
+	"reflect"
+	"testing"
+)
+
+func TestPeerCConflictAndRevocation(t *testing.T) {
+	c := new(Cache)
+	k := Scope{Env: "one", Repo: "r", Policy: "policy"}
+	ctx := context.Background()
+	docs := []Document{{"x.go", "package x; func A(){ B() }"}, {"y.go", "package x; func B(){}"}, {"a.txt", "unknown"}}
+	permit := func() error { return nil }
+	initial, err := c.Refresh(ctx, k, "a", docs, permit)
+	if err != nil || initial.Stats.Comparable || initial.Stats.Partial != 1 {
+		t.Fatal(initial.Stats, err)
+	}
+	denied := errors.New("denied")
+	checks := 0
+	_, err = c.Refresh(ctx, k, "rejected", docs[:1], func() error {
+		checks++
+		if checks == 4 {
+			return denied
+		}
+		return nil
+	})
+	if !errors.Is(err, denied) {
+		t.Fatal(err)
+	}
+	got, err := c.Refresh(ctx, k, "b", docs[:1], permit)
+	cold, _ := new(Cache).Refresh(ctx, k, "b", docs[:1], permit)
+	if err != nil || !got.Stats.Comparable || got.Stats.Previous != "a" || got.Stats.Removed != 2 || got.Stats.Reused != 1 || !reflect.DeepEqual(got.Graph.Query(nil, 512), cold.Graph.Query(nil, 512)) {
+		t.Fatal(got.Stats, err)
+	}
+	k.Env = "other"
+	other, err := c.Refresh(ctx, k, "b", docs, permit)
+	if err != nil || other.Stats.Comparable || other.Stats.Reused != 0 || other.Stats.Removed != 0 {
+		t.Fatal(err, other.Stats)
+	}
+	k.Env = "one"
+	checks = 0
+	_, err = c.Refresh(ctx, k, "revoke", docs[:1], func() error {
+		checks++
+		if checks == 4 {
+			c.Clear()
+		}
+		return nil
+	})
+	if err == nil {
+		t.Fatal("refresh after cache epoch change")
+	}
+	after, err := c.Refresh(ctx, k, "c", docs[:1], permit)
+	if err != nil || after.Stats.Comparable || after.Stats.Reused != 0 {
+		t.Fatal(after.Stats, err)
+	}
+	t.Logf("retained %+v other %+v postclear %+v", got.Stats, other.Stats, after.Stats)
+}
