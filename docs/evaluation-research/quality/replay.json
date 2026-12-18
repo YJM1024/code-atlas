@@ -1,0 +1,209 @@
+{
+  "adjusted": {
+    "m21": 1,
+    "structure": 1,
+    "text": 2
+  },
+  "examples": {
+    "conditionalP95": 1.1,
+    "f1": 0.6,
+    "indexParity": 1000.0,
+    "linkedPairBound": [
+      28,
+      32
+    ],
+    "qualityParity": 1500,
+    "scenarioBudget": "50.000",
+    "trialsForOnePct": 299,
+    "zeroFailuresUpperPct": 7.216
+  },
+  "holdout": {
+    "E": 327,
+    "alwaysFull": 76,
+    "alwaysPairs": 36,
+    "facts": 333,
+    "pairs": 114,
+    "sameGrade": 107,
+    "systems": 4
+  },
+  "inputs": {
+    "docs/changes/CA-INTEL-01/r1/runs/rc1/raw/freeze.json": "e6dbe8c5c2f767fd03abaa2b4cdf992f860bd98cfb625a3d3de61955d5cedfd7",
+    "docs/changes/CA-INTEL-01/r1/runs/rc1/raw/pairs.csv": "0245269df63416a3f3484107113c46b28768a40124bfcea609ab9663b01b47f8",
+    "docs/changes/CA-INTEL-01/r1/runs/rc1/raw/summary.json": "ccc8e38a1d6d467c757087329263906b8a12bdf114e59c815962baa58a2fd137",
+    "docs/changes/CA-PRO-01/r1/runs/rc3/raw/public.json": "f4f86b2adeca7d5c50fb3a82f8094e43a9cd58fe9035b59b73d53741807aebdc",
+    "docs/changes/CA-RAA-01/r1/runs/sol-01/raw/runs.csv": "90c6d9254a952a06a129fe480a5164ce3cee49a1c1b0ab74e60c87b835f97af3",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/holdout-review.md": "4c6d9f0033366d546479733aba89ed0c14391118863cfc344fa429f2a02947e9",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/holdout.csv": "63e6477bd9e01e2bccb6cb41a0cdbfaecb0dca3edd51ad386efa436e596e42f3",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/holdout.json": "d9018fbb9b636cd82f12194801efc41bc4d3b66ca8fee9020031315787646fbb",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/initial.csv": "74fd607aa734e7f70e007e1a63adc0f5bc1c576ccd9eca1538558b2b3ee7a7c8",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/initial.json": "1b915dc6a6541c1cb68b796c1707e6a9fa5d2213d63a47eece4455c9c26d41e2",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/public.csv": "61f63b5afe53bcbdb4e0dab2fbf93a1dbad322a706ad45659ab608665e1f7310",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/public.json": "834734334d6caf56484b3976bc17cda6dbc4e21d01a5f9e4abe1849c40e7b834",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/workflow.csv": "d21d59c3044d47b8298e4344984d0330f852f465a17d8b71c2d9ccc626743d8f",
+    "docs/changes/CA-SDK-01/r1/runs/rc1/raw/workflow.json": "d97f268eae6d5e01376d2b2496339c10859f9f061e074ef54939bd2dd7fc87b1"
+  },
+  "m18": {
+    "anchors": 282,
+    "completed": 120,
+    "launched": 120,
+    "required": 393
+  },
+  "m36": {
+    "before": {
+      "additional": 9,
+      "blocked": 0,
+      "candidate": 30,
+      "flagged": 0,
+      "full": 28,
+      "hit": 94,
+      "jobs": 85,
+      "missing": 9,
+      "needed": 131,
+      "peerCompleted": 35,
+      "peerScheduled": 35,
+      "protocol": 0,
+      "withPeer": 28
+    },
+    "changedSystems": [
+      2,
+      5
+    ],
+    "flaggedCandidates": 28,
+    "gainsWithFlags": 7,
+    "missingStrata": {
+      "00": {
+        "after": 31,
+        "before": 30,
+        "n": 31
+      },
+      "10": {
+        "after": 6,
+        "before": 0,
+        "n": 6
+      },
+      "11": {
+        "after": 0,
+        "before": 0,
+        "n": 3
+      }
+    },
+    "rc1": {
+      "additional": 3,
+      "blocked": 66,
+      "candidate": 37,
+      "flagged": 28,
+      "full": 35,
+      "hit": 119,
+      "jobs": 79,
+      "missing": 3,
+      "needed": 131,
+      "peerCompleted": 36,
+      "peerScheduled": 36,
+      "protocol": 7,
+      "withPeer": 35
+    }
+  },
+  "paired": {
+    "cluster95pp": [
+      -0.79,
+      5.0
+    ],
+    "delta": 3,
+    "draws": 35,
+    "leaveOneSystemOutPP": [
+      1.739,
+      3.448
+    ],
+    "losses": 1,
+    "macroPP": 2.072,
+    "microPP": 2.29,
+    "systems": 8,
+    "wins": 4
+  },
+  "public": {
+    "m21": {
+      "E": 120,
+      "clean": 70,
+      "cleanPaired": 30,
+      "extra": 1,
+      "facts": 131,
+      "full": 71,
+      "meanSec": 32.897375,
+      "meanUSD": 0.0488401275,
+      "p95": 41.459,
+      "paired": 31,
+      "readHits": 127,
+      "tasks": 80
+    },
+    "original": {
+      "E": 121,
+      "clean": 72,
+      "cleanPaired": 32,
+      "extra": 0,
+      "facts": 131,
+      "full": 72,
+      "meanSec": 32.897375,
+      "meanUSD": 0.0488401275,
+      "p95": 41.459,
+      "paired": 32,
+      "readHits": 127,
+      "tasks": 80
+    },
+    "structure": {
+      "E": 124,
+      "clean": 73,
+      "cleanPaired": 33,
+      "extra": 1,
+      "facts": 131,
+      "full": 74,
+      "meanSec": 45.47068125,
+      "meanUSD": 0.08206591,
+      "p95": 55.8803,
+      "paired": 34,
+      "readHits": 131,
+      "tasks": 80
+    },
+    "text": {
+      "E": 121,
+      "clean": 71,
+      "cleanPaired": 31,
+      "extra": 1,
+      "facts": 131,
+      "full": 71,
+      "meanSec": 45.1846375,
+      "meanUSD": 0.08252589125,
+      "p95": 55.2594,
+      "paired": 31,
+      "readHits": 130,
+      "tasks": 80
+    }
+  },
+  "workflow": {
+    "additional": 9,
+    "candidate": 32,
+    "candidateUSD": 0.2177631,
+    "failedUSD": 1.2847219,
+    "fullHits": 31,
+    "hit": 102,
+    "jobs": 86,
+    "jointProtocol": 6,
+    "knownUSD": 6.9684184,
+    "launchWilsonPctIllustrative": [
+      76.95,
+      96.04
+    ],
+    "needed": 131,
+    "peerCandidate": {
+      "00": 3,
+      "01": 1,
+      "10": 5,
+      "11": 31
+    },
+    "peerCompleted": 36,
+    "peerScheduled": 36,
+    "perQuestionUSD": 0.1742105,
+    "protocol": 6,
+    "unknownCost": 0,
+    "weak": 25
+  }
+}

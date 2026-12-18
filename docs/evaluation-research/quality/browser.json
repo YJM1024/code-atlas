@@ -1,0 +1,59 @@
+{
+  "sha256": "d3faa6262ce5efc9664385cb3f7f6ef97e43afe947361ccea406c13c441a68ef",
+  "browser": "159.0.8154.108",
+  "views": [
+    {
+      "width": 1440,
+      "articles": 54,
+      "nav": 54,
+      "links": [],
+      "external": 540,
+      "tables": 101,
+      "blank": 0,
+      "bad": [],
+      "broken": [],
+      "narrow": [],
+      "visited": 54,
+      "filter": "1/54 → 54/54",
+      "search": true,
+      "history": true,
+      "conditionalRates": true
+    },
+    {
+      "width": 390,
+      "articles": 54,
+      "nav": 54,
+      "links": [],
+      "external": 540,
+      "tables": 101,
+      "blank": 0,
+      "bad": [],
+      "broken": [],
+      "narrow": [],
+      "visited": 54,
+      "filter": "1/54 → 54/54",
+      "search": true,
+      "history": true,
+      "conditionalRates": true
+    },
+    {
+      "width": 320,
+      "articles": 54,
+      "nav": 54,
+      "links": [],
+      "external": 540,
+      "tables": 101,
+      "blank": 0,
+      "bad": [],
+      "broken": [],
+      "narrow": [],
+      "visited": 54,
+      "filter": "1/54 → 54/54",
+      "search": true,
+      "history": true,
+      "conditionalRates": true
+    }
+  ],
+  "requests": [],
+  "errors": []
+}

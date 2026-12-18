@@ -1,0 +1,66 @@
+{
+  "sha256": {
+    "docs/metrics/README.md": "524ea1f7cb693833e7c73ed35985155f5826c06d492a9acd33c487c1ecb5c080",
+    "docs/metrics/atlas_metrics.py": "5678ffc0bef9989ca863dc5a3786d61b72b2404faf29cd0890f435062810e46a",
+    "docs/metrics/test_metrics.py": "543ac38f5e9b81add7fb8c6690b8fca5510904a540415e7d32b8ad8c25b4272f",
+    "docs/metrics/baseline.md": "8c641b97cc5701f540e406b0eec066ad0b2ce137188dc8ee72a141876021a0ef",
+    "docs/changes/CA-INTEL-01/r1/metrics.json": "0937c7e4face6140f1b2fccef1110b43ff48927eed0f6252145cd793758bf071",
+    "docs/代码智能分析引擎设计.md": "d0037eeef35ce488a77b09a98f0109d6e63c9ff02d0dd6c1549ab705a9cf50bc",
+    "docs/sdd/QUALITY.md": "750035649d1178f8feb7ee919766ed80b9a132a2cb0660d4ffe696f6d1bf9862",
+    ".specify/memory/constitution.md": "73ef765e611b21c817da928393dd76cde9888e7929b1cf840e66216e2ba3d39a",
+    "scripts/intel/replay.py": "8b31aa3d7fa026f9f57ebd4fe2458c21bec67e38f4da81b699a01d95d25261f8",
+    "scripts/intel/replay/main.go": "4b86292e652da6a9baf37269bb55d243d1315be7b62d777f9cc9f9eaa453d151",
+    "scripts/sdk/workflow_report.py": "c71588d65b26e5da9b99b2c954c6dfb549c99c2d0ea07afac6b6a221a98832d9"
+  },
+  "trials": [
+    {
+      "metric": "M05.4",
+      "numerator": 0.04,
+      "denominator": null,
+      "source": "usage",
+      "status": "pass"
+    },
+    {
+      "metric": "M05.3",
+      "numerator": 20,
+      "denominator": null,
+      "source": "finish",
+      "status": "pass"
+    },
+    {
+      "metric": "M06.2",
+      "numerator": 9,
+      "denominator": null,
+      "source": "dispatch",
+      "status": "observe"
+    },
+    {
+      "metric": "M06.2",
+      "numerator": 9,
+      "denominator": 8,
+      "source": "dispatch",
+      "status": "observe"
+    },
+    {
+      "metric": "M06.1",
+      "numerator": 36,
+      "denominator": null,
+      "source": "dispatch",
+      "status": "unmeasured"
+    },
+    {
+      "metric": "M03.1",
+      "numerator": 0,
+      "denominator": 0,
+      "source": "resolve",
+      "status": "inapplicable"
+    },
+    {
+      "metric": "N0",
+      "numerator": 40,
+      "denominator": 40,
+      "source": "read",
+      "status": "unmeasured"
+    }
+  ]
+}

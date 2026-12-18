@@ -1,0 +1,159 @@
+{
+  "report_sha256": "d3faa6262ce5efc9664385cb3f7f6ef97e43afe947361ccea406c13c441a68ef",
+  "articles": 54,
+  "topics": 24,
+  "areas": 14,
+  "tables": 101,
+  "links": {
+    "inside": 268,
+    "local": 95,
+    "external": 540
+  },
+  "unique_external": 354,
+  "unique_local": 43,
+  "reading": {
+    "theory": 16,
+    "systems": 7,
+    "code": 25,
+    "agents": 17
+  },
+  "source_walkthroughs": [
+    "AP01",
+    "AP02",
+    "AP03",
+    "AP04",
+    "AP05",
+    "AP06",
+    "AP07",
+    "CP01",
+    "CP02",
+    "CP03",
+    "CP04",
+    "CP05",
+    "CP06",
+    "TP01",
+    "TP02",
+    "TP03",
+    "SP01",
+    "SP02",
+    "SP03",
+    "SP04",
+    "SP05"
+  ],
+  "checks": {
+    "catalog": {
+      "papers": 104,
+      "projects": 57,
+      "benchmarks": 62,
+      "frameworks": 40
+    },
+    "cards": 200,
+    "literal_ratios_checked": 135,
+    "V1_ids": 38
+  },
+  "author_assessment": [
+    [
+      "范围",
+      10,
+      98
+    ],
+    [
+      "深度",
+      15,
+      98
+    ],
+    [
+      "证据",
+      15,
+      96
+    ],
+    [
+      "指标",
+      15,
+      98
+    ],
+    [
+      "评测科学",
+      15,
+      98
+    ],
+    [
+      "横向复用",
+      10,
+      96
+    ],
+    [
+      "项目适配",
+      15,
+      98
+    ],
+    [
+      "文档",
+      5,
+      98
+    ]
+  ],
+  "weighted_score": 97.5,
+  "browser_widths": [
+    1440,
+    390,
+    320
+  ],
+  "scope": "Structural and arithmetic verification. Source interpretation and marks are editorial review.",
+  "markdown": {
+    "README.md": "3b7b5aed6b2199e89c5b0bac80c35d866912d4f17bff4dc627be681821ae92c5",
+    "atlas/review.md": "6c6fcea836bf53906bc53b2843d302839f6a3acc5dbac5fde160ea5c0ceafbb9",
+    "atlas/history.md": "8593dbf50421792c0a9f7070bcc71022722a8bfd95bc8270f4b38da5cfc1936e",
+    "atlas/roadmap.md": "c27bb92f258b9675d161152c281f8c5eae6402deb7a93e55152a434310cb72ec",
+    "atlas/replay.md": "66d5f1fe7b9e91b98eb5e538820bc858d224a87c8ffa6ea65e2d5296250fcb60",
+    "landscape/overview.md": "a4cc43b08f99aec143a8f18a068b61e57252290fdcfbb04d6042ce2204ceaac5",
+    "domains/01.md": "c346d36a389694c3fc7f3c00181d6e3c5ed684085bcf285713cbb44c887cb060",
+    "domains/02.md": "4181a82235315d4fc4e0010fe6b428e42e97722bff3abbf29c3f217cf4a5ee41",
+    "domains/03.md": "f4170cf6327ac5a80f565643093002158c6995e7f58bf8325a5a231dae6546aa",
+    "domains/04.md": "1f0d814a71900d26135e7f5b142682d60aa2ef08377177c75d5e9e86997a6c03",
+    "domains/05.md": "f4cc50162e6a0014d876c8ebe7bc490dbc66f959b190b100e003036b2b7628e8",
+    "domains/06.md": "e57d8c011d1e2fa7532bd4e0cfa0f925085733dd198facb1fe2388c49b1f823a",
+    "domains/07.md": "a4b891cc2f5c71cce373d9112bac63d3d280c02800cae3e95b052250c340a912",
+    "domains/08.md": "1273096fa62281cd0b392810421a0983d8edfb8099b59d32636a5e79092df9c2",
+    "domains/09.md": "0c92c2de04ff151f2b6ec5272289043f1e21d4400ca40b6e0ab082fc2c072c2c",
+    "domains/10.md": "936a3dc490322db7a8ca28cb5abe8b30bcd1fd623f3004d15cca76ccfd6d37aa",
+    "domains/11.md": "325888b699b92abbeb181f126a794e530c57248bed66c5dd8ac753355c59666f",
+    "domains/12.md": "df114da00105ef71003acbf73609e5157209ccf65f0c46964be874810d120e75",
+    "domains/13.md": "c045957497ead73100533e099f6c9a537c0b5e3a60bdd4638a18494d61871f15",
+    "domains/14.md": "628bd94c495726e454ced7bacdcfd6862112d867b1baa1aa416e8fbff2fb8878",
+    "domains/15.md": "5274ebc9703df21fdbfc5ad80289caf187c950a38ef2828146da236ec62ca6c1",
+    "domains/16.md": "676b4179b565f186d9fb61a94af385c2c0146f5861df8ef3eec7a2b4eb708b13",
+    "domains/17.md": "71dc5e9f4b67c33449e9c143f7e56ea06f6c6c0278b72c18c113c6d13049d7c2",
+    "domains/18.md": "028789d72aa56f462ed3d218ac1529bc16fcc6f36db5d70ed76e2d75823c7ee2",
+    "domains/19.md": "e32935b6bea5c229f17af535d38579315adc947aa241f09404f79b5841d6d841",
+    "domains/20.md": "97255936dbf553bb00f4f58193893cd19fabdd044519231ca2048d67b25fed1b",
+    "domains/21.md": "56e00231d51ce31f5968e0c57f12c1b630c76d22e2b7d35b27a0fed593f251db",
+    "domains/22.md": "aec603cb81fd256beecb8449ba9dd72f9e795d6f04236c19c27a66c427737c7e",
+    "domains/23.md": "1f7aca9d3d8b32a14452509272e4c5f101c248de9eaf22e6a2d47f3a1b07063f",
+    "domains/24.md": "4e04c9f720e1cd9741d7ba76940e7b1b03c6d8f0aa46e11173d24463219b5f58",
+    "frameworks/systems.md": "816d0a740f17e8972d4251ed1e1bbe763e75b16dafec47d6c47e88afffe17a08",
+    "frameworks/theory.md": "67cb23dc1fb7e568dcb16b111fe83a2ff124fd3c78441a2638b519da672d5254",
+    "metrics/agents.md": "1f35e3aa7c7d3276c6b367db844acc048cbd1f901ffc6906300e451e5863c7d0",
+    "metrics/code.md": "7dc049e51d517e7e9e42ffa84cb0f0160ae2a9c4b26ab67523e948603111c1a3",
+    "metrics/systems.md": "519271b15749144c134db83e6ddaf8f0b322a33f1b99819a9cb0d4f93ed91a22",
+    "metrics/theory.md": "a8f4d76be8b8aa0d8a3e61d4430b92533755a8ee4159ec771f894fe148ce745b",
+    "methodology/protocol.md": "5b473bc22264803ba3918b7a6883e8ab44f81d575caf4d9d9733863ab466f6ae",
+    "methodology/experiments.md": "bd422699cc5ffebc0cc4efa32c83cb597e5a7b0ab45a10efe457fd26b01cb00c",
+    "comparisons/decisions.md": "868984536e5f8bc0d49694d6feca85ab82e556fe3a14ec109797af1ded417d89",
+    "benchmarks/agents.md": "1e9cf751eab80bf6125f9556b61b6b798fd8ddf6a718793e0176dc27c1de4993",
+    "benchmarks/code.md": "559aac52ac015fb19030a9addc7df6bf419054266d66222555bc1ac29c9e3f16",
+    "benchmarks/systems.md": "cd79b7ac08fe32d0835dfecd4b47bf125ba6e5685155bfe8115854b9a40dfad4",
+    "projects/agents.md": "3f800da9917175a518bc507d3503ae184ebf5413030085eb2b41581585c6f24a",
+    "projects/code.md": "de8e2856155b3aaaab9c5614e1f4a47512af9d2d68fc897ac386f64daddb9331",
+    "projects/systems.md": "02e3d94dc289671d1c1dad0fecd7987cac59a43f1ac0f4b26e585e2cd58aa7df",
+    "projects/theory.md": "09ad1a5c8bb04d0a485da01193e3037cc2fe1fbcf5d8d3a63c0a83677c707972",
+    "papers/agents.md": "26b16d8daa1093c797ce57d11e0dc0b5f2542003d179f6e627a4798a4335c9a9",
+    "papers/code.md": "ceaaaf0846df90d1441870a8afc87760aa90d3f779ee4eaaa6dbd11a590a8cd8",
+    "papers/systems.md": "f6726f10df2c5f2adac71e4c225a87c0df0193c26675aca5d2d6687ded4732d2",
+    "papers/theory.md": "f6af626c5ec0829c6d60d13805d2ba4f16ec7a13161a80a321d2d082af13ab77",
+    "references/index.md": "5b90fd4819beedbee59d1ca43879577ee64ceb51a849d88d9800fd0c8ed15437",
+    "quality/rubric.md": "9c84b81ce15d3b6b7a1b9176084d8513447dbb028ccf9d62fc51d1b7338420dd",
+    "quality/acceptance.md": "62995241a02f2c20f393369b3006dfee767e510c63c1c020964d581144ba7da5",
+    "quality/rebuild.md": "96fae498dc0b241eff0c3837ec4589a798e611c62eda5ca159ec59f19f46a901"
+  }
+}
